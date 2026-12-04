@@ -1,5 +1,6 @@
-const CACHE = 'sister-tutor-v3';
-const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest', '/content/year1-block1.json'];
+const CACHE = 'sister-tutor-v6';
+const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest',
+               '/brand/icon.png', '/content/year1-block1.json'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

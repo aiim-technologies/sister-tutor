@@ -1,36 +1,46 @@
 # Sister Tutor
 
-The installable web app for Zimbabwean student nurses on the RGN curriculum.
+Know it before Sister asks. The installable revision app for Zimbabwean
+student nurses on the RGN curriculum.
 
 ## What is here
 
-    public/              the app: index.html, app.js, styles.css, sw.js,
-                         manifest.webmanifest, content/, admin/
+    public/              index.html, app.js, styles.css, sw.js, manifest,
+                         brand/, content/, admin/
     functions/api/       activate.js, checkin.js, health.js, admin/licences.js
-    schema.sql           the licence tables
+    schema.sql           licence tables
 
 ## Deploying
 
-Cloudflare Pages watches this repository. Push to `main` and the site rebuilds.
+Cloudflare Pages watches this repo. Push to `main` and it rebuilds.
+Framework preset **None**, build command **empty**, output directory **public**.
 
-Build settings: framework preset **None**, build command **empty**, output
-directory **public**.
+## Secrets to set in Pages
+
+| Name | What it is |
+|---|---|
+| `TOKEN_KEY` | random string, `openssl rand -base64 48` |
+| `ADMIN_KEY` | the key the admin screen asks for once |
+
+The admin API is protected by `ADMIN_KEY`, not by Cloudflare Access, so an
+Access login redirect cannot break it. Access can still guard `/admin` itself;
+if it does, remove any Access application covering `/api/admin`.
 
 ## First run
 
-1. Create the D1 database `sister-tutor-db` and run `schema.sql` in its console.
-2. Bind it to the Pages project as `DB` for Production and Preview.
-3. Add secrets `TOKEN_KEY` and `ADMIN_EMAIL`.
-4. Redeploy. Open `/api/health`; it should report `"db": "connected"`.
-5. Put `/admin` and `/api/admin` behind Cloudflare Access.
-6. Issue the first licence from `/admin`.
+1. Create the D1 database `sister-tutor-db`, run `schema.sql`.
+2. Bind it as `DB` for Production and Preview.
+3. Set `TOKEN_KEY` and `ADMIN_KEY`, redeploy.
+4. Open `/api/health`, expect `"db": "connected"`.
+5. Open `/admin`, enter the admin key once, issue the first licence.
+
+## Themes
+
+Two themes, Night shift (default) and Clinic light, switched from the header
+or the Me tab. The choice is stored per device. `?theme=light` forces one.
 
 ## Content
 
-`public/content/year1-block1.json` holds courses, topics, revision notes and
-questions. Six topics across three courses are live; the rest of Year I Block I
-is listed under `planned` and is being written.
-
-Every question carries a `source` and a `reviewed` flag. Items with
-`"reviewed": false` show a visible flag in the app and must not appear in paid
-mock papers until a nurse educator signs them off.
+`public/content/year1-block1.json` holds courses, topics, notes and questions.
+Every question carries a `source` and a `reviewed` flag; unreviewed items show
+a visible flag and must stay out of paid papers until signed off.

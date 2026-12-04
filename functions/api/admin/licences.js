@@ -20,10 +20,12 @@ function newCode() {
 }
 
 export async function onRequest({ request, env }) {
-  const email = (request.headers.get('cf-access-authenticated-user-email') || '').toLowerCase();
-  if (!email) return json({ error: 'Sign in through Cloudflare Access first.' }, 401);
-  if (env.ADMIN_EMAIL && email !== String(env.ADMIN_EMAIL).toLowerCase()) {
-    return json({ error: 'This account is not the administrator.' }, 403);
+  if (!env.ADMIN_KEY) {
+    return json({ error: 'No ADMIN_KEY secret is set in Cloudflare Pages. Add it, then redeploy.' }, 500);
+  }
+  const key = request.headers.get('x-admin-key') || '';
+  if (key !== env.ADMIN_KEY) {
+    return json({ error: 'That admin key was not accepted.' }, 401);
   }
   if (!env.DB) return json({ error: 'The licence database is not connected.' }, 500);
 
@@ -72,13 +74,13 @@ export async function onRequest({ request, env }) {
 
   if (action === 'reset') {
     await env.DB.prepare('delete from devices where code = ?').bind(code).run();
-    return json({ ok: true, code: code, message: 'Devices cleared. The learner activates again on the new phone.' });
+    return json({ ok: true, code: code });
   }
 
   if (action === 'block' || action === 'unblock') {
     await env.DB.prepare('update licences set status = ? where code = ?')
       .bind(action === 'block' ? 'blocked' : 'active', code).run();
-    return json({ ok: true, code: code, status: action === 'block' ? 'blocked' : 'active' });
+    return json({ ok: true, code: code });
   }
 
   if (action === 'delete') {
