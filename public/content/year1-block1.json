@@ -1,0 +1,698 @@
+{
+  "block": "Year I Block I",
+  "block_hours": 520,
+  "source": "MoHCC Registered General Nurse Teaching Guide, October 2023",
+  "courses": [
+    {
+      "id": "anatomy",
+      "title": "Anatomy and Physiology",
+      "topics": [
+        {
+          "id": "cell",
+          "title": "The cell",
+          "notes": {
+            "summary": "The cell is the smallest living unit of the body. Every tissue, organ and system is built from cells, so the structure and function of the cell explains almost everything that follows in anatomy and in disease.",
+            "key_points": [
+              "The cell membrane controls what enters and leaves the cell. It is selectively permeable.",
+              "The nucleus holds the DNA and controls cell activity and division.",
+              "Mitochondria release energy as ATP through respiration, so they are dense in muscle and liver cells.",
+              "Ribosomes make protein. The rough endoplasmic reticulum and Golgi apparatus package and transport it.",
+              "Lysosomes contain digestive enzymes that break down worn cell parts and material taken into the cell.",
+              "Movement across the membrane happens by diffusion, osmosis, filtration or active transport. Only active transport needs ATP."
+            ],
+            "numbers": [
+              "A normal human somatic cell has 46 chromosomes, arranged in 23 pairs.",
+              "Mitosis produces two daughter cells with the same 46 chromosomes as the parent cell.",
+              "Meiosis produces gametes with 23 chromosomes."
+            ],
+            "exam_traps": [
+              "Osmosis moves water only, not solute. Diffusion moves any particle down its concentration gradient.",
+              "Mitosis is body cell division; meiosis is sex cell division. Examiners swap these.",
+              "Active transport is the one that needs energy and can move against a gradient."
+            ],
+            "source": "Waugh and Grant, Ross and Wilson Anatomy and Physiology in Health and Illness, chapters 1 to 3."
+          },
+          "questions": [
+            {
+              "id": "cell-1",
+              "stem": "Which organelle releases most of the energy used by the cell?",
+              "options": ["Ribosome", "Mitochondrion", "Lysosome", "Golgi apparatus"],
+              "answer": 1,
+              "why": "The mitochondrion carries out aerobic respiration and releases energy as ATP. Cells with high energy demand, such as cardiac muscle and liver cells, contain large numbers of mitochondria.",
+              "why_not": "Ribosomes make protein. Lysosomes digest worn cell parts. The Golgi apparatus packages and transports protein.",
+              "source": "Ross and Wilson, chapter 1, the internal structures of the cell.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-2",
+              "stem": "Protein synthesis takes place on which structure?",
+              "options": ["Ribosome", "Centriole", "Nucleolus", "Cell membrane"],
+              "answer": 0,
+              "why": "Ribosomes read messenger RNA and assemble amino acids into protein. They sit free in the cytoplasm or attached to the rough endoplasmic reticulum.",
+              "why_not": "The centriole assists in cell division. The nucleolus makes ribosomal RNA. The cell membrane controls what passes in and out.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-3",
+              "stem": "The movement of water across a semi-permeable membrane from a weaker solution to a stronger solution is called:",
+              "options": ["Diffusion", "Filtration", "Osmosis", "Active transport"],
+              "answer": 2,
+              "why": "Osmosis is the movement of water only, across a semi-permeable membrane, from the side with less solute to the side with more solute. It explains why cells swell in pure water and shrink in strong saline.",
+              "why_not": "Diffusion moves any dissolved particle down its gradient. Filtration is driven by pressure. Active transport uses ATP.",
+              "source": "Ross and Wilson, chapter 1, movement of substances across the membrane.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-4",
+              "stem": "Which process moves a substance against its concentration gradient and requires ATP?",
+              "options": ["Simple diffusion", "Facilitated diffusion", "Osmosis", "Active transport"],
+              "answer": 3,
+              "why": "Active transport uses energy from ATP to move substances from a lower to a higher concentration. The sodium-potassium pump is the classic example.",
+              "why_not": "Simple and facilitated diffusion and osmosis all move down a gradient without energy.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-5",
+              "stem": "A body cell divides to produce two cells with the same number of chromosomes as itself. This is:",
+              "options": ["Meiosis", "Mitosis", "Osmosis", "Phagocytosis"],
+              "answer": 1,
+              "why": "Mitosis is the division of somatic cells. Each daughter cell receives 46 chromosomes, identical to the parent, which is how tissues grow and repair.",
+              "why_not": "Meiosis halves the chromosome number to 23 and produces gametes. Osmosis and phagocytosis are not forms of cell division.",
+              "source": "Ross and Wilson, chapter 3, cell division.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-6",
+              "stem": "Which structure controls the movement of substances into and out of the cell?",
+              "options": ["Nuclear membrane", "Cytoplasm", "Cell membrane", "Nucleolus"],
+              "answer": 2,
+              "why": "The cell membrane is selectively permeable. It allows some substances through by diffusion and osmosis and moves others by active transport or vesicles.",
+              "why_not": "The nuclear membrane surrounds the nucleus. Cytoplasm is the living material inside the cell. The nucleolus makes ribosomal RNA.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-7",
+              "stem": "Which organelle contains digestive enzymes that break down worn out cell parts?",
+              "options": ["Lysosome", "Mitochondrion", "Ribosome", "Endoplasmic reticulum"],
+              "answer": 0,
+              "why": "Lysosomes hold hydrolytic enzymes and digest material taken into the cell and worn out organelles. They are abundant in phagocytic white cells.",
+              "why_not": "Mitochondria release energy. Ribosomes build protein. The endoplasmic reticulum synthesises and transports materials.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "cell-8",
+              "stem": "How many chromosomes are found in a normal human somatic cell?",
+              "options": ["23", "44", "46", "48"],
+              "answer": 2,
+              "why": "A somatic cell has 46 chromosomes, that is 23 pairs, one of each pair from each parent.",
+              "why_not": "23 is the number in a gamete. 44 and 48 are not the human diploid number; 47 occurs in trisomy such as Down syndrome.",
+              "source": "Ross and Wilson, chapter 3.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "tissues",
+          "title": "Tissues",
+          "notes": {
+            "summary": "A tissue is a group of similar cells working together for one function. The four basic types are epithelial, connective, muscle and nervous tissue. Every organ is a combination of them, and knowing which type is damaged explains the signs a patient shows.",
+            "key_points": [
+              "Epithelial tissue covers surfaces, lines cavities and forms glands. It has little intercellular material and sits on a basement membrane.",
+              "Simple squamous epithelium is one cell thick and allows exchange, as in the alveoli and blood capillaries.",
+              "Ciliated columnar epithelium lines the respiratory tract and moves mucus upwards.",
+              "Connective tissue supports, binds and protects. It includes loose and dense tissue, cartilage, bone and blood.",
+              "Skeletal muscle is striated and voluntary. Smooth muscle is involuntary and found in gut and blood vessels. Cardiac muscle is striated, involuntary and has intercalated discs.",
+              "Nervous tissue conducts impulses and is made of neurons and supporting cells."
+            ],
+            "exam_traps": [
+              "Cardiac muscle is striated like skeletal muscle but is not voluntary.",
+              "Blood and bone are connective tissues, not separate categories.",
+              "Epithelium has no blood vessels of its own; it is nourished by diffusion from the tissue beneath."
+            ],
+            "source": "Waugh and Grant, Ross and Wilson Anatomy and Physiology in Health and Illness, chapter 4."
+          },
+          "questions": [
+            {
+              "id": "tissue-1",
+              "stem": "Which tissue covers body surfaces and lines cavities?",
+              "options": ["Connective", "Epithelial", "Muscle", "Nervous"],
+              "answer": 1,
+              "why": "Epithelial tissue forms the covering of the skin, the lining of hollow organs and the lining of body cavities, and it forms glands.",
+              "why_not": "Connective tissue supports and binds. Muscle contracts. Nervous tissue conducts impulses.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-2",
+              "stem": "Which epithelium allows rapid gas exchange in the alveoli?",
+              "options": ["Simple squamous", "Stratified squamous", "Simple cuboidal", "Transitional"],
+              "answer": 0,
+              "why": "Simple squamous epithelium is a single flat layer, so oxygen and carbon dioxide cross it quickly. The same tissue lines blood capillaries.",
+              "why_not": "Stratified squamous is thick and protective, as in skin. Cuboidal forms tubules and glands. Transitional stretches, as in the bladder.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-3",
+              "stem": "Which muscle type is striated but involuntary?",
+              "options": ["Skeletal", "Smooth", "Cardiac", "Voluntary"],
+              "answer": 2,
+              "why": "Cardiac muscle shows striations like skeletal muscle but contracts without conscious control, and its fibres are joined by intercalated discs so the heart beats as one unit.",
+              "why_not": "Skeletal muscle is striated and voluntary. Smooth muscle is involuntary but not striated. Voluntary is not a tissue type.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-4",
+              "stem": "Cartilage, bone and blood are all examples of which tissue type?",
+              "options": ["Epithelial", "Nervous", "Connective", "Muscle"],
+              "answer": 2,
+              "why": "All three have cells separated by a large amount of intercellular matrix, which is the defining feature of connective tissue.",
+              "why_not": "Epithelial tissue is cells packed closely together. Nervous tissue conducts impulses. Muscle tissue contracts.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-5",
+              "stem": "Which epithelium lines the trachea and moves mucus towards the throat?",
+              "options": ["Simple cuboidal", "Ciliated columnar", "Stratified squamous", "Simple squamous"],
+              "answer": 1,
+              "why": "Ciliated columnar epithelium carries cilia on its surface. The cilia beat in one direction and move trapped dust and mucus upwards, which is the mucociliary escalator.",
+              "why_not": "Cuboidal forms tubules. Stratified squamous protects against friction. Simple squamous allows exchange and has no cilia.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-6",
+              "stem": "Which muscle type is under voluntary control?",
+              "options": ["Cardiac", "Smooth", "Skeletal", "Autonomic"],
+              "answer": 2,
+              "why": "Skeletal muscle is attached to bone and contracts under conscious control through the somatic nervous system.",
+              "why_not": "Cardiac and smooth muscle are involuntary. Autonomic refers to the nerve supply, not a muscle type.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-7",
+              "stem": "Which tissue conducts electrical impulses around the body?",
+              "options": ["Epithelial", "Connective", "Nervous", "Muscle"],
+              "answer": 2,
+              "why": "Nervous tissue is made of neurons, which carry impulses, and supporting glial cells. It forms the brain, spinal cord and peripheral nerves.",
+              "why_not": "Epithelium covers, connective supports, muscle contracts.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            },
+            {
+              "id": "tissue-8",
+              "stem": "Which feature is typical of epithelial tissue?",
+              "options": ["A large amount of intercellular matrix", "Cells packed closely together with little matrix", "Contractile fibres", "Long conducting processes"],
+              "answer": 1,
+              "why": "Epithelial cells sit tightly together with very little material between them, which is what makes the layer a barrier.",
+              "why_not": "A large matrix is connective tissue. Contractile fibres are muscle. Long conducting processes are neurons.",
+              "source": "Ross and Wilson, chapter 4.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "homeostasis",
+          "title": "Homeostasis and body fluids",
+          "notes": {
+            "summary": "Homeostasis is the maintenance of a stable internal environment despite changes outside. Temperature, pH, glucose, water and electrolytes are all held within narrow limits by feedback. Most of what you do on the ward is helping a patient whose homeostasis has failed.",
+            "key_points": [
+              "Negative feedback reverses a change and restores the normal value. It controls temperature, blood glucose, pH and fluid balance.",
+              "Positive feedback amplifies a change and is rare. Labour contractions and blood clotting are examples.",
+              "The nervous system responds within seconds; the endocrine system responds in minutes to hours but its effect lasts longer.",
+              "The kidneys regulate water, electrolyte and acid-base balance, and they are the main long-term regulator of blood pressure.",
+              "Insulin lowers blood glucose; glucagon, adrenaline and cortisol raise it.",
+              "Sweating and vasodilation cool the body; shivering and vasoconstriction conserve heat."
+            ],
+            "numbers": [
+              "Normal core body temperature is about 37 degrees Celsius.",
+              "Normal arterial blood pH is 7.35 to 7.45.",
+              "Water is about 60 per cent of body weight in an adult male, less in women, older adults and people with more fat."
+            ],
+            "exam_traps": [
+              "Negative feedback is the usual mechanism, not the abnormal one. The name refers to opposing the change, not to something bad.",
+              "Blood pH below 7.35 is acidosis, above 7.45 is alkalosis. Learn the direction, not just the numbers.",
+              "Vasodilation loses heat; vasoconstriction conserves it. Candidates reverse these under pressure."
+            ],
+            "source": "Waugh and Grant, Ross and Wilson Anatomy and Physiology in Health and Illness, chapter 1; Brunner and Suddarth, fluid and electrolyte balance."
+          },
+          "questions": [
+            {
+              "id": "homeo-1",
+              "stem": "Homeostasis is best defined as:",
+              "options": ["The body's response to infection", "Maintenance of a stable internal environment", "The constant loss of body water", "The process of cell division"],
+              "answer": 1,
+              "why": "Homeostasis keeps temperature, pH, glucose, water and electrolytes within narrow limits so that cells and enzymes can work properly, whatever is happening outside the body.",
+              "why_not": "Infection response is one example of many. Water loss is a threat to homeostasis, not the definition. Cell division is growth and repair.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-2",
+              "stem": "Sweating when the body is hot, which lowers the temperature back to normal, is an example of:",
+              "options": ["Positive feedback", "Negative feedback", "Active transport", "Osmosis"],
+              "answer": 1,
+              "why": "The response opposes the original change, so it is negative feedback. Almost all homeostatic control works this way.",
+              "why_not": "Positive feedback amplifies the change. Active transport and osmosis are movement of substances, not control systems.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-3",
+              "stem": "The normal pH range of arterial blood is:",
+              "options": ["7.25 to 7.35", "7.35 to 7.45", "7.45 to 7.55", "7.00 to 7.10"],
+              "answer": 1,
+              "why": "Arterial blood is kept between 7.35 and 7.45. Below that is acidosis, above it is alkalosis, and both disturb enzyme action and cell function.",
+              "why_not": "The other ranges lie outside the accepted normal and describe acidaemia or alkalaemia.",
+              "source": "Ross and Wilson, chapter 1; Brunner and Suddarth, acid-base balance.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-4",
+              "stem": "Which organ is the main long-term regulator of water and electrolyte balance?",
+              "options": ["Liver", "Lung", "Kidney", "Spleen"],
+              "answer": 2,
+              "why": "The kidneys adjust how much water and electrolyte is reabsorbed or excreted, and they control acid-base balance by excreting or conserving hydrogen and bicarbonate.",
+              "why_not": "The liver metabolises and stores. The lungs regulate carbon dioxide. The spleen filters blood and stores lymphocytes.",
+              "source": "Ross and Wilson, chapter 1; Brunner and Suddarth.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-5",
+              "stem": "Normal core body temperature is approximately:",
+              "options": ["35 degrees Celsius", "37 degrees Celsius", "39 degrees Celsius", "40 degrees Celsius"],
+              "answer": 1,
+              "why": "The core temperature is held at about 37 degrees Celsius, with small daily variation. Values at 39 and 40 degrees indicate significant fever.",
+              "why_not": "35 degrees is hypothermia. 39 and 40 degrees are pyrexia, not normal.",
+              "source": "Ross and Wilson, chapter 1; Brunner and Suddarth, temperature regulation.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-6",
+              "stem": "Which hormone lowers blood glucose?",
+              "options": ["Glucagon", "Adrenaline", "Insulin", "Cortisol"],
+              "answer": 2,
+              "why": "Insulin, released by the beta cells of the pancreas, moves glucose into cells and lowers blood glucose. Its deficiency or failure of its action causes diabetes mellitus.",
+              "why_not": "Glucagon, adrenaline and cortisol all raise blood glucose by promoting glycogen breakdown or gluconeogenesis.",
+              "source": "Ross and Wilson, chapter 1 and the endocrine chapter.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-7",
+              "stem": "In negative feedback, the body's response does what to the original stimulus?",
+              "options": ["Increases it", "Opposes it", "Ignores it", "Converts it into a hormone"],
+              "answer": 1,
+              "why": "The response reverses the direction of the change, bringing the value back towards the set point. That is why it is called negative feedback.",
+              "why_not": "Increasing the stimulus is positive feedback, which is rare and limited to events such as labour and clotting.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            },
+            {
+              "id": "homeo-8",
+              "stem": "Which system responds most quickly to a change in the internal environment?",
+              "options": ["Endocrine", "Nervous", "Digestive", "Lymphatic"],
+              "answer": 1,
+              "why": "The nervous system acts within seconds through nerve impulses. The endocrine system takes minutes to hours because it works through hormones in the blood.",
+              "why_not": "Digestive and lymphatic systems are not the fast control systems for homeostasis.",
+              "source": "Ross and Wilson, chapter 1.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": "Nursing Foundation I",
+      "topics": [
+        {
+          "id": "vitals",
+          "title": "Vital signs",
+          "notes": {
+            "summary": "Temperature, pulse, respiration, blood pressure and oxygen saturation are the measurements that tell you how well a patient is compensating. You will take them more often than anything else you do, and a missed change is one of the most common reasons a deteriorating patient is picked up late.",
+            "key_points": [
+              "Take observations on admission, then at the frequency set by the patient's condition and local policy.",
+              "Count respirations for a full minute without telling the patient, because breathing changes when people know it is being counted.",
+              "Record the site used for temperature and for pulse, because different sites give different readings.",
+              "A rising pulse with a rising respiratory rate and falling blood pressure suggests shock until proved otherwise.",
+              "Report a change rather than waiting for the next routine round."
+            ],
+            "numbers": [
+              "Adult pulse at rest: 60 to 100 beats per minute.",
+              "Adult respiratory rate at rest: 12 to 20 breaths per minute.",
+              "Adult oral temperature: 36.5 to 37.2 degrees Celsius.",
+              "Adult blood pressure: below 120 over 80 is normal; 140 over 90 or above is hypertension.",
+              "Oxygen saturation on air: 94 to 98 per cent."
+            ],
+            "red_flags": [
+              "Respiratory rate above 25 or below 8.",
+              "Systolic blood pressure below 90 mmHg with a rising pulse.",
+              "Oxygen saturation below 92 per cent on room air.",
+              "Temperature above 38 degrees Celsius with rigors, or below 35 degrees."
+            ],
+            "exam_traps": [
+              "Bradycardia is below 60, tachycardia above 100. Do not confuse them with hypotension and hypertension.",
+              "Blood pressure is written systolic first, diastolic second.",
+              "A normal blood pressure does not exclude shock in a young fit adult, who compensates until they collapse."
+            ],
+            "source": "Brunner and Suddarth, vital signs; MoHCC nursing procedure manual; local ward observation charts."
+          },
+          "questions": [
+            {
+              "id": "vital-1",
+              "stem": "The normal resting pulse range for an adult is:",
+              "options": ["40 to 60 beats per minute", "60 to 100 beats per minute", "100 to 120 beats per minute", "120 to 140 beats per minute"],
+              "answer": 1,
+              "why": "An adult at rest normally has a pulse between 60 and 100 beats per minute. Below 60 is bradycardia, above 100 is tachycardia.",
+              "why_not": "40 to 60 is bradycardia for most adults. 100 and above is tachycardia.",
+              "source": "Brunner and Suddarth, vital signs.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-2",
+              "stem": "The normal adult respiratory rate at rest is:",
+              "options": ["8 to 12 breaths per minute", "12 to 20 breaths per minute", "20 to 28 breaths per minute", "28 to 36 breaths per minute"],
+              "answer": 1,
+              "why": "Twelve to twenty breaths per minute is normal for an adult at rest. A rising rate is often the earliest sign of deterioration.",
+              "why_not": "Below 12 is bradypnoea. Above 20 is tachypnoea, and above 25 is a red flag.",
+              "source": "Brunner and Suddarth, vital signs.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-3",
+              "stem": "Which temperature is within the normal adult oral range?",
+              "options": ["35.0 degrees Celsius", "36.8 degrees Celsius", "38.5 degrees Celsius", "39.5 degrees Celsius"],
+              "answer": 1,
+              "why": "Normal oral temperature is about 36.5 to 37.2 degrees Celsius, so 36.8 is normal.",
+              "why_not": "35.0 is hypothermia. 38.5 and 39.5 are fever.",
+              "source": "Brunner and Suddarth, vital signs.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-4",
+              "stem": "An adult with a blood pressure of 150 over 95 mmHg is classified as having:",
+              "options": ["Normal blood pressure", "Hypotension", "Hypertension", "A pulse deficit"],
+              "answer": 2,
+              "why": "A reading of 140 over 90 mmHg or above is hypertension. Both the systolic and diastolic values here are above the threshold.",
+              "why_not": "Normal is below 120 over 80. Hypotension is a low reading, not a high one. A pulse deficit compares apex and radial rates.",
+              "source": "Brunner and Suddarth, hypertension; WHO blood pressure classification.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-5",
+              "stem": "When counting respirations, the nurse should:",
+              "options": ["Tell the patient so they breathe normally", "Count for 15 seconds and multiply by four", "Count for a full minute without telling the patient", "Ask the patient to breathe deeply"],
+              "answer": 2,
+              "why": "Breathing changes when a patient knows it is being observed, so the nurse counts for a full minute while appearing to still be taking the pulse.",
+              "why_not": "Telling the patient alters the rate. Counting for 15 seconds multiplies any error. Deep breathing changes the pattern being measured.",
+              "source": "Brunner and Suddarth, assessing respiration.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-6",
+              "stem": "A pulse rate of 118 beats per minute in a resting adult is called:",
+              "options": ["Bradycardia", "Tachycardia", "Hypotension", "Dyspnoea"],
+              "answer": 1,
+              "why": "A resting rate above 100 beats per minute is tachycardia. It can follow pain, fever, dehydration, blood loss or anxiety, and it needs a cause.",
+              "why_not": "Bradycardia is below 60. Hypotension refers to blood pressure. Dyspnoea refers to breathing difficulty.",
+              "source": "Brunner and Suddarth, vital signs.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-7",
+              "stem": "A normal oxygen saturation for an adult breathing room air is:",
+              "options": ["80 to 85 per cent", "85 to 90 per cent", "94 to 98 per cent", "100 per cent only"],
+              "answer": 2,
+              "why": "Normal saturation on air is 94 to 98 per cent. Below 92 per cent is a red flag and needs reporting.",
+              "why_not": "The lower ranges indicate hypoxaemia. A fixed 100 per cent is not the definition of normal.",
+              "source": "Brunner and Suddarth, oxygen saturation monitoring.",
+              "reviewed": false
+            },
+            {
+              "id": "vital-8",
+              "stem": "Which set of observations most suggests that a patient may be deteriorating?",
+              "options": ["Pulse 72, respirations 16, blood pressure 120 over 78", "Pulse 112, respirations 26, blood pressure 96 over 60", "Pulse 64, respirations 14, blood pressure 118 over 74", "Pulse 80, respirations 18, blood pressure 126 over 82"],
+              "answer": 1,
+              "why": "A rising pulse and respiratory rate with a falling systolic pressure is the pattern of compensated shock moving towards decompensation. It needs immediate escalation.",
+              "why_not": "The other sets are within normal limits.",
+              "source": "Brunner and Suddarth, shock; early warning observation charts.",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "pressure",
+          "title": "Pressure area care",
+          "notes": {
+            "summary": "A pressure ulcer forms where tissue is squeezed between bone and a surface for long enough to cut off its blood supply. Most are preventable with assessment, repositioning, skin care and nutrition. Prevention is nursing work, and it is measured.",
+            "key_points": [
+              "Pressure damage starts with redness that does not blanch when pressed. That is a stage 1 ulcer, not a normal mark.",
+              "Reposition at least every two hours, or as local policy sets, and record the position used.",
+              "Assess risk on admission and whenever the patient's condition changes, using a recognised tool.",
+              "Keep skin clean and dry, but do not massage reddened areas, because massage causes more damage.",
+              "Nutrition and hydration matter. A malnourished patient breaks down faster.",
+              "Use a pressure redistributing mattress or cushion for patients at risk."
+            ],
+            "numbers": [
+              "Reposition at least two hourly for an adult at risk, unless a specialist plan says otherwise.",
+              "Common sites lying on the back: sacrum, heels, occiput, scapulae, elbows.",
+              "Common sites lying on the side: greater trochanter, malleoli, ear, shoulder."
+            ],
+            "red_flags": [
+              "Non-blanching redness over a bony point.",
+              "Broken skin, blistering or a dark purple area over a bony prominence.",
+              "A new area of numbness or pain over bone in an immobile patient."
+            ],
+            "exam_traps": [
+              "Blanching redness may be reversible; non-blanching redness is already tissue damage.",
+              "The sacrum is the commonest site in a patient lying on their back, not the heel, although heels are also common.",
+              "Massaging a reddened pressure area is wrong and is a favourite exam distractor."
+            ],
+            "source": "Brunner and Suddarth, skin integrity and wound care; MoHCC nursing procedure manual; EPUAP pressure ulcer staging."
+          },
+          "questions": [
+            {
+              "id": "press-1",
+              "stem": "Which is the most common site for a pressure ulcer in a patient lying on their back?",
+              "options": ["Greater trochanter", "Sacrum", "Knee", "Ear"],
+              "answer": 1,
+              "why": "The sacrum bears the body's weight against the mattress when a patient lies supine, so it is the commonest site. The heels are the next most common.",
+              "why_not": "The greater trochanter and ear are at risk when lying on the side. The knee is not a typical pressure point.",
+              "source": "Brunner and Suddarth, pressure ulcer risk and sites.",
+              "reviewed": false
+            },
+            {
+              "id": "press-2",
+              "stem": "How often should an adult at risk of pressure damage be repositioned, unless a specialist plan says otherwise?",
+              "options": ["Once a shift", "Every two hours", "Every eight hours", "Only when they complain"],
+              "answer": 1,
+              "why": "Repositioning at least every two hours relieves pressure before the blood supply is cut off for long enough to cause damage. The interval is recorded and adjusted to the individual.",
+              "why_not": "Once a shift and every eight hours are far too long. Waiting for a complaint is unsafe because immobile patients may not feel the damage.",
+              "source": "Brunner and Suddarth, pressure ulcer prevention; local policy.",
+              "reviewed": false
+            },
+            {
+              "id": "press-3",
+              "stem": "A red area over the sacrum that does not turn white when pressed is:",
+              "options": ["Normal for an immobile patient", "A stage 1 pressure ulcer", "A bruise that needs no action", "A sign of dehydration only"],
+              "answer": 1,
+              "why": "Non-blanching erythema of intact skin is stage 1 pressure damage. Pressure must be relieved and the area documented and reported.",
+              "why_not": "It is not normal, not simply a bruise, and not explained by dehydration alone.",
+              "source": "Brunner and Suddarth; EPUAP staging.",
+              "reviewed": false
+            },
+            {
+              "id": "press-4",
+              "stem": "Which patient is at highest risk of pressure damage?",
+              "options": ["A mobile patient with a fractured wrist", "An immobile, malnourished patient who is incontinent", "A patient walking to the toilet independently", "A patient with a mild headache"],
+              "answer": 1,
+              "why": "Immobility removes the ability to relieve pressure, malnutrition reduces the skin's ability to repair, and incontinence keeps skin moist and macerated. Together they multiply the risk.",
+              "why_not": "The other patients can move themselves and have intact nutrition and skin.",
+              "source": "Brunner and Suddarth, risk factors for pressure ulceration.",
+              "reviewed": false
+            },
+            {
+              "id": "press-5",
+              "stem": "When a patient lies on their side, which bony point is most at risk?",
+              "options": ["Sacrum", "Greater trochanter", "Occiput", "Heel of the upper leg only"],
+              "answer": 1,
+              "why": "The greater trochanter of the femur takes the body's weight against the mattress in the lateral position, along with the malleoli, ear and shoulder.",
+              "why_not": "The sacrum and occiput are at risk when lying on the back.",
+              "source": "Brunner and Suddarth, pressure area sites.",
+              "reviewed": false
+            },
+            {
+              "id": "press-6",
+              "stem": "What is the purpose of a pressure redistributing mattress?",
+              "options": ["To keep the patient warm", "To spread body weight over a larger area", "To prevent incontinence", "To replace the need for repositioning"],
+              "answer": 1,
+              "why": "It increases the contact area and lowers the pressure at any one point. It reduces risk but does not remove the need to reposition and check the skin.",
+              "why_not": "Warmth and continence are separate concerns, and no mattress replaces repositioning.",
+              "source": "Brunner and Suddarth, pressure relieving equipment.",
+              "reviewed": false
+            },
+            {
+              "id": "press-7",
+              "stem": "Which action is correct when non-blanching redness is found over the sacrum?",
+              "options": ["Massage the area to improve circulation", "Relieve the pressure, document it and report it", "Apply a hot water bottle", "Leave it until the next shift"],
+              "answer": 1,
+              "why": "Relieving pressure limits further damage, and documenting and reporting starts the prevention plan and creates the record that protects the patient.",
+              "why_not": "Massage damages tissue that is already compromised. Heat adds to the injury. Leaving it allows progression.",
+              "source": "Brunner and Suddarth; EPUAP prevention guidance.",
+              "reviewed": false
+            },
+            {
+              "id": "press-8",
+              "stem": "Which single factor most increases a patient's risk of pressure damage?",
+              "options": ["Immobility", "Mild anaemia", "A visit from relatives", "A high fluid intake"],
+              "answer": 0,
+              "why": "Immobility is the central risk factor, because the patient cannot shift weight off a bony point. It is why repositioning is the core of prevention.",
+              "why_not": "Mild anaemia contributes but is not the main factor. Relatives and fluid intake do not increase risk; good hydration reduces it.",
+              "source": "Brunner and Suddarth, risk assessment.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "micro",
+      "title": "Microbiology",
+      "topics": [
+        {
+          "id": "organisms",
+          "title": "Micro-organisms and infection",
+          "notes": {
+            "summary": "Micro-organisms are everywhere, and only some cause disease. Understanding the types, how they spread and how they are destroyed is the basis of infection prevention, which is the part of patient safety most under your direct control.",
+            "key_points": [
+              "Bacteria are single cells that multiply by division and can usually be treated with antibiotics.",
+              "Viruses are much smaller, cannot multiply without a host cell, and do not respond to antibiotics.",
+              "Fungi include yeasts and moulds. Protozoa are single celled organisms such as the malaria parasite.",
+              "The chain of infection has six links: organism, reservoir, exit, transmission, entry and a susceptible host. Breaking any one link prevents infection.",
+              "Hand hygiene is the single most effective action and is taken before and after every patient contact.",
+              "Sterilisation destroys all micro-organisms including spores. Disinfection reduces numbers but does not reliably destroy spores."
+            ],
+            "numbers": [
+              "Autoclave sterilisation: 121 degrees Celsius at 15 pounds per square inch for 15 to 20 minutes.",
+              "Gram staining separates bacteria into Gram positive, which stain purple, and Gram negative, which stain pink."
+            ],
+            "red_flags": [
+              "A patient with fever, rigors and a rising pulse after a procedure.",
+              "Wound redness spreading beyond its edge, with purulent discharge.",
+              "Diarrhoea in a patient who has been on antibiotics, which may be Clostridioides difficile."
+            ],
+            "exam_traps": [
+              "Antibiotics do not treat viruses. This is one of the most common exam questions and one of the most common prescribing errors.",
+              "Disinfection is not sterilisation. Only sterilisation removes spores.",
+              "Standard precautions apply to every patient, not only to those known to be infectious."
+            ],
+            "source": "Ross and Wilson, chapter 5; MoHCC infection prevention and control guidelines; Brunner and Suddarth, infection control."
+          },
+          "questions": [
+            {
+              "id": "micro-1",
+              "stem": "Which group of micro-organisms can only multiply inside a living host cell?",
+              "options": ["Bacteria", "Viruses", "Fungi", "Protozoa"],
+              "answer": 1,
+              "why": "Viruses have no machinery of their own, so they must enter a host cell and use its apparatus to replicate. This is why antibiotics do not work on them.",
+              "why_not": "Bacteria, fungi and protozoa are complete cells that can multiply on their own given the right conditions.",
+              "source": "Ross and Wilson, chapter 5.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-2",
+              "stem": "Which test separates bacteria into Gram positive and Gram negative groups?",
+              "options": ["Ziehl-Neelsen stain", "Gram stain", "Culture and sensitivity", "Full blood count"],
+              "answer": 1,
+              "why": "The Gram stain colours Gram positive organisms purple and Gram negative organisms pink, according to the structure of their cell wall. It guides early treatment before culture results return.",
+              "why_not": "Ziehl-Neelsen is for acid fast bacilli such as tuberculosis. Culture identifies the organism and its sensitivities but is not the Gram stain. A full blood count is not a microbiological test.",
+              "source": "Ross and Wilson, chapter 5; laboratory practice.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-3",
+              "stem": "The standard conditions for autoclave sterilisation are:",
+              "options": ["100 degrees Celsius for 5 minutes", "121 degrees Celsius at 15 psi for 15 to 20 minutes", "60 degrees Celsius for one hour", "Room temperature for 24 hours"],
+              "answer": 1,
+              "why": "Moist heat at 121 degrees Celsius and 15 pounds per square inch for 15 to 20 minutes destroys all micro-organisms including bacterial spores.",
+              "why_not": "The other conditions are insufficient to destroy spores and do not sterilise.",
+              "source": "MoHCC infection prevention and control guidelines; Ross and Wilson, chapter 5.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-4",
+              "stem": "What is the difference between sterilisation and disinfection?",
+              "options": ["There is no difference", "Sterilisation destroys all micro-organisms including spores; disinfection reduces numbers but may not destroy spores", "Disinfection is stronger than sterilisation", "Sterilisation only applies to skin"],
+              "answer": 1,
+              "why": "Sterilisation is complete destruction of all micro-organisms including spores, usually by autoclave. Disinfection reduces the number of organisms on a surface or skin but does not reliably kill spores.",
+              "why_not": "They are different processes, disinfection is the weaker of the two, and sterilisation applies to equipment rather than skin.",
+              "source": "MoHCC infection prevention and control guidelines.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-5",
+              "stem": "Hand hygiene before and after patient contact mainly breaks which link in the chain of infection?",
+              "options": ["The susceptible host", "The mode of transmission", "The reservoir only", "The exit only"],
+              "answer": 1,
+              "why": "Hands are the commonest vehicle carrying organisms from one patient or surface to another, so cleaning them interrupts transmission at its most controllable point.",
+              "why_not": "The host's susceptibility is not changed by hand washing. Hands are not the reservoir and are only one of several exits.",
+              "source": "WHO hand hygiene guidance; MoHCC infection prevention and control guidelines.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-6",
+              "stem": "Malaria in Zimbabwe is caused by which type of organism?",
+              "options": ["A bacterium", "A virus", "A protozoan", "A fungus"],
+              "answer": 2,
+              "why": "Malaria is caused by Plasmodium, a protozoan parasite, which is transmitted by the bite of an infected female Anopheles mosquito.",
+              "why_not": "It is not bacterial, viral or fungal, which is why antibacterials and antifungals do not treat it.",
+              "source": "MoHCC malaria treatment guidelines; Ross and Wilson, chapter 5.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-7",
+              "stem": "Which of these bacteria is able to form spores?",
+              "options": ["Escherichia coli", "Clostridium tetani", "Staphylococcus aureus", "Neisseria gonorrhoeae"],
+              "answer": 1,
+              "why": "Clostridium species form spores that survive heat and drying, which is why tetanus and gas gangrene arise from wounds contaminated with soil and why sterilisation must destroy spores.",
+              "why_not": "E. coli, Staph. aureus and N. gonorrhoeae do not form spores.",
+              "source": "Ross and Wilson, chapter 5.",
+              "reviewed": false
+            },
+            {
+              "id": "micro-8",
+              "stem": "Standard precautions should be applied to:",
+              "options": ["Only patients with a known infection", "Only patients with HIV", "All patients, every time", "Only patients in theatre"],
+              "answer": 2,
+              "why": "Standard precautions assume that every patient may carry a transmissible organism, because a patient may be infectious before any diagnosis is made.",
+              "why_not": "Applying precautions only to known cases fails, since many carriers are undiagnosed.",
+              "source": "MoHCC infection prevention and control guidelines; WHO standard precautions.",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "planned": [
+    "Life Skills",
+    "Sign Language",
+    "Nursing Informatics I",
+    "Emergency Preparedness and Response",
+    "First Aid",
+    "Nursing Science and Arts",
+    "Biochemistry",
+    "Hygiene",
+    "Nutrition and Dietetics",
+    "Biophysics",
+    "Sociology",
+    "Psychology"
+  ]
+}
