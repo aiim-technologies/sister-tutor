@@ -1,4 +1,4 @@
-const CACHE = 'sister-tutor-v6';
+const CACHE = 'sister-tutor-v7';
 const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest',
                '/brand/icon.png', '/content/year1-block1.json'];
 

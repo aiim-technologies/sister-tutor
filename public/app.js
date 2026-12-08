@@ -76,7 +76,23 @@ function allTopics() {
 const topicById = id => allTopics().find(t => t.id === id);
 const allQuestions = () => allTopics().flatMap(t => t.questions.map(q => Object.assign({ topic: t.title }, q)));
 
-const S = { view: 'learn', topicId: null, session: null, result: null };
+const S = { view: 'learn', topicId: null, session: null, result: null, wr: null };
+
+// Shuffle the options of a question and remap the answer index, so the
+// correct answer is not always in the same position.
+function shuffleQ(q) {
+  const order = shuffle(q.options.map((_, i) => i));
+  return Object.assign({}, q, {
+    options: order.map(i => q.options[i]),
+    answer: order.indexOf(q.answer)
+  });
+}
+const prepared = qs => qs.map(shuffleQ);
+const WK = 'st.written';
+const weakQuestions = () => {
+  const p = LS.get(K.prog, {});
+  return allQuestions().filter(q => p[q.id] && p[q.id].n > p[q.id].c);
+};
 let tick = null;
 
 const first = n => (n || '').trim().split(/\s+/)[0] || '';
@@ -145,7 +161,7 @@ function render() {
 
   tabs.hidden = lic.mode === 'new';
   if (!tabs.hidden) {
-    const active = S.view === 'test' ? 'test' : (S.view === 'notes' || S.view === 'note') ? 'notes'
+    const active = (S.view === 'test' || S.view === 'written' || S.view === 'wr') ? 'test' : (S.view === 'notes' || S.view === 'note') ? 'notes'
       : S.view === 'me' ? 'me' : 'learn';
     tabs.innerHTML = TABS.map(t =>
       '<a class="tab' + (t.id === active ? ' on' : '') + '" href="' + t.href + '">' +
@@ -158,6 +174,8 @@ function render() {
   else if (S.view === 'note') html = viewNote();
   else if (S.view === 'session') html = viewSession();
   else if (S.view === 'result') html = viewResult();
+  else if (S.view === 'written') html = viewWrittenList();
+  else if (S.view === 'wr') html = viewWritten();
   else if (S.view === 'test') html = viewTest();
   else if (S.view === 'notes') html = viewNotes();
   else if (S.view === 'me') html = viewMe();
@@ -222,7 +240,10 @@ function viewLearn() {
   }).join('');
 
   return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero +
-    '<h3>Your topics</h3><div class="list">' + rows + '</div>';
+    '<h3>Your topics</h3><div class="list">' + rows + '</div>' +
+    (CONTENT.planned && CONTENT.planned.length
+      ? '<h3>Coming next</h3><div class="card"><p class="muted">Still to be added for Year I Block I: ' +
+        esc(CONTENT.planned.join(', ')) + '.</p></div>' : '');
 }
 
 function viewTopic() {
@@ -287,6 +308,46 @@ function viewNotes() {
       '<span class="chev">&rsaquo;</span></button>').join('') + '</div>';
 }
 
+
+function viewWrittenList() {
+  const sc = LS.get(WK, {});
+  const items = CONTENT.written || [];
+  return '<a class="back" href="#/test">&lsaquo; Tests</a><h1>Written paper practice</h1>' +
+    '<p class="sub">Guide format: essays, short notes and MCQs. Write your answer on paper first, then mark yourself against the outline.</p>' +
+    '<div class="list">' + items.map(it => {
+      const best = sc[it.id];
+      return '<a class="row" href="#/written/' + it.id + '" style="text-decoration:none;color:inherit">' +
+        '<span class="num">' + it.marks + '</span><span class="txt"><span class="ttl">' + esc(it.prompt) + '</span>' +
+        '<span class="meta">' + esc(it.type) + ' · ' + esc(it.topic) + ' · ' + it.minutes + ' min' +
+        (best ? ' · last ' + best.got + '/' + best.of : '') + '</span></span><span class="chev">&rsaquo;</span></a>';
+    }).join('') + '</div>';
+}
+
+function viewWritten() {
+  const it = (CONTENT.written || []).find(x => x.id === S.wrId);
+  if (!it) return '<p class="muted">Question not found.</p>';
+  if (!S.wr || S.wr.id !== it.id) S.wr = { id: it.id, shown: false, ticks: {} };
+  const w = S.wr;
+  const got = Object.keys(w.ticks).filter(k => w.ticks[k]).length;
+  let h = '<a class="back" href="#/written">&lsaquo; Written practice</a>' +
+    '<p class="sub" style="margin-bottom:6px">' + esc(it.type) + ' · ' + esc(it.topic) + ' · ' + it.marks + ' marks · about ' + it.minutes + ' minutes</p>' +
+    '<p class="q">' + esc(it.prompt) + '</p>';
+  if (!w.shown) {
+    return h + '<div class="card"><p class="muted">Write your answer on paper first. Set a timer for ' + it.minutes +
+      ' minutes. Then reveal the outline and tick every point you covered.</p></div>' +
+      '<button class="btn" data-act="wr-show">Reveal marking outline</button>';
+  }
+  h += '<h3>Tick what you covered</h3><div class="opts">' + it.outline.map((o, i) =>
+    '<button class="opt' + (w.ticks[i] ? ' correct' : '') + '" data-act="wr-tick" data-i="' + i + '">' + esc(o) + '</button>').join('') + '</div>';
+  const pct = Math.round(got / it.outline.length * 100);
+  h += '<div class="feedback"><h4>' + got + ' of ' + it.outline.length + ' points · ' + pct + '%</h4>' +
+    '<p>' + (pct >= 50 ? 'That is above the 50% pass mark. Learn the points you missed.' : 'Below 50%. Read the revision notes for this topic, then try again.') + '</p>' +
+    '<p class="src">Source: ' + esc(it.source) + '</p>' +
+    (it.reviewed ? '' : '<span class="flag">Not yet reviewed</span>') + '</div>' +
+    '<button class="btn" data-act="wr-save">Save my score</button>';
+  return h;
+}
+
 function viewMe() {
   const lic = licence();
   const status = lic.mode === 'active' ? 'Active until ' + esc(lic.exp)
@@ -309,7 +370,7 @@ function viewMe() {
 
 function startSession(mode, qs, extra) {
   if (!qs.length) { alert('No questions in that set yet.'); return; }
-  S.session = Object.assign({ mode: mode, qs: qs, i: 0, answers: new Array(qs.length).fill(null), revealed: false }, extra || {});
+  S.session = Object.assign({ mode: mode, qs: prepared(qs), i: 0, answers: new Array(qs.length).fill(null), revealed: false }, extra || {});
   location.hash = '#/session';
 }
 
@@ -361,6 +422,7 @@ function finishSession() {
   const wrong = [];
   let score = 0;
   s.qs.forEach((q, i) => {
+    if (s.mode !== 'practice' && s.answers[i] !== null) record(q.id, s.answers[i] === q.answer);
     if (s.answers[i] === q.answer) score++;
     else wrong.push(Object.assign({ chosen: s.answers[i] }, q));
   });
@@ -461,6 +523,15 @@ document.addEventListener('click', e => {
     startSession('paper', shuffle(allQuestions()).slice(0, 30),
       { label: 'Paper practice', ends: Date.now() + 60 * 60000 }); return;
   }
+  if (act === 'weak') { startSession('practice', shuffle(weakQuestions()).slice(0, 20), { label: 'Weak spots' }); return; }
+  if (act === 'wr-show') { if (S.wr) S.wr.shown = true; render(); return; }
+  if (act === 'wr-tick') { const i = t.dataset.i; if (S.wr) S.wr.ticks[i] = !S.wr.ticks[i]; render(); return; }
+  if (act === 'wr-save') {
+    const it = (CONTENT.written || []).find(x => x.id === S.wrId);
+    const got = Object.keys(S.wr.ticks).filter(k => S.wr.ticks[k]).length;
+    const sc = LS.get(WK, {}); sc[it.id] = { got: got, of: it.outline.length, at: today() }; LS.set(WK, sc);
+    location.hash = '#/written'; return;
+  }
   if (act === 'answer') {
     const s = S.session;
     if (!s || s.revealed) return;
@@ -484,6 +555,8 @@ function route() {
   if (p[0] === 'topic') { S.view = 'topic'; S.topicId = p[1]; }
   else if (p[0] === 'notes' && p[1]) { S.view = 'note'; S.topicId = p[1]; }
   else if (p[0] === 'notes') S.view = 'notes';
+  else if (p[0] === 'written' && p[1]) { S.view = 'wr'; S.wrId = p[1]; }
+  else if (p[0] === 'written') S.view = 'written';
   else if (p[0] === 'test') S.view = 'test';
   else if (p[0] === 'me') S.view = 'me';
   else if (p[0] === 'session') S.view = 'session';

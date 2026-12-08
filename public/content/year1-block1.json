@@ -2731,6 +2731,118 @@
        "reviewed": false
       }
      ]
+    },
+    {
+     "id": "joints",
+     "title": "Joints",
+     "notes": {
+      "summary": "A joint is where two or more bones meet. Joints are classified by structure and by how much they move.",
+      "key_points": [
+       "Fibrous joints (e.g. skull sutures) are fixed and do not move.",
+       "Cartilaginous joints (e.g. between vertebrae, pubic symphysis) allow slight movement.",
+       "Synovial joints are freely movable. They have a joint capsule, synovial membrane, synovial fluid and articular cartilage over the bone ends.",
+       "Synovial types: hinge (elbow, knee), ball-and-socket (shoulder, hip), pivot (atlas and axis, radius and ulna), gliding (carpals, tarsals), saddle (thumb) and condyloid (wrist).",
+       "Ligaments join bone to bone. Tendons join muscle to bone."
+      ],
+      "numbers": [],
+      "exam_traps": [
+       "Ligaments connect bone to bone; tendons connect muscle to bone.",
+       "The hip is ball-and-socket and the knee is a hinge joint."
+      ],
+      "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson"
+     },
+     "questions": [
+      {
+       "id": "joint-1",
+       "stem": "Which type of joint is freely movable?",
+       "options": [
+        "Fibrous",
+        "Cartilaginous",
+        "Synovial",
+        "Suture"
+       ],
+       "answer": 2,
+       "why": "Synovial joints are freely movable and contain synovial fluid.",
+       "why_not": "Fibrous joints are fixed and cartilaginous joints allow slight movement.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      },
+      {
+       "id": "joint-2",
+       "stem": "The hip joint is an example of a:",
+       "options": [
+        "Hinge joint",
+        "Ball-and-socket joint",
+        "Pivot joint",
+        "Gliding joint"
+       ],
+       "answer": 1,
+       "why": "The head of the femur fits into the acetabulum, giving movement in many directions.",
+       "why_not": "The knee and elbow are hinge joints.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      },
+      {
+       "id": "joint-3",
+       "stem": "The elbow joint is a:",
+       "options": [
+        "Ball-and-socket joint",
+        "Hinge joint",
+        "Saddle joint",
+        "Fibrous joint"
+       ],
+       "answer": 1,
+       "why": "A hinge joint moves in one plane, like a door: flexion and extension.",
+       "why_not": "Ball-and-socket joints move in several planes.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      },
+      {
+       "id": "joint-4",
+       "stem": "Ligaments connect:",
+       "options": [
+        "Muscle to bone",
+        "Bone to bone",
+        "Muscle to muscle",
+        "Skin to bone"
+       ],
+       "answer": 1,
+       "why": "Ligaments are tough fibrous bands joining bone to bone.",
+       "why_not": "Muscle to bone is a tendon.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      },
+      {
+       "id": "joint-5",
+       "stem": "Synovial fluid:",
+       "options": [
+        "Makes bones harder",
+        "Lubricates the joint and nourishes the cartilage",
+        "Produces red blood cells",
+        "Joins the bones together"
+       ],
+       "answer": 1,
+       "why": "It reduces friction and supplies nutrients to articular cartilage.",
+       "why_not": "Red cells are made in red bone marrow.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      },
+      {
+       "id": "joint-6",
+       "stem": "The sutures between the bones of the skull are:",
+       "options": [
+        "Synovial joints",
+        "Fibrous joints",
+        "Hinge joints",
+        "Ball-and-socket joints"
+       ],
+       "answer": 1,
+       "why": "Skull sutures are fibrous and fixed in adults.",
+       "why_not": "Synovial joints are freely movable.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Joints; Ross and Wilson",
+       "reviewed": false
+      }
+     ]
     }
    ],
    "hours": 147,
@@ -4104,6 +4216,167 @@
        "reviewed": false
       }
      ]
+    },
+    {
+     "id": "intakeoutput",
+     "title": "Intake and output, and flow-rate calculation",
+     "notes": {
+      "summary": "Intake and output charting shows fluid balance. Infusions must run at the prescribed rate, so you must be able to calculate drops per minute and millilitres per hour.",
+      "key_points": [
+       "Record every fluid taken in (oral, intravenous, tube feeds) and every fluid lost (urine, vomit, drainage, diarrhoea) on the chart, with times.",
+       "Change a vacoliter aseptically, label it with the date, time and your initials, and regulate the flow to the prescribed rate.",
+       "Summarise the chart at the end of each shift and over 24 hours, and report an imbalance or low urine output.",
+       "Rate in ml per hour = volume in ml divided by time in hours.",
+       "Drops per minute = (volume in ml x drop factor) divided by time in minutes. The drop factor is printed on the giving set."
+      ],
+      "numbers": [
+       "Macro giving sets are commonly 15 or 20 drops per ml; a micro-drip (paediatric) set is 60 drops per ml. Always read the packaging.",
+       "Example: 1000 ml over 8 hours with a 20 drops per ml set. 1000 x 20 = 20 000, divided by 480 minutes = about 42 drops per minute."
+      ],
+      "exam_traps": [
+       "Convert hours to minutes before calculating drops per minute.",
+       "Use the drop factor of the set in front of you, not a number from memory.",
+       "Round drops per minute to the nearest whole drop."
+      ],
+      "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)"
+     },
+     "questions": [
+      {
+       "id": "io-1",
+       "stem": "Intake and output charts are kept in order to:",
+       "options": [
+        "Record the patient's diet preferences",
+        "Monitor fluid balance",
+        "Plan visiting hours",
+        "Calculate drug doses"
+       ],
+       "answer": 1,
+       "why": "The chart compares what goes in with what comes out so that imbalance is detected early.",
+       "why_not": "Diet preference and visiting hours are not its purpose.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-2",
+       "stem": "Which of these is recorded as OUTPUT?",
+       "options": [
+        "Oral sips",
+        "Intravenous infusion",
+        "Urine",
+        "Tube feed"
+       ],
+       "answer": 2,
+       "why": "Urine, vomit, drainage and diarrhoea are output. Oral, intravenous and tube feeds are intake.",
+       "why_not": "The other three are intake.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-3",
+       "stem": "An infusion of 1000 ml is to run over 8 hours. The rate in ml per hour is:",
+       "options": [
+        "80",
+        "100",
+        "125",
+        "150"
+       ],
+       "answer": 2,
+       "why": "1000 divided by 8 equals 125 ml per hour.",
+       "why_not": "The others come from wrong division.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-4",
+       "stem": "Calculate drops per minute: 1000 ml over 8 hours, giving set 20 drops per ml.",
+       "options": [
+        "21",
+        "42",
+        "83",
+        "125"
+       ],
+       "answer": 1,
+       "why": "1000 x 20 = 20 000. 8 hours = 480 minutes. 20 000 divided by 480 = 41.7, which is 42 drops per minute.",
+       "why_not": "83 comes from using 4 hours; 125 is the ml per hour figure.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-5",
+       "stem": "Calculate drops per minute: 500 ml over 4 hours, giving set 15 drops per ml.",
+       "options": [
+        "16",
+        "31",
+        "63",
+        "125"
+       ],
+       "answer": 1,
+       "why": "500 x 15 = 7500. 4 hours = 240 minutes. 7500 divided by 240 = 31.25, which is 31 drops per minute.",
+       "why_not": "125 is the ml per hour. 63 results from halving the time.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-6",
+       "stem": "Calculate drops per minute: 1000 ml over 6 hours, micro-drip set 60 drops per ml.",
+       "options": [
+        "28",
+        "60",
+        "167",
+        "360"
+       ],
+       "answer": 2,
+       "why": "1000 x 60 = 60 000. 6 hours = 360 minutes. 60 000 divided by 360 = 166.7, which is 167 drops per minute.",
+       "why_not": "With a 60 drops per ml set, drops per minute equals the ml per hour: 1000 divided by 6 = 167.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-7",
+       "stem": "Before starting to calculate the drop rate you should first:",
+       "options": [
+        "Convert the time to minutes",
+        "Convert the volume to litres",
+        "Ask the patient how they feel",
+        "Round the drop factor to 10"
+       ],
+       "answer": 0,
+       "why": "Drops per minute uses time in minutes, so 8 hours becomes 480.",
+       "why_not": "Using hours gives a rate 60 times too large.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-8",
+       "stem": "A newly changed vacoliter should be labelled with:",
+       "options": [
+        "The ward name only",
+        "Date, time and initials",
+        "The patient's diagnosis",
+        "Nothing, the pharmacy label is enough"
+       ],
+       "answer": 1,
+       "why": "Labelling with date, time and your initials allows checking the rate and the time of change.",
+       "why_not": "Diagnosis and ward are not substitutes.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      },
+      {
+       "id": "io-9",
+       "stem": "The nurse notices a patient has passed very little urine over the shift. She should:",
+       "options": [
+        "Do nothing, intake was normal",
+        "Record it and report it",
+        "Stop recording to save time",
+        "Increase the infusion rate herself"
+       ],
+       "answer": 1,
+       "why": "Low urine output can mean dehydration, shock or kidney problems. Record and report promptly.",
+       "why_not": "Changing the infusion rate without a prescription is unsafe.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (intake and output, flow rate)",
+       "reviewed": false
+      }
+     ]
     }
    ],
    "progression": true
@@ -5242,6 +5515,576 @@
        "reviewed": false
       }
      ]
+    },
+    {
+     "id": "ipc",
+     "title": "Infection prevention: standard and transmission-based precautions",
+     "notes": {
+      "summary": "Infection prevention is applied in two tiers. Standard precautions go with every patient, whatever the diagnosis. Transmission-based precautions are added when the route of spread is known or suspected.",
+      "key_points": [
+       "Standard precautions (formerly universal precautions) apply to ALL patients regardless of diagnosis or infectious status.",
+       "Standard precautions: hand hygiene; PPE for blood, excretions and secretions; safe handling of equipment and soiled linen; prevention of needlestick and sharps injury; environmental cleaning and spills management; safe handling of waste.",
+       "Hand hygiene is the simplest, most cost-effective way to prevent healthcare-associated infection. Do it before and after touching a patient, before an aseptic procedure, after touching the patient's surroundings, and after body-fluid exposure.",
+       "Gloves do not replace hand hygiene. Remove gloves before touching clean items (phone, door handle, chart), then clean your hands.",
+       "Transmission-based precautions have three categories: contact, droplet and airborne. They are always used together with standard precautions.",
+       "Never recap, bend or break needles, and never remove a needle from a disposable syringe. Discard sharps at once into a labelled, leak-proof, puncture-resistant container, sealed when three-quarters full."
+      ],
+      "numbers": [
+       "Soap-and-water handwash: 40 to 60 seconds.",
+       "Alcohol-based hand rub: 20 to 30 seconds (hands not visibly soiled).",
+       "Surgical hand antisepsis: 2 to 3 minutes with antiseptic soap, dried with a sterile towel.",
+       "Sharps container: seal and dispose when 3/4 full.",
+       "Droplets travel usually within about a metre."
+      ],
+      "red_flags": [
+       "A needlestick or splash to the eyes or mouth: wash, report at once and assess for PEP (HIV post-exposure prophylaxis works best started within 72 hours)."
+      ],
+      "exam_traps": [
+       "A surgical mask protects against droplets. A N95 respirator is needed for airborne spread (TB, measles, chickenpox).",
+       "Gloves are not a substitute for handwashing.",
+       "Mask worn around the neck, or on a bearded face, gives no protection. Respirators should be fit-checked.",
+       "The inside of a plastic apron is clean and the outside is contaminated."
+      ],
+      "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40; MoHCC RGN Teaching Guide 2023, Year I Block I, Nursing Science and Arts (standard precautions, isolation, PEP)"
+     },
+     "questions": [
+      {
+       "id": "ipc-1",
+       "stem": "Standard precautions are applied to:",
+       "options": [
+        "Only patients with a known infection",
+        "All patients regardless of diagnosis or infectious status",
+        "Only patients with HIV",
+        "Only patients in isolation"
+       ],
+       "answer": 1,
+       "why": "Standard precautions treat every patient with the same basic level of protection because infection status is often unknown.",
+       "why_not": "The other options assume you can tell who is infectious. You cannot.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-2",
+       "stem": "A patient is diagnosed with pulmonary tuberculosis. The correct respiratory protection for the nurse is a:",
+       "options": [
+        "Cotton cloth mask",
+        "Surgical mask",
+        "N95 respirator",
+        "Plastic apron"
+       ],
+       "answer": 2,
+       "why": "TB spreads by the airborne route, so an N95 respirator that has been fit-checked is needed.",
+       "why_not": "A surgical mask is designed for large droplets. An apron protects clothing, not the airway.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-3",
+       "stem": "How long should a routine soap-and-water handwash last?",
+       "options": [
+        "5 to 10 seconds",
+        "40 to 60 seconds",
+        "2 to 3 minutes",
+        "10 minutes"
+       ],
+       "answer": 1,
+       "why": "Handwashing with soap and water is done for 40 to 60 seconds.",
+       "why_not": "2 to 3 minutes is surgical hand antisepsis. 5 to 10 seconds is too short to remove micro-organisms.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-4",
+       "stem": "An alcohol-based hand rub may be used instead of washing when:",
+       "options": [
+        "Hands are visibly soiled with blood",
+        "Hands are not visibly soiled",
+        "Before surgery, in place of antiseptic scrub",
+        "You have just removed gloves after handling faeces and the hands look dirty"
+       ],
+       "answer": 1,
+       "why": "Alcohol rub, 20 to 30 seconds, is appropriate for hands that are not visibly soiled.",
+       "why_not": "Visibly soiled hands must be washed with soap and water first.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-5",
+       "stem": "Which is the correct action for a used needle?",
+       "options": [
+        "Recap it carefully with one hand",
+        "Bend it so it cannot be reused",
+        "Remove it from the syringe and discard separately",
+        "Discard it immediately, uncapped, in a puncture-resistant sharps container"
+       ],
+       "answer": 3,
+       "why": "Needles are never recapped, bent, broken or removed from the syringe. They go straight into a labelled, leak-proof, puncture-resistant container.",
+       "why_not": "Recapping, bending and detaching are all causes of needlestick injury.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-6",
+       "stem": "A sharps container should be sealed and disposed of when it is:",
+       "options": [
+        "Completely full",
+        "One-quarter full",
+        "Three-quarters full",
+        "Half full"
+       ],
+       "answer": 2,
+       "why": "Never over-fill. Seal and dispose when it is 3/4 full.",
+       "why_not": "A full container lets sharps protrude and injure the next user.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-7",
+       "stem": "Which list contains ONLY transmission-based precaution categories?",
+       "options": [
+        "Standard, contact, droplet",
+        "Contact, droplet, airborne",
+        "Airborne, standard, surgical",
+        "Droplet, universal, contact"
+       ],
+       "answer": 1,
+       "why": "The three categories are contact, droplet and airborne. Standard precautions are the base layer, not one of the three.",
+       "why_not": "Standard (universal) precautions are a separate tier.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-8",
+       "stem": "Which infection is managed with CONTACT precautions according to EDLIZ?",
+       "options": [
+        "Measles",
+        "Mumps",
+        "Ebola (haemorrhagic fever virus)",
+        "Chickenpox"
+       ],
+       "answer": 2,
+       "why": "EDLIZ lists herpes simplex, haemorrhagic fever viruses such as Ebola and multi-drug-resistant bacteria under contact precautions.",
+       "why_not": "Measles and chickenpox are airborne. Mumps is droplet.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-9",
+       "stem": "Measles and chickenpox are managed with which transmission-based precautions?",
+       "options": [
+        "Contact",
+        "Droplet",
+        "Airborne",
+        "None, standard precautions are enough"
+       ],
+       "answer": 2,
+       "why": "Infectious aerosols stay suspended in the air, so airborne precautions with respiratory protection and patient placement are used.",
+       "why_not": "Droplets fall within about a metre. Standard precautions alone are never enough once the route is known.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-10",
+       "stem": "Which of these is NOT part of standard precautions?",
+       "options": [
+        "Hand hygiene",
+        "Safe handling of waste",
+        "Prevention of sharps injury",
+        "Placing every patient in a single room"
+       ],
+       "answer": 3,
+       "why": "Standard precautions do not require isolation. Isolation belongs to transmission-based precautions when the disease needs it.",
+       "why_not": "The other three are core elements.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-11",
+       "stem": "You have just removed your gloves after a dressing. You should:",
+       "options": [
+        "Put the gloves in your pocket for reuse",
+        "Wash or rub your hands",
+        "Touch the chart first, then wash",
+        "Do nothing, gloves kept your hands clean"
+       ],
+       "answer": 1,
+       "why": "Gloves do not replace hand hygiene. Clean your hands immediately after removal.",
+       "why_not": "Contamination can pass through tiny defects and during removal.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-12",
+       "stem": "Which moment is NOT one of the occasions for hand hygiene given in EDLIZ?",
+       "options": [
+        "Before an aseptic procedure",
+        "After body-fluid exposure",
+        "After touching the patient's surroundings",
+        "Only at the start of the shift"
+       ],
+       "answer": 3,
+       "why": "Hand hygiene is needed around every patient contact, not once per shift.",
+       "why_not": "The first three are listed occasions.",
+       "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+       "reviewed": false
+      },
+      {
+       "id": "ipc-13",
+       "stem": "HIV post-exposure prophylaxis after a needlestick injury is most effective when started within:",
+       "options": [
+        "72 hours",
+        "7 days",
+        "14 days",
+        "1 month"
+       ],
+       "answer": 0,
+       "why": "EDLIZ states that ARVs given within 72 hours of exposure reduce the likelihood of HIV transmission. The course is continued for one month.",
+       "why_not": "Delay reduces benefit. One month is the length of the course, not the window for starting.",
+       "source": "EDLIZ 2025, Chapter 9, Post-exposure prophylaxis (PEP), pp. 205-206",
+       "reviewed": false
+      }
+     ]
+    },
+    {
+     "id": "sterilisation",
+     "title": "Sterilisation and disinfection",
+     "notes": {
+      "summary": "Sterilisation destroys all micro-organisms including spores. Disinfection reduces the number of organisms but does not reliably destroy spores. The method is chosen by what the item can tolerate.",
+      "key_points": [
+       "Methods in the guide: dry heat, wet heat, steam under pressure (autoclaving), ethylene oxide and gamma radiation.",
+       "Autoclave (steam under pressure) is the standard method for heat-stable instruments and linen packs.",
+       "Ethylene oxide is used for heat-sensitive items; gamma radiation is used industrially for prepackaged disposable items such as syringes and gloves.",
+       "Disinfectants are used on surfaces and some equipment. Pasteurisation heats liquids to reduce organisms without sterilising them.",
+       "Sterile articles must be stored correctly and used within their stated storage duration. Check the pack, the indicator and the date before use.",
+       "CSSD is the central sterile services department that processes instruments for the wards."
+      ],
+      "numbers": [
+       "Autoclave: 121 degrees Celsius at 15 psi for 15 to 20 minutes."
+      ],
+      "exam_traps": [
+       "Disinfection is not sterilisation. Only sterilisation reliably kills spores.",
+       "Boiling is disinfection, not sterilisation, because spores survive.",
+       "A damaged, wet or out-of-date pack is treated as unsterile."
+      ],
+      "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2"
+     },
+     "questions": [
+      {
+       "id": "ster-1",
+       "stem": "Which process destroys ALL micro-organisms including spores?",
+       "options": [
+        "Disinfection",
+        "Sterilisation",
+        "Pasteurisation",
+        "Hand washing"
+       ],
+       "answer": 1,
+       "why": "Sterilisation is the complete destruction of all micro-organisms including bacterial spores.",
+       "why_not": "Disinfection and pasteurisation reduce numbers but do not reliably destroy spores.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-2",
+       "stem": "The standard conditions for an autoclave are:",
+       "options": [
+        "100 degrees Celsius for 5 minutes",
+        "121 degrees Celsius at 15 psi for 15 to 20 minutes",
+        "60 degrees Celsius for one hour",
+        "Room temperature overnight"
+       ],
+       "answer": 1,
+       "why": "Moist heat under pressure at 121 degrees Celsius for 15 to 20 minutes sterilises, including spores.",
+       "why_not": "The others do not kill spores.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-3",
+       "stem": "Which method is suited to heat-sensitive equipment?",
+       "options": [
+        "Autoclaving",
+        "Ethylene oxide",
+        "Boiling",
+        "Dry heat oven"
+       ],
+       "answer": 1,
+       "why": "Ethylene oxide gas sterilises items that would be damaged by heat.",
+       "why_not": "Autoclaving, boiling and dry heat all rely on high temperatures.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-4",
+       "stem": "Gamma radiation is mainly used to sterilise:",
+       "options": [
+        "Theatre floors",
+        "Prepackaged disposable items",
+        "Bedpans on the ward",
+        "Uniforms"
+       ],
+       "answer": 1,
+       "why": "Gamma radiation is an industrial method for items already sealed in packaging, such as disposable syringes.",
+       "why_not": "It is not a ward-level method.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-5",
+       "stem": "Boiling instruments for 20 minutes is best described as:",
+       "options": [
+        "Sterilisation",
+        "Disinfection",
+        "Autoclaving",
+        "Radiation sterilisation"
+       ],
+       "answer": 1,
+       "why": "Boiling kills most organisms but not all spores, so it is disinfection.",
+       "why_not": "Only methods that destroy spores count as sterilisation.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-6",
+       "stem": "Before using a sterile pack you find it is wet. You should:",
+       "options": [
+        "Use it quickly",
+        "Dry it with a clean towel and use it",
+        "Treat it as unsterile and replace it",
+        "Use it only on a clean wound"
+       ],
+       "answer": 2,
+       "why": "A wet, torn or out-of-date pack can no longer be trusted. Replace it.",
+       "why_not": "Moisture lets organisms track through the wrapping.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      },
+      {
+       "id": "ster-7",
+       "stem": "CSSD stands for:",
+       "options": [
+        "Central Sterile Services Department",
+        "Clinical Safety and Supply Division",
+        "Central Surgical Stock Depot",
+        "Clean Surgical Supplies Delivery"
+       ],
+       "answer": 0,
+       "why": "CSSD is the department that cleans, packs, sterilises and issues instruments.",
+       "why_not": "The others are invented expansions.",
+       "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+       "reviewed": false
+      }
+     ]
+    },
+    {
+     "id": "immunisation",
+     "title": "The ZEPI childhood immunisation schedule",
+     "notes": {
+      "summary": "The ZEPI schedule is the only schedule used in Zimbabwe. Ages are minimum ages. A dose given too early does not count and is repeated. The batch number is always recorded on the health card.",
+      "key_points": [
+       "At birth: BCG (intradermal, right deltoid, 0.05 ml) and Hepatitis B within 24 hours (intramuscular, right anterolateral mid-thigh, 0.5 ml).",
+       "6, 10 and 14 weeks: OPV, DPT-HepB-Hib, Pneumococcal and Rotavirus, one dose of each at every visit. Inactivated polio vaccine (IPV) is added at 14 weeks.",
+       "9 months: Measles and Rubella 1 (subcutaneous, left deltoid), IPV 2 and TCV (typhoid conjugate vaccine).",
+       "18 months: Measles and Rubella 2, DPT booster and OPV booster.",
+       "Td booster at 5 years and again at 10 years. HPV at 10 years and 11 years (two doses).",
+       "Always check the emergency box is stocked and the vaccine information from the manufacturer for dose and strength."
+      ],
+      "numbers": [
+       "BCG dose 0.05 ml; most other injectable vaccines 0.5 ml.",
+       "OPV: 2 to 3 drops by mouth. Rotavirus: 1.5 ml by mouth.",
+       "DPT-HepB-Hib: right anterolateral mid-thigh. Pneumococcal: left anterolateral mid-thigh.",
+       "Measles-Rubella: subcutaneous, left deltoid."
+      ],
+      "exam_traps": [
+       "BCG is intradermal, not intramuscular.",
+       "Measles-Rubella is subcutaneous, not intramuscular.",
+       "A dose given earlier than the minimum interval is not valid and is repeated.",
+       "Hepatitis B is given at birth or within 24 hours of delivery."
+      ],
+      "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98; MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (immunisation schedule)"
+     },
+     "questions": [
+      {
+       "id": "imm-1",
+       "stem": "BCG is given:",
+       "options": [
+        "Intramuscularly in the thigh",
+        "Intradermally at the right deltoid",
+        "Subcutaneously at the left deltoid",
+        "Orally"
+       ],
+       "answer": 1,
+       "why": "BCG is given intradermally over the right deltoid at birth or first contact before one year, dose 0.05 ml.",
+       "why_not": "Subcutaneous left deltoid is the measles-rubella site.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-2",
+       "stem": "The first dose of Hepatitis B vaccine is given:",
+       "options": [
+        "At 6 weeks",
+        "At 9 months",
+        "At birth or within 24 hours of delivery",
+        "At 18 months"
+       ],
+       "answer": 2,
+       "why": "EDLIZ schedules Hepatitis B at birth or within 24 hours of delivery.",
+       "why_not": "The later ages belong to other vaccines.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-3",
+       "stem": "At which ages are DPT-HepB-Hib doses given in the first year?",
+       "options": [
+        "Birth, 6 weeks, 9 months",
+        "6, 10 and 14 weeks",
+        "3, 6 and 9 months",
+        "6 weeks, 6 months and 9 months"
+       ],
+       "answer": 1,
+       "why": "DPT-HepB-Hib 1, 2 and 3 are given at 6, 10 and 14 weeks.",
+       "why_not": "The other options do not match the ZEPI schedule.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-4",
+       "stem": "Measles and Rubella vaccine is given by which route?",
+       "options": [
+        "Intramuscular",
+        "Intradermal",
+        "Subcutaneous",
+        "Oral"
+       ],
+       "answer": 2,
+       "why": "MR is given subcutaneously at the left deltoid.",
+       "why_not": "BCG is intradermal. DPT-HepB-Hib is intramuscular.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-5",
+       "stem": "At what age is the FIRST dose of Measles and Rubella given?",
+       "options": [
+        "Birth",
+        "6 weeks",
+        "9 months",
+        "18 months"
+       ],
+       "answer": 2,
+       "why": "MR1 is given at 9 months and MR2 at 18 months.",
+       "why_not": "18 months is the second dose.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-6",
+       "stem": "Which vaccine is given orally at 6, 10 and 14 weeks?",
+       "options": [
+        "Pneumococcal",
+        "Rotavirus",
+        "DPT-HepB-Hib",
+        "IPV"
+       ],
+       "answer": 1,
+       "why": "Rotavirus doses 1 to 3 are given orally at 6, 10 and 14 weeks, 1.5 ml.",
+       "why_not": "Pneumococcal and DPT-HepB-Hib are injections. IPV is injected at 14 weeks and 9 months.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-7",
+       "stem": "A dose of vaccine is given earlier than the recommended interval. The correct action is to:",
+       "options": [
+        "Count it as valid",
+        "Record it and skip the next dose",
+        "Treat it as invalid and repeat it at the correct interval",
+        "Give half a dose at the next visit"
+       ],
+       "answer": 2,
+       "why": "EDLIZ states that a dose given at less than the recommended interval is not valid and must be repeated at the proper interval from the previous dose.",
+       "why_not": "Counting it as valid leaves the child under-protected.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-8",
+       "stem": "What must always be recorded on the child's health card when a vaccine is given?",
+       "options": [
+        "The nurse's phone number",
+        "The batch number and date of immunisation",
+        "The weight of the vaccine vial",
+        "The name of the vaccine manufacturer only"
+       ],
+       "answer": 1,
+       "why": "EDLIZ says to always record the batch number with the date.",
+       "why_not": "The batch number allows tracing if a problem arises with a lot.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-9",
+       "stem": "Td booster doses are given at:",
+       "options": [
+        "Birth and 6 weeks",
+        "9 and 18 months",
+        "5 years and 10 years",
+        "11 and 12 years"
+       ],
+       "answer": 2,
+       "why": "EDLIZ schedules Td boosters at 5 years and at 10 years.",
+       "why_not": "HPV is given at 10 and 11 years.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-10",
+       "stem": "Human papillomavirus (HPV) vaccine is given at:",
+       "options": [
+        "6 and 10 weeks",
+        "9 and 18 months",
+        "10 years and 11 years",
+        "15 and 16 years"
+       ],
+       "answer": 2,
+       "why": "HPV dose 1 is given at 10 years and dose 2 at 11 years, intramuscularly in the right deltoid.",
+       "why_not": "The other ages belong to infant vaccines.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-11",
+       "stem": "Which vaccine is first added to the schedule at 14 weeks?",
+       "options": [
+        "Inactivated polio vaccine",
+        "Rotavirus",
+        "BCG",
+        "Typhoid conjugate vaccine"
+       ],
+       "answer": 0,
+       "why": "IPV 1 is given at 14 weeks, 2.5 cm from the pneumococcal site, and IPV 2 at 9 months.",
+       "why_not": "Rotavirus starts at 6 weeks and TCV at 9 months.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      },
+      {
+       "id": "imm-12",
+       "stem": "Before giving any vaccine, the nurse must ensure that:",
+       "options": [
+        "The child has been fasting",
+        "The emergency box is available and stocked",
+        "The mother has signed a consent form in triplicate",
+        "The vaccine has been warmed to 40 degrees Celsius"
+       ],
+       "answer": 1,
+       "why": "EDLIZ states the emergency box must be available and stocked, because anaphylaxis can occur.",
+       "why_not": "Fasting and warming are not required.",
+       "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+       "reviewed": false
+      }
+     ]
     }
    ],
    "hours": 0
@@ -5260,5 +6103,275 @@
   "Biophysics",
   "Sociology",
   "Psychology"
- ]
+ ],
+ "written": [
+  {
+   "id": "w-sp",
+   "type": "Short note",
+   "topic": "Infection prevention",
+   "prompt": "Write a short note on standard precautions.",
+   "marks": 6,
+   "minutes": 8,
+   "outline": [
+    "Apply to all patients regardless of diagnosis or infectious status (formerly universal precautions)",
+    "Hand hygiene",
+    "Personal protective equipment when handling blood, excretions and secretions",
+    "Safe handling of patient-care equipment and soiled linen",
+    "Prevention of needlestick and sharps injuries",
+    "Environmental cleaning, spills management and safe waste handling"
+   ],
+   "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+   "reviewed": false
+  },
+  {
+   "id": "w-hh",
+   "type": "Short note",
+   "topic": "Infection prevention",
+   "prompt": "Describe the types of hand hygiene and state when each is used.",
+   "marks": 8,
+   "minutes": 10,
+   "outline": [
+    "Hand washing with soap and water, 40 to 60 seconds",
+    "Hand antisepsis with alcohol-based rub, 20 to 30 seconds, hands not visibly soiled",
+    "Surgical hand antisepsis, 2 to 3 minutes with antiseptic soap, hands and forearms, sterile towel, before invasive procedures",
+    "Dry with single-use or paper towels",
+    "Occasions: before and after touching a patient",
+    "Before an aseptic procedure",
+    "After touching the patient's surroundings",
+    "After body-fluid exposure; gloves do not replace hand hygiene"
+   ],
+   "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+   "reviewed": false
+  },
+  {
+   "id": "w-tbp",
+   "type": "Short note",
+   "topic": "Infection prevention",
+   "prompt": "Outline the three categories of transmission-based precautions with an example of each.",
+   "marks": 6,
+   "minutes": 8,
+   "outline": [
+    "Used in addition to standard precautions, never instead of them",
+    "Contact: direct or indirect contact, e.g. Ebola or multi-drug-resistant bacteria; gloves, gown or apron, hand hygiene, patient placement, dedicated equipment",
+    "Droplet: large particles usually within a metre, e.g. mumps, diphtheria; surgical mask, patient placement, cough hygiene",
+    "Airborne: aerosols suspended in air, e.g. TB, measles, chickenpox; N95 respirator, patient placement",
+    "Patient wears a surgical mask when transported",
+    "Appropriate PPE removed before leaving the area"
+   ],
+   "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+   "reviewed": false
+  },
+  {
+   "id": "w-sharps",
+   "type": "Short note",
+   "topic": "Infection prevention",
+   "prompt": "Describe the safe handling and disposal of needles and sharps.",
+   "marks": 6,
+   "minutes": 8,
+   "outline": [
+    "Never recap needles",
+    "Never bend or break needles",
+    "Never remove a needle from a disposable syringe",
+    "Dispose immediately after use",
+    "Labelled, leak-proof, puncture-resistant container",
+    "Do not overfill; seal and dispose at three-quarters full"
+   ],
+   "source": "EDLIZ 2025, Chapter 2 (Basic Infection Prevention and Control), pp. 34-40",
+   "reviewed": false
+  },
+  {
+   "id": "w-pep",
+   "type": "Short note",
+   "topic": "Infection prevention",
+   "prompt": "Write a short note on HIV post-exposure prophylaxis (PEP) for a health worker.",
+   "marks": 7,
+   "minutes": 10,
+   "outline": [
+    "Exposures that qualify: needlestick or sharps injury, mucosal splash to eyes or mouth, broken skin exposed to blood or secretions",
+    "Immediate first aid: wash the site / rinse mucous membranes, report",
+    "Start ARVs as soon as possible and within 72 hours of exposure",
+    "Risk classified as low or high (volume, depth, source status)",
+    "Preferred adult regimen TDF/3TC/DTG once daily",
+    "Continue for one month",
+    "Available at all health facilities from clinic upwards as a starter pack"
+   ],
+   "source": "EDLIZ 2025, Chapter 9, PEP, pp. 205-206",
+   "reviewed": false
+  },
+  {
+   "id": "w-chain",
+   "type": "Essay",
+   "topic": "Microbiology",
+   "prompt": "Discuss the chain of infection and the role of the nurse in breaking it.",
+   "marks": 15,
+   "minutes": 25,
+   "outline": [
+    "Six links: organism, reservoir, portal of exit, mode of transmission, portal of entry, susceptible host",
+    "Define infection and name the main groups: bacteria, viruses, fungi, protozoa",
+    "Breaking any one link prevents infection",
+    "Hand hygiene before and after every contact",
+    "Standard precautions for all patients; transmission-based precautions when the route is known",
+    "Aseptic technique and correct sterilisation and disinfection of equipment",
+    "Safe handling of sharps, waste and linen",
+    "Environmental cleaning",
+    "Immunisation of patients and staff",
+    "Health education and cough hygiene",
+    "Prompt reporting of suspected infection; specimen collection",
+    "Protect the susceptible host: nutrition, skin care, early removal of lines and catheters"
+   ],
+   "source": "Brunner and Suddarth; Ross and Wilson Ch. 5; MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology objective 9",
+   "reviewed": false
+  },
+  {
+   "id": "w-ster",
+   "type": "Short note",
+   "topic": "Microbiology",
+   "prompt": "Distinguish between sterilisation and disinfection and name the methods of sterilisation.",
+   "marks": 8,
+   "minutes": 10,
+   "outline": [
+    "Sterilisation destroys all micro-organisms including spores",
+    "Disinfection reduces organisms but does not reliably destroy spores",
+    "Steam under pressure (autoclave) 121 degrees Celsius, 15 psi, 15 to 20 minutes",
+    "Dry heat",
+    "Ethylene oxide, for heat-sensitive items",
+    "Gamma radiation, for prepackaged disposable items",
+    "Boiling and chemical disinfectants are disinfection",
+    "Sterile packs checked for integrity, indicator and storage date"
+   ],
+   "source": "MoHCC RGN Teaching Guide 2023, Year I Block I, Microbiology (sterilization and disinfection); EDLIZ 2025 Ch. 2",
+   "reviewed": false
+  },
+  {
+   "id": "w-epi",
+   "type": "Short note",
+   "topic": "Immunisation",
+   "prompt": "State the ZEPI immunisations a child should receive by 14 weeks, with routes.",
+   "marks": 8,
+   "minutes": 10,
+   "outline": [
+    "BCG at birth, intradermal, right deltoid, 0.05 ml",
+    "Hepatitis B at birth or within 24 hours, intramuscular, right thigh",
+    "OPV at 6, 10 and 14 weeks, oral",
+    "DPT-HepB-Hib at 6, 10 and 14 weeks, intramuscular, right anterolateral thigh",
+    "Pneumococcal at 6, 10 and 14 weeks, intramuscular, left anterolateral thigh",
+    "Rotavirus at 6, 10 and 14 weeks, oral",
+    "Inactivated polio vaccine at 14 weeks, intramuscular",
+    "Record batch number and date; emergency box available"
+   ],
+   "source": "EDLIZ 2025, Chapter 4, Table 4.1 ZEPI immunisation schedule, pp. 96-98",
+   "reviewed": false
+  },
+  {
+   "id": "w-homeo",
+   "type": "Short note",
+   "topic": "Homeostasis",
+   "prompt": "Define homeostasis and explain negative feedback with an example.",
+   "marks": 6,
+   "minutes": 8,
+   "outline": [
+    "Homeostasis is maintenance of a stable internal environment",
+    "Temperature, pH, glucose, water and electrolytes held within narrow limits",
+    "Negative feedback reverses the change and restores the normal value",
+    "Example: raised temperature, sweating and vasodilation, temperature falls",
+    "Example: raised glucose, insulin released, glucose falls",
+    "Positive feedback amplifies a change, e.g. labour contractions, clotting"
+   ],
+   "source": "Ross and Wilson Ch. 1; MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology",
+   "reviewed": false
+  },
+  {
+   "id": "w-cond",
+   "type": "Short note",
+   "topic": "Cardiovascular system",
+   "prompt": "Describe the conducting system of the heart.",
+   "marks": 6,
+   "minutes": 8,
+   "outline": [
+    "Sinoatrial (SA) node, the pacemaker, in the right atrium wall",
+    "Impulse spreads across the atria, which contract",
+    "Atrioventricular (AV) node delays the impulse",
+    "Bundle of His",
+    "Right and left bundle branches in the septum",
+    "Purkinje fibres, ventricles contract from the apex upward"
+   ],
+   "source": "Ross and Wilson; MoHCC RGN Teaching Guide 2023, Year I Block I, Anatomy and Physiology, Cardiovascular system",
+   "reviewed": false
+  },
+  {
+   "id": "w-vitals",
+   "type": "Short note",
+   "topic": "Vital signs",
+   "prompt": "State the normal adult values for the five vital observations and four red flags.",
+   "marks": 8,
+   "minutes": 10,
+   "outline": [
+    "Pulse 60 to 100 per minute",
+    "Respiratory rate 12 to 20 per minute",
+    "Oral temperature 36.5 to 37.2 degrees Celsius",
+    "Blood pressure below 120/80 normal; 140/90 or above hypertension",
+    "Oxygen saturation 94 to 98 per cent on air",
+    "Respiratory rate above 25 or below 8",
+    "Systolic BP below 90 with rising pulse",
+    "Oxygen saturation below 92 per cent, or temperature above 38 with rigors or below 35"
+   ],
+   "source": "Brunner and Suddarth; app topic notes (vital signs)",
+   "reviewed": false
+  },
+  {
+   "id": "w-ps",
+   "type": "Short note",
+   "topic": "Pressure area care",
+   "prompt": "Outline the prevention of pressure sores.",
+   "marks": 8,
+   "minutes": 10,
+   "outline": [
+    "Assess risk on admission and whenever the condition changes, with a recognised tool",
+    "Reposition at least two-hourly and record the position",
+    "Pressure-relieving mattress or cushion",
+    "Keep skin clean and dry; do not massage reddened areas",
+    "Adequate nutrition and hydration",
+    "Lift, do not drag; avoid friction and shearing",
+    "Inspect pressure areas: sacrum, heels, trochanters, elbows, occiput",
+    "Health education of patient and relatives; document"
+   ],
+   "source": "MoHCC RGN guide, Nursing Science and Arts (prevention of pressure sores); EPUAP",
+   "reviewed": false
+  }
+ ],
+ "coverage": {
+  "papers": [
+   {
+    "paper": "Paper I",
+    "course": "Anatomy and Physiology",
+    "hours": "3 hours",
+    "status": "partial"
+   },
+   {
+    "paper": "Paper II",
+    "course": "Nursing Science and Arts and Nursing Foundation I",
+    "hours": "3 hours",
+    "status": "partial"
+   },
+   {
+    "paper": "Paper III",
+    "course": "Microbiology",
+    "hours": "1 hour",
+    "status": "partial"
+   },
+   {
+    "paper": "Paper III",
+    "course": "Biochemistry, Biophysics, Nutrition and Dietetics",
+    "hours": "1 hour each",
+    "status": "planned"
+   },
+   {
+    "paper": "Paper IV",
+    "course": "Hygiene, Psychology, Sociology, First Aid and Emergency Preparedness",
+    "hours": "1 hour each",
+    "status": "planned"
+   }
+  ],
+  "format": "Guide: end-of-block papers are essays, short notes and MCQs; pass mark 50% per course."
+ }
 }
