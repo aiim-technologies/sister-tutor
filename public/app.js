@@ -69,14 +69,14 @@ function allTopics() {
   if (!CONTENT || !CONTENT.courses) return [];
   const out = [];
   CONTENT.courses.forEach(c => (c.topics || []).forEach(t => {
-    out.push({ id: t.id, title: t.title, course: c.title, notes: t.notes, questions: t.questions || [] });
+    out.push({ id: t.id, title: t.title, course: String(c.title).replace(/ \(progression\)$/, ''), courseId: c.id, weight: t.weight, ahead: !!t.ahead, notes: t.notes, questions: t.questions || [] });
   }));
   return out;
 }
 const topicById = id => allTopics().find(t => t.id === id);
 const allQuestions = () => allTopics().flatMap(t => t.questions.map(q => Object.assign({ topic: t.title }, q)));
 
-const S = { view: 'learn', topicId: null, session: null, result: null, wr: null };
+const S = { view: 'learn', topicId: null, session: null, result: null, wr: null, paper: null, paperId: null };
 
 // Shuffle the options of a question and remap the answer index, so the
 // correct answer is not always in the same position.
@@ -161,7 +161,7 @@ function render() {
 
   tabs.hidden = lic.mode === 'new';
   if (!tabs.hidden) {
-    const active = (S.view === 'test' || S.view === 'written' || S.view === 'wr') ? 'test' : (S.view === 'notes' || S.view === 'note') ? 'notes'
+    const active = (S.view === 'test' || S.view === 'written' || S.view === 'wr' || S.view === 'paper') ? 'test' : (S.view === 'notes' || S.view === 'note') ? 'notes'
       : S.view === 'me' ? 'me' : 'learn';
     tabs.innerHTML = TABS.map(t =>
       '<a class="tab' + (t.id === active ? ' on' : '') + '" href="' + t.href + '">' +
@@ -174,6 +174,7 @@ function render() {
   else if (S.view === 'note') html = viewNote();
   else if (S.view === 'session') html = viewSession();
   else if (S.view === 'result') html = viewResult();
+  else if (S.view === 'paper') html = viewPaper();
   else if (S.view === 'written') html = viewWrittenList();
   else if (S.view === 'wr') html = viewWritten();
   else if (S.view === 'test') html = viewTest();
@@ -184,6 +185,7 @@ function render() {
   window.scrollTo(0, 0);
 
   if (S.view === 'session' && S.session && S.session.mode === 'paper' && S.session.ends) startTimer();
+  if (S.view === 'paper') paperAfterRender();
 }
 
 function viewWelcome() {
@@ -203,6 +205,19 @@ function viewWelcome() {
     '</div>';
 }
 
+/* ----- progress and areas to revise ----- */
+function topicStats(t) {
+  const p = LS.get(K.prog, {});
+  let n = 0, c = 0, done = 0;
+  t.questions.forEach(q => { const e = p[q.id]; if (e) { done++; n += e.n; c += e.c; } });
+  return { n: n, c: c, done: done, total: t.questions.length, acc: n ? Math.round(c / n * 100) : null };
+}
+// Topics the learner keeps getting wrong: at least 5 answers recorded and under 75% right.
+function weakTopics() {
+  return allTopics().filter(t => !t.ahead).map(t => Object.assign({ t: t }, topicStats(t)))
+    .filter(x => x.n >= 5 && x.acc < 75).sort((a, b) => a.acc - b.acc);
+}
+const OPEN = 'st.open';
 function viewLearn() {
   const lic = licence();
   const t = nextUp();
@@ -226,25 +241,71 @@ function viewLearn() {
   } else {
     hero = '<div class="hero"><div class="lab">Everything answered</div><h2>Ready for a paper?</h2>' +
       '<p>Try a mixed set or a timed paper.</p>' +
-      '<a class="cta" href="#/test"><span>Go to tests</span><span>&rarr;</span></a></div>';
+      '<a class="cta" href="#/paper"><span>Full exam papers</span><span>&rarr;</span></a></div>';
   }
 
-  const rows = allTopics().map((x, i) => {
-    const q = progressOf(x);
-    return '<button class="row" data-act="open" data-id="' + x.id + '">' +
-      '<span class="num' + (q.pct === 100 ? ' done' : '') + '">' + String(i + 1).padStart(2, '0') + '</span>' +
-      '<span class="txt"><span class="ttl">' + esc(x.title) + '</span>' +
-      '<span class="meta">' + esc(x.course) + ' · ' + q.done + ' of ' + q.total + '</span>' +
-      '<span class="bar-p"><i class="' + (q.pct === 100 ? 'full' : '') + '" style="width:' + q.pct + '%"></i></span></span>' +
-      '<span class="chev">&rsaquo;</span></button>';
+  // Areas to revise
+  const weak = weakTopics();
+  let revise = '';
+  if (weak.length) {
+    revise = '<h3>Areas to revise</h3><div class="card revise">' +
+      '<p class="muted" style="margin-bottom:6px">You are scoring under 75% here. Read the notes, then practise again.</p>' +
+      weak.slice(0, 4).map(x =>
+        '<div class="rv"><div class="rvt"><b>' + esc(x.t.title) + '</b><span class="rva">' + x.acc + '%</span></div>' +
+        '<span class="bar-p"><i style="width:' + x.acc + '%"></i></span>' +
+        '<div class="rvb"><a class="btn ghost" href="#/notes/' + x.t.id + '">Read notes</a>' +
+        '<button class="btn" data-act="practice" data-id="' + x.t.id + '">Practise</button></div></div>').join('') +
+      (weak.length > 4 ? '<p class="src" style="margin-top:10px">and ' + (weak.length - 4) + ' more. See the Me tab for all topics.</p>' : '') +
+      '</div>';
+  }
+
+  // Topics grouped by subject, each subject collapsible
+  const open = LS.get(OPEN, null);
+  const nextCourse = t ? t.courseId : null;
+  const courses = {};
+  allTopics().forEach(x => { (courses[x.courseId] = courses[x.courseId] || { title: x.course, items: [] }).items.push(x); });
+  let n = 0;
+  const groups = Object.keys(courses).map(cid => {
+    const c = courses[cid];
+    const sts = c.items.map(topicStats);
+    const done = sts.reduce((a, s) => a + s.done, 0), total = sts.reduce((a, s) => a + s.total, 0);
+    const att = sts.reduce((a, s) => a + s.n, 0), cor = sts.reduce((a, s) => a + s.c, 0);
+    const pct = total ? Math.round(done / total * 100) : 0;
+    const isOpen = open ? open.indexOf(cid) >= 0 : cid === nextCourse;
+    let body = '', lastG = null;
+    c.items.forEach(x => {
+      if (x.group !== lastG) { body += '<p class="grp-h">' + esc(x.group || '') + '</p>'; lastG = x.group; }
+      const q = progressOf(x), st = topicStats(x); n++;
+      const flag = st.acc === null ? '' : (st.acc >= 75 ? ' good' : (st.n >= 5 ? ' weak' : ''));
+      body += '<button class="row" data-act="open" data-id="' + x.id + '">' +
+        '<span class="num' + (q.pct === 100 ? ' done' : '') + '">' + String(n).padStart(2, '0') + '</span>' +
+        '<span class="txt"><span class="ttl">' + esc(x.title) + '</span>' +
+        '<span class="meta">' + q.done + ' of ' + q.total + ' answered' + (st.acc !== null ? ' · ' + st.acc + '% right' : '') + '</span>' +
+        '<span class="bar-p"><i class="' + (q.pct === 100 ? 'full' : '') + '" style="width:' + q.pct + '%"></i></span></span>' +
+        '<span class="chev">&rsaquo;</span></button>';
+    });
+    return '<details class="subj" data-cid="' + cid + '"' + (isOpen ? ' open' : '') + '><summary>' +
+      '<span class="stxt"><span class="sttl">' + esc(c.title) + '</span>' +
+      '<span class="smeta">' + c.items.length + ' topics · ' + pct + '% started' + (att ? ' · ' + Math.round(cor / att * 100) + '% right' : '') + '</span>' +
+      '<span class="bar-p"><i style="width:' + pct + '%"></i></span></span><span class="chev">&rsaquo;</span></summary>' +
+      '<div class="list">' + body + '</div></details>';
   }).join('');
 
-  return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero +
-    '<h3>Your topics</h3><div class="list">' + rows + '</div>' +
+  return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero + revise +
+    '<h3>Subjects</h3><div class="subjs">' + groups + '</div>' +
+    '<a class="row" href="#/paper" style="text-decoration:none;color:inherit;margin-top:14px"><span class="num">&#9201;</span>' +
+    '<span class="txt"><span class="ttl">Full exam papers</span><span class="meta">Timed, like the real sitting</span></span><span class="chev">&rsaquo;</span></a>' +
     (CONTENT.planned && CONTENT.planned.length
       ? '<h3>Coming next</h3><div class="card"><p class="muted">Still to be added for Year I Block I: ' +
         esc(CONTENT.planned.join(', ')) + '.</p></div>' : '');
 }
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains('subj')) return;
+  const cur = LS.get(OPEN, null) || Array.from(document.querySelectorAll('details.subj[open]')).map(x => x.dataset.cid);
+  const set = new Set(cur); if (d.open) set.add(d.dataset.cid); else set.delete(d.dataset.cid);
+  LS.set(OPEN, Array.from(set));
+}, true);
 
 function viewTopic() {
   const t = topicById(S.topicId);
@@ -271,10 +332,11 @@ function viewNote() {
   const sec = (h, arr) => arr && arr.length
     ? '<h3>' + h + '</h3><ul>' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
   return '<a class="back" href="#/topic/' + t.id + '">&lsaquo; ' + esc(t.title) + '</a>' +
-    '<h1>' + esc(t.title) + '</h1><p class="sub">' + esc(t.course) + '</p><div class="note">' +
+    '<h1>' + esc(t.title) + '</h1><p class="sub">' + esc(t.course) + (t.ahead ? ' · ahead of Block I' : '') + '</p><div class="note">' +
     '<p>' + esc(n.summary) + '</p>' + sec('Key points', n.key_points) +
-    sec('Numbers to know', n.numbers) + sec('Red flags', n.red_flags) +
-    sec('Exam traps', n.exam_traps) +
+    sec('Numbers to know', n.numbers) + sec('Remember it', n.mnemonics) +
+    sec('Red flags', n.red_flags) + sec('HIV and AIDS link', n.hiv) +
+    sec('Written answer framework', n.answer_frame) + sec('Exam traps', n.exam_traps) +
     '<p class="src" style="margin-top:16px">Source: ' + esc(n.source) + '</p></div>' +
     '<button class="btn" data-act="practice" data-id="' + t.id + '">Practise this topic</button>';
 }
@@ -284,17 +346,20 @@ function viewTest() {
   let h = '<h1>Test yourself</h1><p class="sub">Revision explains as you go. Tests mark at the end.</p>';
   if (lic.mode === 'expired') return h + '<div class="card"><p class="muted">Renew to unlock tests.</p>' +
     '<button class="btn" data-act="renew">Enter a code</button></div>';
+  const row = (attrs, num, ttl, meta, tag) => '<' + tag + ' class="row" ' + attrs + (tag === 'a' ? ' style="text-decoration:none;color:inherit"' : '') + '>' +
+    '<span class="num">' + num + '</span><span class="txt"><span class="ttl">' + ttl + '</span><span class="meta">' + meta +
+    '</span></span><span class="chev">&rsaquo;</span></' + tag + '>';
+  const paused = LS.get('st.paper');
   h += '<div class="list">' +
-    '<button class="row" data-act="mixed"><span class="num">20</span><span class="txt">' +
-    '<span class="ttl">Mixed revision</span><span class="meta">20 questions from every topic, explained as you go</span>' +
-    '</span><span class="chev">&rsaquo;</span></button>' +
-    '<button class="row" data-act="paper"><span class="num">30</span><span class="txt">' +
-    '<span class="ttl">Paper practice</span><span class="meta">30 questions, 60 minutes, marked at the end</span>' +
-    '</span><span class="chev">&rsaquo;</span></button></div>';
+    row('href="#/paper"', '&#9201;', 'Full exam papers', (paused && paused.phase !== 'result' ? 'A paper is in progress. ' : '') + 'Timed sittings with MCQs, short notes and essays', 'a') +
+    row('data-act="mixed"', '20', 'Mixed revision', '20 questions from every topic, explained as you go', 'button') +
+    row('data-act="weak"', weakQuestions().length, 'Weak spots', 'Questions you have got wrong before', 'button') +
+    row('href="#/written"', (CONTENT.written || []).length, 'Written practice', 'One short note or essay at a time, with a marking outline', 'a') +
+    '</div>';
   h += '<h3>Topic tests</h3><div class="list">' + allTopics().map(t =>
     '<button class="row" data-act="test-topic" data-id="' + t.id + '">' +
     '<span class="num">' + t.questions.length + '</span><span class="txt">' +
-    '<span class="ttl">' + esc(t.title) + '</span><span class="meta">' + esc(t.course) + '</span></span>' +
+    '<span class="ttl">' + esc(t.title) + (t.ahead ? ' (ahead of block)' : '') + '</span><span class="meta">' + esc(t.course) + '</span></span>' +
     '<span class="chev">&rsaquo;</span></button>').join('') + '</div>';
   return h;
 }
@@ -348,6 +413,15 @@ function viewWritten() {
   return h;
 }
 
+function progressCard() {
+  const rows = allTopics().filter(t => !t.ahead).map(t => Object.assign({ t: t }, topicStats(t))).filter(x => x.n > 0)
+    .sort((x, y) => x.acc - y.acc);
+  if (!rows.length) return '<h3>Your accuracy</h3><div class="card"><p class="muted">Answer some practice questions and your weakest topics will show here.</p></div>';
+  return '<h3>Your accuracy by topic</h3><div class="card">' + rows.map(x =>
+    '<div class="stat"><span>' + esc(x.t.title) + '<br><span class="src">' + x.n + ' answers</span></span>' +
+    '<span style="color:' + (x.acc >= 75 ? 'var(--teal)' : x.n >= 5 ? 'var(--badline)' : 'var(--muted)') + '">' + x.acc + '%</span></div>').join('') +
+    '</div><p class="src" style="margin-top:8px">75% and above is the study target. Topics under it, with at least five answers, appear as areas to revise on the Learn tab.</p>';
+}
 function viewMe() {
   const lic = licence();
   const status = lic.mode === 'active' ? 'Active until ' + esc(lic.exp)
@@ -361,7 +435,7 @@ function viewMe() {
     '<div class="stat"><span>Code</span><span>' + (esc(lic.code) || 'Trial') + '</span></div>' +
     '<div class="stat"><span>Device</span><span>' + esc(deviceId().slice(-6)) + '</span></div>' +
     '<div class="stat"><span>Appearance</span><span>' + (isLight ? 'Clinic light' : 'Night shift') + '</span></div>' +
-    '</div>' +
+    '</div>' + progressCard() +
     '<button class="btn ghost" data-act="theme">Switch to ' + (isLight ? 'Night shift' : 'Clinic light') + '</button>' +
     '<button class="btn" data-act="renew">Enter a code</button>' +
     '<button class="btn ghost" data-act="reset">Clear progress on this device</button>' +
@@ -441,6 +515,15 @@ function viewResult() {
     (pct >= 50 ? 'a pass at the 50% mark' : 'below the 50% pass mark') + '</p>' +
     '<a class="btn" href="#/">Back to topics</a>';
   if (!r.wrong.length) return h + '<div class="card" style="margin-top:16px"><p>A clean paper. Nothing to review.</p></div>';
+  const byT = {};
+  r.wrong.forEach(q => { byT[q.topic] = (byT[q.topic] || 0) + 1; });
+  const tl = allTopics();
+  const rev = Object.keys(byT).map(k => ({ title: k, n: byT[k], t: tl.find(x => x.title === k) })).filter(x => x.t).sort((x, y) => y.n - x.n);
+  if (rev.length) {
+    h += '<h3>Revise these topics</h3><div class="card">' + rev.slice(0, 5).map(x =>
+      '<div class="stat"><span>' + esc(x.title) + '<br><span class="src">' + x.n + ' missed</span></span>' +
+      '<a href="#/notes/' + x.t.id + '" style="color:var(--amber);font-weight:700">Read notes</a></div>').join('') + '</div>';
+  }
   h += '<h3>Questions you missed</h3>';
   r.wrong.forEach(q => {
     const yours = q.chosen === null ? 'No answer' : esc(q.options[q.chosen]);
@@ -492,6 +575,7 @@ document.addEventListener('click', e => {
   if (!t) return;
   const act = t.dataset.act;
   if (act !== 'answer') e.preventDefault();
+  if (act.indexOf('p-') === 0 && paperAct(act, t)) return;
 
   if (act === 'theme') {
     const next = theme() === 'light' ? 'dark' : 'light';
@@ -555,6 +639,7 @@ function route() {
   if (p[0] === 'topic') { S.view = 'topic'; S.topicId = p[1]; }
   else if (p[0] === 'notes' && p[1]) { S.view = 'note'; S.topicId = p[1]; }
   else if (p[0] === 'notes') S.view = 'notes';
+  else if (p[0] === 'paper') { S.view = 'paper'; S.paperId = p[1] || null; }
   else if (p[0] === 'written' && p[1]) { S.view = 'wr'; S.wrId = p[1]; }
   else if (p[0] === 'written') S.view = 'written';
   else if (p[0] === 'test') S.view = 'test';
@@ -565,7 +650,14 @@ function route() {
   render();
 }
 
+function setBarHeight() {
+  const b = document.querySelector('.bar');
+  if (b) document.documentElement.style.setProperty('--bar-h', b.offsetHeight + 'px');
+}
 async function boot() {
+  setBarHeight();
+  window.addEventListener('resize', setBarHeight);
+  window.addEventListener('orientationchange', setBarHeight);
   const q = new URLSearchParams(location.search).get('theme');
   if (q === 'light' || q === 'dark') LS.set(K.theme, q);
   applyTheme(theme());

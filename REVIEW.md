@@ -1,29 +1,21 @@
-# Sister Tutor v6: review notes
+# Sister Tutor v7: notes for the maintainer
 
-Reviewed against the MoHCC RGN Teaching Guide (Oct 2023) and EDLIZ 9th edition (2025).
+## Status
+Year I Block I: 49 topics, 651 multiple-choice questions, 61 written (short note / essay) items, 3 timed papers.
+Everything new is flagged `reviewed: false`. A registered nurse tutor must sign it off before it is sold.
 
-## What the tool is now
-33 topics, 347 MCQs, 12 written (short note / essay) items. Year I Block I only.
-Every question and written item is still flagged `reviewed: false`.
+## What changed from v6
+- Full timed papers (public/papers.js): Paper I Anatomy and Physiology (3 h), Paper II Nursing Science and Arts with Nursing Foundation I (3 h), Paper III Microbiology (1 h). Sections A (MCQ), B (short notes), C (essays, best N count). Countdown survives a reload. Written answers are self-marked against an outline. Result shows section scores, topics to revise first, and missed points.
+- Content aligned to the teaching guide: topics regrouped into Anatomy and Physiology, Nursing Science and Arts, Nursing Foundation I and Microbiology; weights follow guide hours; medicines and perioperative care are marked "ahead of Block I" and excluded from papers.
+- New topics: chemistry of life, blood and lymphatics, baby bath, positioning and lifting, last offices, oral care and feeding, bedpans/suppositories/damp dusting, history of nursing, ethics, roles of the nurse, nursing bodies/PHC/health system, micro basics, bacteria/viruses/fungi/protozoa, laboratory diagnosis, immunity, antimicrobial resistance.
+- Every earlier topic enriched with more key points, numbers, mnemonics, HIV links, exam traps and scenario questions. Option positions are shuffled at run time and balanced in the file.
+- Learn screen grouped by subject (collapsible), with an "Areas to revise" card (topics under 75% after at least 5 answers) and an accuracy list on the Me tab. Result pages list the topics to revise.
+- Mobile and tablet: larger tap targets, 16px inputs (no iOS zoom), safe-area padding, tablet layout, manifest allows landscape.
+- Service worker is now network-first, so new content reaches learners without bumping the cache name. Cache name is v8.
 
-## Changes made in v6
-1. Answer options are shuffled every time. In v5, 205 of 300 correct answers sat in position B.
-2. Written paper practice added (guide: end-of-block papers are essays, short notes and MCQs). Self-marked against an outline.
-3. Weak spots mode; test and paper results now feed it.
-4. New topics from the reference documents: Infection prevention (EDLIZ ch. 2, incl. PEP), Sterilisation and disinfection, ZEPI immunisation schedule (EDLIZ table 4.1), Intake and output with flow-rate calculations, Joints.
-5. Cache name bumped to v7 so installed copies update.
-
-## Gaps that remain (in priority order)
-1. Papers III and IV are not covered: Biochemistry, Biophysics, Nutrition and Dietetics, Hygiene, Psychology, Sociology, First Aid, Emergency Preparedness.
-2. Depth: most topics carry 4 to 6 key points and 10 to 11 questions against guide content that runs to many objectives. Oxygen therapy and enema have no numbers or traps. Cardiovascular omits blood groups, clotting, lymphatics, cardiac cycle, systemic circulation.
-3. Question quality: almost all are single-fact recall. Only 21 of 300 original stems involve a patient or scenario, and in 172 of 300 the correct option is the longest. Add case-based items and balance option length.
-4. "Administration of medicines" and "Pre and post-operative care" are not in the Year I Block I guide (they belong to later blocks: Pharmacology, Basic and Plastic Surgery). Keep, but label as "ahead of block".
-5. Practical competencies (return demonstrations in bed bath, bed making, oral care, temperature, urinalysis, pulse, BP, respiration) are assessed on the ward. Add step-by-step procedure checklists and an order-of-steps question type.
-6. Every item must be signed off by a registered nurse tutor before it is sold.
-
-## Platform and licensing
-- The content JSON is public at /content/year1-block1.json and cached by the service worker, so the licence gate only hides the interface.
-- Licence expiry is checked on the device from localStorage and can be edited. The server returns a token that the app never verifies.
-- Trial resets if storage is cleared.
-- TOKEN_KEY falls back to the string 'unset' if the secret is missing.
-- Progress lives only on the device. Consider optional sync keyed to the licence.
+## Known gaps
+- Biochemistry, Biophysics, Nutrition, Hygiene, Psychology, Sociology, First Aid and Emergency Preparedness are not yet written (Papers III and IV).
+- Zimbabwe-specific nursing history dates and the exact Client's Charter wording are not in the guide text and need tutor input.
+- Paul's tubing and similar procedures listed in the guide were left out until a tutor confirms the local method.
+- 75% as the distinction target is our own study target, not an official cut-off.
+- Licence gate is client-side and the content JSON is public; see v6 notes.

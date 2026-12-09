@@ -1,5 +1,5 @@
-const CACHE = 'sister-tutor-v7';
-const SHELL = ['/', '/styles.css', '/app.js', '/manifest.webmanifest',
+const CACHE = 'sister-tutor-v8';
+const SHELL = ['/', '/styles.css', '/papers.js', '/app.js', '/manifest.webmanifest',
                '/brand/icon.png', '/content/year1-block1.json'];
 
 self.addEventListener('install', e => {
@@ -12,15 +12,16 @@ self.addEventListener('activate', e => {
   ).then(() => self.clients.claim()));
 });
 
+// Network first, cache as the offline fallback. A cache-first worker would keep
+// serving old notes and questions until the cache name changed.
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
   e.respondWith(
-    caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-      const copy = res.clone();
-      caches.open(CACHE).then(c => c.put(e.request, copy));
+    fetch(e.request).then(res => {
+      if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
       return res;
-    }).catch(() => caches.match('/')))
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('/')))
   );
 });
