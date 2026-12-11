@@ -283,7 +283,37 @@ function weakTopics() {
   return allTopics().filter(t => !t.ahead).map(t => Object.assign({ t: t }, topicStats(t)))
     .filter(x => x.n >= 5 && x.acc < 75).sort((a, b) => a.acc - b.acc);
 }
-const OPEN = 'st.open';
+
+// ---- Collapsible curriculum tree (Year > Block > Course > Category > Topic) ----
+// Everything is collapsed on every fresh sign-in. Open state lives in sessionStorage only,
+// so it survives opening a topic and coming back, and is forgotten when the app is closed.
+const TREE_KEY = 'st.tree.open.v1';
+function treeOpen() { try { return JSON.parse(sessionStorage.getItem(TREE_KEY) || '[]'); } catch (e) { return []; } }
+function treeSetOpen(arr) { try { sessionStorage.setItem(TREE_KEY, JSON.stringify(arr)); } catch (e) {} }
+function treeReset() { try { sessionStorage.removeItem(TREE_KEY); } catch (e) {} }
+document.addEventListener('toggle', e => {
+  const d = e.target;
+  if (!d.classList || !d.classList.contains('tr')) return;
+  const id = d.dataset.nid, set = new Set(treeOpen());
+  if (d.open) set.add(id); else {
+    set.delete(id);
+    // closing a parent also forgets its descendants, so re-opening it shows a tidy collapsed list
+    d.querySelectorAll('details.tr[data-nid]').forEach(x => { set.delete(x.dataset.nid); if (x.open) x.open = false; });
+  }
+  treeSetOpen(Array.from(set));
+}, true);
+function treeControls() {
+  return '<div class="tr-ctl"><button class="tr-btn" data-act="tree-collapse">Collapse all</button>' +
+    '<button class="tr-btn" data-act="tree-expand-year">Show blocks</button></div>';
+}
+// Compact one-line row used inside every category in Learn / Notes / Test.
+function treeRow(attrs, num, ttl, meta, tag, done) {
+  return '<' + tag + ' class="row cp" ' + attrs + '>' +
+    '<span class="num' + (done ? ' done' : '') + '">' + num + '</span>' +
+    '<span class="txt"><span class="ttl">' + esc(ttl) + '</span>' + (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>' +
+    '<span class="chev">&rsaquo;</span></' + tag + '>';
+}
+
 function viewLearn() {
   const lic = licence();
   const t = nextUp();
@@ -325,55 +355,35 @@ function viewLearn() {
       '</div>';
   }
 
-  // Topics grouped by subject, each subject collapsible
-  const open = LS.get(OPEN, null);
-  const nextCourse = t ? t.courseId : null;
-  const courses = {};
-  allTopics().forEach(x => { const key = x.blockId + '::' + x.courseId; (courses[key] = courses[key] || { title: x.course, items: [], blockTitle: x.blockTitle, blockId: x.blockId, courseId: x.courseId }).items.push(x); });
+  // Year > Block > Course > Category > Topic. Collapsed by default on every sign-in.
   let n = 0;
-  let previousBlock = '';
-  const groups = Object.keys(courses).map(cid => {
-    const c = courses[cid];
-    const sts = c.items.map(topicStats);
+  const tree = STTree.buildTree(allTopics());
+  const learnMeta = (node, level) => {
+    const items = [];
+    (function walk(x) { if (x.items) items.push.apply(items, x.items); (x.categories || x.courses || x.blocks || []).forEach(walk); })(node);
+    const sts = items.map(topicStats);
     const done = sts.reduce((a, s) => a + s.done, 0), total = sts.reduce((a, s) => a + s.total, 0);
     const att = sts.reduce((a, s) => a + s.n, 0), cor = sts.reduce((a, s) => a + s.c, 0);
-    const pct = total ? Math.round(done / total * 100) : 0;
-    const isOpen = open ? open.indexOf(c.courseId) >= 0 : c.courseId === nextCourse;
-    let body = '', lastG = null;
-    c.items.forEach(x => {
-      if (x.group !== lastG) { body += '<p class="grp-h">' + esc(x.group || '') + '</p>'; lastG = x.group; }
-      const q = progressOf(x), st = topicStats(x); n++;
-      const flag = st.acc === null ? '' : (st.acc >= 75 ? ' good' : (st.n >= 5 ? ' weak' : ''));
-      body += '<button class="row" data-act="open" data-id="' + x.id + '">' +
-        '<span class="num' + (q.pct === 100 ? ' done' : '') + '">' + String(n).padStart(2, '0') + '</span>' +
-        '<span class="txt"><span class="ttl">' + esc(x.title) + '</span>' +
-        '<span class="meta">' + q.done + ' of ' + q.total + ' answered' + (st.acc !== null ? ' · ' + st.acc + '% right' : '') + '</span>' +
-        '<span class="bar-p"><i class="' + (q.pct === 100 ? 'full' : '') + '" style="width:' + q.pct + '%"></i></span></span>' +
-        '<span class="chev">&rsaquo;</span></button>';
-    });
-    const blockHeading = previousBlock !== c.blockId ? '<h2 class="block-heading" id="block-' + c.blockId + '">' + esc(c.blockTitle) + '</h2>' : ''; previousBlock = c.blockId;
-    return blockHeading + '<details class="subj" data-cid="' + c.courseId + '" data-block="' + c.blockId + '"' + (isOpen ? ' open' : '') + '><summary>' +
-      '<span class="stxt"><span class="sttl">' + esc(c.title) + '</span>' +
-      '<span class="smeta">' + c.items.length + ' topics · ' + pct + '% started' + (att ? ' · ' + Math.round(cor / att * 100) + '% right' : '') + '</span>' +
-      '<span class="bar-p"><i style="width:' + pct + '%"></i></span></span><span class="chev">&rsaquo;</span></summary>' +
-      '<div class="list">' + body + '</div></details>';
-  }).join('');
+    return items.length + (items.length === 1 ? ' topic' : ' topics') + (total ? ' · ' + Math.round(done / total * 100) + '% started' : '') + (att ? ' · ' + Math.round(cor / att * 100) + '% right' : '');
+  };
+  const groups = STTree.renderTree(tree, {
+    openSet: treeOpen(),
+    meta: learnMeta,
+    leaf: x => {
+      const q = progressOf(x), st = topicStats(x);
+      return treeRow('data-act="open" data-id="' + x.id + '"', String(++n).padStart(2, '0'), x.title,
+        q.done + ' of ' + q.total + ' answered' + (st.acc !== null ? ' · ' + st.acc + '% right' : ''), 'button', q.pct === 100);
+    }
+  });
 
   return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero + revise +
-    '<h3>Subjects</h3><nav class="block-nav"><a href="#block-year1-block1">Year I Block I</a><a href="#block-year1-block2">Year I Block II</a></nav><div class="subjs">' + groups + '</div>' +
+    '<h3>Curriculum</h3>' + treeControls() + '<div class="subjs">' + groups + '</div>' +
     '<a class="row" href="#/paper" style="text-decoration:none;color:inherit;margin-top:14px"><span class="num">&#9201;</span>' +
     '<span class="txt"><span class="ttl">Full exam papers</span><span class="meta">Timed, like the real sitting</span></span><span class="chev">&rsaquo;</span></a>' +
     (CONTENT.planned && CONTENT.planned.length
       ? '<h3>Coming next</h3><div class="card"><p class="muted">Still to be added for Year I Block I: ' +
         esc(CONTENT.planned.join(', ')) + '.</p></div>' : '');
 }
-document.addEventListener('toggle', e => {
-  const d = e.target;
-  if (!d.classList || !d.classList.contains('subj')) return;
-  const cur = LS.get(OPEN, null) || Array.from(document.querySelectorAll('details.subj[open]')).map(x => x.dataset.cid);
-  const set = new Set(cur); if (d.open) set.add(d.dataset.cid); else set.delete(d.dataset.cid);
-  LS.set(OPEN, Array.from(set));
-}, true);
 
 function viewTopic() {
   const t = topicById(S.topicId);
@@ -426,21 +436,21 @@ function viewTest() {
     row('data-act="weak"', weakQuestions().length, 'Weak spots', 'Questions you have got wrong before', 'button') +
     row('href="#/written"', (CONTENT.written || []).length, 'Written practice', 'One short note or essay at a time, with a marking outline', 'a') +
     '</div>';
-  h += '<h3>Topic tests</h3><div class="list">' + allTopics().map(t =>
-    '<button class="row" data-act="test-topic" data-id="' + t.id + '">' +
-    '<span class="num">' + t.questions.length + '</span><span class="txt">' +
-    '<span class="ttl">' + esc(t.title) + (t.ahead ? ' (ahead of block)' : '') + '</span><span class="meta">' + esc(t.course) + '</span></span>' +
-    '<span class="chev">&rsaquo;</span></button>').join('') + '</div>';
+  const tree = STTree.buildTree(allTopics());
+  h += '<h3>Topic tests</h3>' + treeControls() + '<div class="subjs">' + STTree.renderTree(tree, {
+    openSet: treeOpen(),
+    leaf: t => treeRow('data-act="test-topic" data-id="' + t.id + '"', t.questions.length, t.title + (t.ahead ? ' (ahead of block)' : ''), '', 'button', false)
+  }) + '</div>';
   return h;
 }
 
 function viewNotes() {
-  return '<h1>Revision notes</h1><p class="sub">Short, high yield notes for each topic.</p>' +
-    '<div class="list">' + allTopics().map(t =>
-      '<button class="row" data-act="note" data-id="' + t.id + '">' +
-      '<span class="num">&#9636;</span><span class="txt">' +
-      '<span class="ttl">' + esc(t.title) + '</span><span class="meta">' + esc(t.course) + '</span></span>' +
-      '<span class="chev">&rsaquo;</span></button>').join('') + '</div>';
+  const tree = STTree.buildTree(allTopics());
+  return '<h1>Revision notes</h1><p class="sub">Open a block, then a course, then a category.</p>' + treeControls() +
+    '<div class="subjs">' + STTree.renderTree(tree, {
+      openSet: treeOpen(),
+      leaf: t => treeRow('data-act="note" data-id="' + t.id + '"', '&#9636;', t.title, '', 'button', false)
+    }) + '</div>';
 }
 
 
@@ -640,6 +650,7 @@ async function activate() {
     });
     const d = await r.json();
     if (!r.ok || !d.ok) { err.textContent = d.error || 'That code could not be activated.'; return; }
+    treeReset();
     LS.set(K.lic, { code: d.code, token: d.token, exp: d.expires, learner: d.learner || '' });
     await checkin();
     CONTENT = null;
@@ -698,6 +709,8 @@ document.addEventListener('click', e => {
     const sc = LS.get(WK, {}); sc[it.id] = { got: got, of: it.outline.length, at: today() }; LS.set(WK, sc);
     location.hash = '#/written'; return;
   }
+  if (act === 'tree-collapse') { treeReset(); render(); return; }
+  if (act === 'tree-expand-year') { treeSetOpen(Array.from(document.querySelectorAll('details.tr-year')).map(x => x.dataset.nid)); render(); return; }
   if (act === 'answer') {
     const s = S.session;
     if (!s || s.revealed) return;

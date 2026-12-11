@@ -1,5 +1,5 @@
-const CACHE = 'sister-tutor-v22';
-const SHELL = ['/', '/styles.css', '/papers.js', '/app.js', '/manifest.webmanifest',
+const CACHE = 'sister-tutor-v23';
+const SHELL = ['/', '/styles.css', '/papers.js', '/tree.js', '/app.js', '/manifest.webmanifest',
                '/brand/icon.png'];
 
 self.addEventListener('install', e => {

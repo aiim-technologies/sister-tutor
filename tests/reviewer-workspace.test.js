@@ -79,7 +79,7 @@ test('review workspace exposes the existing written-question prompts and marking
 
 test('review summary includes MCQ sections and written-question topics',async()=>{
  const {onRequestGet}=await import('../functions/api/reviewer/summary.js');const headers=await reviewerHeaders();const reviewer={id:'rv_test',email:'reviewer@example.test',name:'Test Reviewer',role:'academic',status:'active'};const env={DB:dbFor(reviewer),TOKEN_KEY:secret};
- const r=await onRequestGet({request:req('/api/reviewer/summary',headers),env});assert.equal(r.status,200);const d=await r.json();assert.equal(d.totalQuestions,2270);assert.ok(d.sections.some(x=>x.kind==='written'));assert.ok(d.sections.some(x=>x.kind==='mcq'&&x.block==='II'));
+ const r=await onRequestGet({request:req('/api/reviewer/summary',headers),env});assert.equal(r.status,200);const d=await r.json();assert.equal(d.totalQuestions,allItems().length);assert.ok(d.sections.some(x=>x.kind==='written'));assert.ok(d.sections.some(x=>x.kind==='mcq'&&x.block==='II'));
 });
 
 test('administrator can create a one-time reviewer invitation without exposing an admin secret',async()=>{
