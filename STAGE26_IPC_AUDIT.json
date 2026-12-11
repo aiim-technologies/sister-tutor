@@ -1,0 +1,33 @@
+{
+  "stage": 26,
+  "base": "User-uploaded Sister-Tutor-Stage25-Epidemiology-Complete(1).zip",
+  "addedQuestions": 44,
+  "course": "infection-prevention-control",
+  "sectionCounts": {
+    "ipc-terms": 15,
+    "ipc-importance": 15,
+    "ipc-programme": 15
+  },
+  "courseTotal": 47,
+  "blockI": 733,
+  "blockII": 424,
+  "combined": 1157,
+  "uniqueBlockIIQuestionIds": 424,
+  "allQuestionIdsUnique": true,
+  "newQuestionsUnverified": true,
+  "approvalFlagsChanged": false,
+  "tests": {
+    "passed": 83,
+    "failed": 0
+  },
+  "syntaxCheck": "passed",
+  "remainingIPCSectionsBelowMinimum": 6,
+  "productionDeployment": false,
+  "releaseGates": [
+    "qualified academic review",
+    "qualified clinical review",
+    "current Zimbabwean IPC protocol verification",
+    "commercial source-rights clearance",
+    "final security and release review"
+  ]
+}

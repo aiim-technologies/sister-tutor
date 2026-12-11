@@ -1,0 +1,29 @@
+{
+  "stage": 19,
+  "course": "Nursing Foundation II",
+  "addedDraftItems": 60,
+  "perSection": {
+    "1. Key terms in Nursing Foundation": 15,
+    "2. The nursing process": 15,
+    "3. Nursing care plan": 15,
+    "4. Selected nursing theories": 15
+  },
+  "answerDistribution": {
+    "0": 15,
+    "1": 15,
+    "2": 15,
+    "3": 15
+  },
+  "duplicateNormalizedStemsAcrossEntireBank": 3,
+  "structuralErrors": 0,
+  "allNewItemsUnverified": true,
+  "existingOtherCourseQuestionCount": 54,
+  "formalWrittenPapers": 0,
+  "formalPaperApproval": false,
+  "reviewerApproval": false,
+  "notes": [
+    "Automated checks detect exact normalized stem duplicates only; semantic near-duplicate review remains outstanding.",
+    "Answer distribution is balanced across four positions.",
+    "Content accuracy, clinical appropriateness, distractor defensibility and commercial rights require human review/legal assessment."
+  ]
+}

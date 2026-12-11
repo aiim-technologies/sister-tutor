@@ -1,0 +1,62 @@
+{
+  "stage": 30,
+  "title": "Sister Tutor reviewer workspace",
+  "reviewableRecords": 2270,
+  "mcq": 2195,
+  "written": 75,
+  "blockI": {
+    "mcq": 1110,
+    "written": 75
+  },
+  "blockII": {
+    "mcq": 1085
+  },
+  "reviewRoles": [
+    "academic",
+    "clinical",
+    "lead"
+  ],
+  "decisions": [
+    "approve",
+    "revise",
+    "reject"
+  ],
+  "reviewTypes": [
+    "academic",
+    "clinical"
+  ],
+  "reviewedFlagsChanged": false,
+  "moduleReleaseFlagsChanged": false,
+  "productionDeployed": false,
+  "tests": {
+    "passed": 98,
+    "failed": 0
+  },
+  "syntaxCheck": "passed",
+  "inlineScripts": "passed",
+  "d1MigrationSql": "passed against in-memory SQLite",
+  "migrationRequired": "schema-reviewer.sql must be applied to the existing D1 database before deployment",
+  "paths": {
+    "reviewer": "/reviewer/",
+    "reviewerAdmin": "/admin/reviewers.html",
+    "reviewExport": "/api/admin/review-export"
+  },
+  "safeguards": [
+    "Separate academic and clinical decisions",
+    "Role-based decision permissions",
+    "Append-only review audit history",
+    "Multiple-reviewer conflicts prevent approval status",
+    "No automatic reviewed flag or module release changes",
+    "Reviewer sessions checked against active reviewer account on every request",
+    "Password lockout after five failed attempts"
+  ],
+  "knownLimitations": [
+    "Manual invitation delivery",
+    "No SSO or MFA",
+    "No assignment queue",
+    "No offline review",
+    "No self-service password reset",
+    "Source approval flags require controlled content-maintainer update"
+  ],
+  "releaseStatus": "engineering package prepared; not deployed; human review and commercial rights clearance pending"
+}

@@ -1,0 +1,68 @@
+{
+  "stage": 20,
+  "courseId": "health-assessment",
+  "added": 45,
+  "perSection": {
+    "ha-purpose": 15,
+    "ha-ethics": 15,
+    "ha-principles-interview": 15,
+    "ha-equipment": 0,
+    "ha-history": 1,
+    "ha-examination-techniques": 0,
+    "ha-systematic-sequence": 0,
+    "ha-analysis-documentation": 0,
+    "ha-care-plan-competence": 1
+  },
+  "replacedStarterQuestionIds": [
+    {
+      "section": "ha-purpose",
+      "ids": [
+        "b2-health-assessment-ha-purpose-01"
+      ]
+    },
+    {
+      "section": "ha-history",
+      "ids": [
+        "b2-health-assessment-ha-history-02"
+      ]
+    },
+    {
+      "section": "ha-care-plan-competence",
+      "ids": [
+        "b2-health-assessment-ha-care-plan-competence-03"
+      ]
+    }
+  ],
+  "reviewed": false,
+  "releaseApproved": false,
+  "source": "MoHCC RGN Teaching Guide (Revised 2023), pp.121\u2013123",
+  "limitations": [
+    "Only the first three of nine sections expanded in this stage.",
+    "Ethical and interview items use original explanatory synthesis around the course outline.",
+    "No clinical procedure or legal protocol is asserted."
+  ],
+  "licenseNote": "Teaching Guide used as curriculum blueprint; commercial adaptation rights require legal assessment.",
+  "baselineBlockI": 733,
+  "baselineBlockII": 114,
+  "afterBlockII": 158,
+  "afterTotal": 891,
+  "netIncrease": 44,
+  "newItems": 45,
+  "replacedStarterItems": 1,
+  "automatedTests": {
+    "passed": 79,
+    "failed": 0,
+    "syntaxCheck": "passed"
+  },
+  "answerPositionDistribution": {
+    "A": 12,
+    "B": 12,
+    "C": 12,
+    "D": 9
+  },
+  "newBatchExactNormalisedStemDuplicates": 0,
+  "preExistingFullBankDuplicateStemPairs": 3,
+  "preExistingDuplicatesChanged": false,
+  "humanReviewComplete": false,
+  "commercialRightsCleared": false
+}

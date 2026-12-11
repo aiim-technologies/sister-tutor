@@ -1,0 +1,25 @@
+{
+  "stage": 25,
+  "title": "Epidemiology course coverage complete — unverified draft",
+  "added": 45,
+  "courseTotal": 137,
+  "sections": {
+    "epi-terms": 15,
+    "epi-history": 15,
+    "epi-functions": 15,
+    "epi-causation": 15,
+    "epi-measures-prevention": 16,
+    "epi-data": 15,
+    "epi-healthcare-use": 15,
+    "epi-epidemics": 15,
+    "epi-hiv": 16
+  },
+  "blockI": 733,
+  "blockII": 380,
+  "combined": 1113,
+  "tests": {"passed": 82, "failed": 0},
+  "syntaxCheck": "passed",
+  "reviewStatus": "unverified; academic and clinical review pending",
+  "productionDeployed": false,
+  "commercialRightsCleared": false
+}

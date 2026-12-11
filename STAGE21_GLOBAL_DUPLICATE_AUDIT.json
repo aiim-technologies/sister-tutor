@@ -1,0 +1,13 @@
+{
+  "stage": 21,
+  "scope": "Year I Block II MCQ exact-normalised-stem scan",
+  "questionCount": 246,
+  "duplicateGroups": 3,
+  "groups": [
+    ["b2-epidemiology-epi-terms-01", "b2-trauma-toxicology-trauma-terms-01"],
+    ["b2-tropical-infectious-diseases-terms-01", "b2-hiv-aids-terms-01"],
+    ["b2-asrh-terms-01", "b2-gender-based-violence-terms-01"]
+  ],
+  "newHealthAssessmentDuplicateStems": 0,
+  "action": "Pre-existing cross-course generic starter duplicates retained and recorded; no silent edits."
+}

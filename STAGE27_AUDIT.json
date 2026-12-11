@@ -1,0 +1,1315 @@
+{
+  "stage": 27,
+  "title": "IPC all mapped sections expanded",
+  "addedQuestions": 90,
+  "ipcTotal": 137,
+  "ipcSectionCounts": {
+    "ipc-terms": 15,
+    "ipc-importance": 15,
+    "ipc-programme": 15,
+    "ipc-hai-chain": 15,
+    "ipc-standard-precautions": 16,
+    "ipc-ppe": 15,
+    "ipc-minimising-infection": 15,
+    "ipc-risk-procedures-isolation": 15,
+    "ipc-risk-surveillance": 16
+  },
+  "blockI": 733,
+  "blockII": 514,
+  "combined": 1247,
+  "blockIITotalSections": 191,
+  "blockIISectionsBelow15": 160,
+  "minimumBlockIIDeficitTo15": 2355,
+  "under15Sections": [
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "surgical-terms",
+      "section": "1. Core surgical terminology",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "surgery-types-and-perioperative-care",
+      "section": "2. Types of surgery and perioperative nursing",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "wounds-healing",
+      "section": "3. Wounds and wound healing",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "inflammation-infection",
+      "section": "4. Inflammation and infection",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "haemorrhage",
+      "section": "5. Haemorrhage",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "shock",
+      "section": "6. Shock",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "burns",
+      "section": "7. Burns: assessment and EDLIZ protocol reference",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "plastic-surgery-and-lesions",
+      "section": "8. Plastic surgery, ulcers, tumours, cysts and keloids",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "basic-plastic-surgery",
+      "course": "Basic and Plastic Surgery",
+      "sectionId": "pain",
+      "section": "9. Pain and pain management",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-foundations",
+      "section": "1. Key terms, history and sources of drugs",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-kinetics",
+      "section": "2. Pharmacokinetics",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-dynamics",
+      "section": "3. Pharmacodynamics",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-forms-routes",
+      "section": "4. Drug names, presentations and routes",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-dosage-factors",
+      "section": "5. Factors affecting drug dosages",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-abbreviations",
+      "section": "6. Prescription abbreviations",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-nursing-role",
+      "section": "7. Nurse’s role and principles of drug administration",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-harm-interactions",
+      "section": "8. Negative effects and drug interactions",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-nursing-process",
+      "section": "9. Applying the nursing process to pharmacology",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-groups",
+      "section": "10. Groups and classes of drugs",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-amr",
+      "section": "11. Antimicrobials and antimicrobial resistance",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-antimicrobial-classes",
+      "section": "12. Antibacterial, antifungal and antiparasitic groups",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-art",
+      "section": "13. Antiretroviral drugs and HIV drug resistance",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "pharmacology-amr",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "sectionId": "pharm-assessment-revision",
+      "section": "14. Revision framework and course assessment",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-course-orientation",
+      "section": "1. Course purpose, prerequisites and learning outcomes",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-asepsis",
+      "section": "2. Aseptic technique: terminology, lotions and preparation",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-dressings-bandaging",
+      "section": "3. Dressings and bandaging",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-sutures-drains-sinus",
+      "section": "4. Sutures, clips, drains and sinus irrigation/packing",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-drug-administration",
+      "section": "5. Drug administration",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-iv-fluids",
+      "section": "6. Intravenous fluids",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-transfusion",
+      "section": "7. Blood transfusion and care of the patient",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-catheterisation",
+      "section": "8. Catheterisation and catheter care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-theatre-aseptic-tutorial",
+      "section": "9. Operating theatre technique and aseptic tutorial",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-family-planning",
+      "section": "10. Family planning practical learning",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-attachment-logbook",
+      "section": "11. Practical attachment and logbook requirements",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "nursing-science-art-ii",
+      "course": "Nursing Sciences and Art",
+      "sectionId": "nsa-reference-limits",
+      "section": "12. Prescribed references and source limitations",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-orientation",
+      "section": "1. Course purpose, prerequisites and key terms",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-theatre-layout",
+      "section": "2. Theatre design, layout and personnel",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-personnel-roles",
+      "section": "3. Roles of theatre personnel",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-infection-control",
+      "section": "4. Infection prevention and control in theatre",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-specimens",
+      "section": "5. Care of specimens in theatre",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-instruments-sutures",
+      "section": "6. Instruments and sutures",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-medico-legal",
+      "section": "7. Medico-legal hazards in theatre",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "operating-theatre-technique",
+      "course": "Operating Theatre Technique",
+      "sectionId": "ott-recovery-room",
+      "section": "8. Duties of a nurse in the recovery room",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-terms",
+      "section": "1. Definitions of key terms",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-resuscitation",
+      "section": "2. Basic resuscitation principles in the acute-care phase",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-assessment",
+      "section": "3. Basic trauma nursing assessment",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-prehospital",
+      "section": "4. Pre-hospital care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-response",
+      "section": "5. Emergency response",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-disaster",
+      "section": "6. Disaster preparedness and management",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-disaster-types",
+      "section": "7. Types of disasters and pre-hospital triage tools",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-triage-tools",
+      "section": "8. Triage and triage tools",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-kinematics",
+      "section": "9. Mechanism of injury and kinematics",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-spinal",
+      "section": "10. Spinal cord injury",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-forensics",
+      "section": "11. Evidence preservation and forensics",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-thoracic",
+      "section": "12. Thoracic trauma",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-abdominal",
+      "section": "13. Abdominal trauma",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-psychosocial",
+      "section": "14. Spiritual, cultural and psychosocial needs",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-prevention",
+      "section": "15. Trauma prevention strategies",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-special-populations",
+      "section": "16. Trauma in special populations",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-pharmacology",
+      "section": "17. Basic pharmacodynamics and kinetics for emergency-care drugs",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-ethics",
+      "section": "18. Ethical considerations in trauma and emergency care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "trauma-toxicology",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "sectionId": "trauma-toxicology",
+      "section": "19. Toxicology",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "terms",
+      "section": "1. Key terminology",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "prevalence",
+      "section": "2. Factors influencing prevalence",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "disease-format",
+      "section": "3. Required format for studying each disease",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "tropical-list",
+      "section": "4. Tropical diseases named in the guide",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "communicable-list",
+      "section": "5. Other infectious and communicable diseases",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "tb",
+      "section": "6. Tuberculosis and HIV co-infection",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "prevention",
+      "section": "7. General principles of prevention and control",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "law",
+      "section": "8. Legislative measures and notifiable diseases",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "tropical-infectious-diseases",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "sectionId": "nursing",
+      "section": "9. Nursing care and isolation concepts",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "intro",
+      "section": "1. Definition, benefits and unmet need",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "counselling",
+      "section": "2. Counselling and client-centred care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "assessment",
+      "section": "3. Assessment and eligibility",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "hormones",
+      "section": "4. Reproductive physiology and hormones",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "hormonal-methods",
+      "section": "5. Combined and progestogen-only hormonal methods",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "ec",
+      "section": "6. Emergency contraception",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "iucd",
+      "section": "7. Intrauterine contraception and postpartum IUCD",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "natural",
+      "section": "8. Natural methods and permanent methods",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "barrier",
+      "section": "9. Condoms and dual protection",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "special-groups",
+      "section": "10. Diverse groups, fertility and reproductive rights",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "family-planning",
+      "course": "Family Planning",
+      "sectionId": "attachment",
+      "section": "11. Clinical attachment and competency",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "terms",
+      "section": "1. Definitions and scope",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "communities",
+      "section": "2. Types and characteristics of communities",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "history",
+      "section": "3. Historical background in Zimbabwe",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "theories",
+      "section": "4. Nursing theories applied in community health",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "roles",
+      "section": "5. Role of the general nurse",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "structures",
+      "section": "6. Ministry and health teams",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "phc",
+      "section": "7. Primary Health Care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "epi",
+      "section": "8. Zimbabwe Expanded Programme on Immunization",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "reform",
+      "section": "9. Health-sector reforms and patient rights",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "community-health-nursing-i",
+      "course": "Community Health Nursing I",
+      "sectionId": "hiv",
+      "section": "10. HIV and community programmes",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "terms",
+      "section": "1. Key terms and age groups",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "development",
+      "section": "2. Child psychology, growth and development",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "role",
+      "section": "3. Role of the general nurse in paediatric nursing",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "assessment",
+      "section": "4. Paediatric health assessment",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "growth",
+      "section": "5. Growth monitoring and the child health card",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "immunisation",
+      "section": "6. Zimbabwe immunisation schedule",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "feeding",
+      "section": "7. Infant and young child feeding",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "imnci",
+      "section": "8. Sick child assessment using IMNCI/IMCI",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "hiv",
+      "section": "9. HIV and palliative care in children",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "caregiver",
+      "section": "10. Caregiver as the first health caregiver",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "rights",
+      "section": "11. Ethical, legal and safeguarding issues",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-health-paediatrics-i",
+      "course": "Child Health I/Paediatrics I",
+      "sectionId": "abuse",
+      "section": "12. Child abuse",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "terms",
+      "section": "1. Definitions and public-health importance",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "epidemiology",
+      "section": "2. Epidemiology and prevention",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "assessment",
+      "section": "3. Assessment of male and female clients",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "syndromes",
+      "section": "4. Syndromic presentations named in the guide",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "conditions",
+      "section": "5. Genital ulcers and related conditions",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "labs",
+      "section": "6. Laboratory testing and co-infection",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "sexual-assault",
+      "section": "7. Sexual assault and rape survivor care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "management",
+      "section": "8. Counselling, partner services and follow-up",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "sexually-transmitted-infections",
+      "course": "Sexually Transmitted Infections",
+      "sectionId": "monitoring",
+      "section": "9. Prevention, control and monitoring",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "terms",
+      "section": "1. Key terminology",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "epidemiology",
+      "section": "2. Epidemiology and public-health importance",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "biology",
+      "section": "3. Basic facts, transmission and disease progression",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "testing",
+      "section": "4. HIV testing services and laboratory methods",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "art",
+      "section": "5. Antiretroviral therapy and adherence",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "coinfection",
+      "section": "6. Co-infections, opportunistic infections and TB",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "counselling",
+      "section": "7. HIV-focused counselling and positive living",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "emtct",
+      "section": "8. Elimination of mother-to-child transmission",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "children",
+      "section": "9. HIV testing and counselling for children and adolescents",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "pep-prep",
+      "section": "10. PEP, PrEP and prevention",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "vmmc",
+      "section": "11. Voluntary medical male circumcision (VMMC) theory",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "hiv-aids",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "sectionId": "monitoring",
+      "section": "12. Monitoring, evaluation and service quality",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "terms",
+      "section": "1. Key terms",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "context",
+      "section": "2. Importance and operating environment",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "rights",
+      "section": "3. Rights, law, policy and strategy",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "development",
+      "section": "4. Developmental and social challenges",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "gender",
+      "section": "5. Gender, sexuality and violence prevention",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "communication",
+      "section": "6. Interpersonal communication and counselling",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "life-skills",
+      "section": "7. Life skills and comprehensive sexuality education",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "service",
+      "section": "8. Adolescent- and youth-friendly service provision",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "asrh",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "sectionId": "programmes",
+      "section": "9. Planning, monitoring and sustainability",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "terms",
+      "section": "1. Key terms",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "prevalence",
+      "section": "2. Prevalence and effects",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "rights",
+      "section": "3. Rights of survivors",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "myths",
+      "section": "4. Myths, misconceptions and barriers",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "victim-friendly",
+      "section": "5. Victim Friendly System",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "criminology",
+      "section": "6. Criminology, investigation and legal processes",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "forensic",
+      "section": "7. Forensic medical examination principles",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "assessment",
+      "section": "8. Health assessment and documentation",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "management",
+      "section": "9. Survivor-centred management and follow-up",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "gender-based-violence",
+      "course": "Gender Based Violence",
+      "sectionId": "staff",
+      "section": "10. Staff wellbeing and vicarious trauma",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "definition",
+      "section": "1. Definition and forms of child abuse",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "sexual",
+      "section": "2. Forms of child sexual abuse",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "risk",
+      "section": "3. Risk factors and vulnerability",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "signs",
+      "section": "4. Signs and symptoms",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "impact",
+      "section": "5. Short- and long-term impact",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "communication",
+      "section": "6. Communication with a child survivor",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "care",
+      "section": "7. Immediate and longer-term care",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "child-abuse",
+      "course": "Child Abuse",
+      "sectionId": "counselling",
+      "section": "8. Counselling and support",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "intro",
+      "section": "1. Definition, principles and nursing role",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "pain",
+      "section": "2. Pain assessment and management",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "symptoms",
+      "section": "3. Management of key symptoms",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "psychosocial",
+      "section": "4. Psychosocial, spiritual and family support",
+      "count": 1,
+      "deficit": 14
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "discharge",
+      "section": "5. Discharge planning and home assessment",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "community",
+      "section": "6. Community support systems",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "dying",
+      "section": "7. Death, dying and bereavement",
+      "count": 0,
+      "deficit": 15
+    },
+    {
+      "courseId": "palliative-care",
+      "course": "Palliative Care",
+      "sectionId": "children",
+      "section": "8. Palliative care for children and people living with HIV",
+      "count": 1,
+      "deficit": 14
+    }
+  ],
+  "tests": {
+    "passed": 85,
+    "failed": 0
+  },
+  "syntaxCheck": "passed",
+  "allBlockIIQuestionIdsUnique": true,
+  "newItemsUnverified": true,
+  "approvalFlagsChanged": false,
+  "productionDeployed": false,
+  "commercialRightsCleared": false
+}

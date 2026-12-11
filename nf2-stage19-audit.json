@@ -1,0 +1,34 @@
+{
+  "courseId": "nursing-foundation-ii",
+  "added": 60,
+  "perSection": {
+    "nf2-key-terms": 15,
+    "nf2-nursing-process": 15,
+    "nf2-care-plan": 15,
+    "nf2-nursing-theories": 15
+  },
+  "replacedStarterQuestionIds": [
+    {
+      "section": "nf2-key-terms",
+      "ids": [
+        "b2-nursing-foundation-ii-nf2-key-terms-01"
+      ]
+    },
+    {
+      "section": "nf2-nursing-process",
+      "ids": [
+        "b2-nursing-foundation-ii-nf2-nursing-process-02"
+      ]
+    },
+    {
+      "section": "nf2-nursing-theories",
+      "ids": [
+        "b2-nursing-foundation-ii-nf2-nursing-theories-03"
+      ]
+    }
+  ],
+  "reviewed": false,
+  "releaseApproved": false,
+  "source": "MoHCC RGN Teaching Guide October 2023 pp.120-121",
+  "licenseNote": "Source guide used as curriculum blueprint; no EDLIZ-derived content used in this batch."
+}

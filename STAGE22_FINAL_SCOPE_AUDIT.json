@@ -1,0 +1,34 @@
+{
+  "stage": 22,
+  "status": "HOLD — audit only; not a complete question bank",
+  "rollback": "Stage 21",
+  "blockI": {
+    "courses": 7,
+    "units": 59,
+    "mcqs": 733,
+    "below15": 45,
+    "minimumAdditionalTo15": 197
+  },
+  "blockII": {
+    "courses": 19,
+    "units": 191,
+    "mcqs": 246,
+    "below15": 178,
+    "minimumAdditionalTo15": 2619
+  },
+  "automatedTests": {
+    "passed": 79,
+    "failed": 0
+  },
+  "syntaxCheck": "passed",
+  "approvalFlagsChanged": false,
+  "productionDeployment": false,
+  "releaseGates": [
+    "academic and clinical review",
+    "current Zimbabwean protocol verification",
+    "commercial source-rights clearance and local legal review",
+    "curriculum placement reconciliation",
+    "environment-specific security review and explicit deployment authorisation"
+  ],
+  "note": "The count gap is a minimum planning measure, not a licence to create repetitive or unsupported questions."
+}

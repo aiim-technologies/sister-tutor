@@ -1,0 +1,2144 @@
+{
+  "stage": 29,
+  "title": "Consolidated source-grounded question expansion — unverified draft",
+  "baseline": "Stage28",
+  "added": {
+    "blockI": 377,
+    "blockII": 571,
+    "total": 948
+  },
+  "totals": {
+    "blockI": 1110,
+    "blockII": 1085,
+    "combined": 2195,
+    "topicsAndSections": 250,
+    "sectionsWithAtLeastOneNewQuestion": 205,
+    "sectionsStillBelow15": 163
+  },
+  "perSection": [
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "Introduction and the chemistry of life",
+      "before": 10,
+      "added": 8,
+      "after": 18,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The muscular system",
+      "before": 10,
+      "added": 10,
+      "after": 20,
+      "sourceFacts": 10,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The skin",
+      "before": 13,
+      "added": 7,
+      "after": 20,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "Joints",
+      "before": 8,
+      "added": 5,
+      "after": 13,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The cardiovascular system",
+      "before": 14,
+      "added": 12,
+      "after": 26,
+      "sourceFacts": 12,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The respiratory system",
+      "before": 9,
+      "added": 11,
+      "after": 20,
+      "sourceFacts": 11,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "Blood and the lymphatic system",
+      "before": 9,
+      "added": 8,
+      "after": 17,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The digestive system",
+      "before": 14,
+      "added": 12,
+      "after": 26,
+      "sourceFacts": 12,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The urinary system",
+      "before": 14,
+      "added": 10,
+      "after": 24,
+      "sourceFacts": 10,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The endocrine system",
+      "before": 12,
+      "added": 11,
+      "after": 23,
+      "sourceFacts": 11,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The special senses",
+      "before": 14,
+      "added": 8,
+      "after": 22,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Anatomy and Physiology",
+      "section": "The reproductive system",
+      "before": 13,
+      "added": 11,
+      "after": 24,
+      "sourceFacts": 11,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Bed bath and bed making",
+      "before": 14,
+      "added": 14,
+      "after": 28,
+      "sourceFacts": 14,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Baby bath and care of the newborn skin",
+      "before": 9,
+      "added": 8,
+      "after": 17,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Positioning and lifting patients",
+      "before": 9,
+      "added": 9,
+      "after": 18,
+      "sourceFacts": 9,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Last offices (care after death)",
+      "before": 9,
+      "added": 11,
+      "after": 20,
+      "sourceFacts": 11,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Oral care and feeding patients",
+      "before": 8,
+      "added": 8,
+      "after": 16,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Bedpans, urinals, suppositories and damp dusting",
+      "before": 10,
+      "added": 7,
+      "after": 17,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Intake and output, and flow-rate calculation",
+      "before": 13,
+      "added": 8,
+      "after": 21,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Communication and patient safety",
+      "before": 13,
+      "added": 14,
+      "after": 27,
+      "sourceFacts": 14,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Admission, transfer, discharge and last offices",
+      "before": 10,
+      "added": 13,
+      "after": 23,
+      "sourceFacts": 13,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Administration of medicines",
+      "before": 12,
+      "added": 10,
+      "after": 22,
+      "sourceFacts": 10,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Science and Arts",
+      "section": "Pre and post-operative care",
+      "before": 11,
+      "added": 9,
+      "after": 20,
+      "sourceFacts": 9,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Foundation I",
+      "section": "The nursing process and documentation",
+      "before": 14,
+      "added": 13,
+      "after": 27,
+      "sourceFacts": 13,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Foundation I",
+      "section": "History of nursing and Florence Nightingale",
+      "before": 10,
+      "added": 7,
+      "after": 17,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Foundation I",
+      "section": "Nursing principles, ethics and etiquette",
+      "before": 10,
+      "added": 11,
+      "after": 21,
+      "sourceFacts": 11,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Foundation I",
+      "section": "The nurse practitioner and the role of the nurse",
+      "before": 9,
+      "added": 6,
+      "after": 15,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nursing Foundation I",
+      "section": "Nursing bodies, the Ministry of Health and the health system",
+      "before": 10,
+      "added": 10,
+      "after": 20,
+      "sourceFacts": 10,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Micro-organisms and infection",
+      "before": 13,
+      "added": 12,
+      "after": 25,
+      "sourceFacts": 12,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Introduction to microbiology: terms, history and microscopy",
+      "before": 8,
+      "added": 6,
+      "after": 14,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Bacteria, viruses, fungi and protozoa",
+      "before": 9,
+      "added": 9,
+      "after": 18,
+      "sourceFacts": 9,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Laboratory diagnosis and specimen collection",
+      "before": 8,
+      "added": 7,
+      "after": 15,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Sterilisation and disinfection",
+      "before": 9,
+      "added": 6,
+      "after": 15,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Immunity and the inflammatory response",
+      "before": 10,
+      "added": 8,
+      "after": 18,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Microbiology",
+      "section": "Antimicrobial resistance",
+      "before": 10,
+      "added": 7,
+      "after": 17,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "First Aid and Emergency Preparedness",
+      "section": "First aid principles and CPR",
+      "before": 10,
+      "added": 6,
+      "after": 16,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "First Aid and Emergency Preparedness",
+      "section": "Haemorrhage, shock and fractures",
+      "before": 10,
+      "added": 5,
+      "after": 15,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "First Aid and Emergency Preparedness",
+      "section": "Burns, poisoning, snake bite and fits",
+      "before": 10,
+      "added": 6,
+      "after": 16,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Hygiene",
+      "section": "Personal hygiene and health habits",
+      "before": 10,
+      "added": 5,
+      "after": 15,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Hygiene",
+      "section": "Food and milk hygiene",
+      "before": 10,
+      "added": 5,
+      "after": 15,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Hygiene",
+      "section": "Water, sanitation and housing",
+      "before": 10,
+      "added": 6,
+      "after": 16,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nutrition and Dietetics",
+      "section": "Key terms and macronutrients",
+      "before": 10,
+      "added": 5,
+      "after": 15,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nutrition and Dietetics",
+      "section": "Vitamins and minerals",
+      "before": 10,
+      "added": 4,
+      "after": 14,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nutrition and Dietetics",
+      "section": "Water, roughage and balanced diet",
+      "before": 10,
+      "added": 4,
+      "after": 14,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "I",
+      "course": "Nutrition and Dietetics",
+      "section": "Therapeutic diets and the nurse's role",
+      "before": 10,
+      "added": 5,
+      "after": 15,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "1. Core surgical terminology",
+      "before": 1,
+      "added": 17,
+      "after": 18,
+      "sourceFacts": 17,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "2. Types of surgery and perioperative nursing",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "3. Wounds and wound healing",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "4. Inflammation and infection",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "5. Haemorrhage",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "6. Shock",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "7. Burns: assessment and EDLIZ protocol reference",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "8. Plastic surgery, ulcers, tumours, cysts and keloids",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Basic and Plastic Surgery",
+      "section": "9. Pain and pain management",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "1. Key terms, history and sources of drugs",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "2. Pharmacokinetics",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "3. Pharmacodynamics",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "4. Drug names, presentations and routes",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "5. Factors affecting drug dosages",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "6. Prescription abbreviations",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "7. Nurse’s role and principles of drug administration",
+      "before": 1,
+      "added": 6,
+      "after": 7,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "8. Negative effects and drug interactions",
+      "before": 0,
+      "added": 7,
+      "after": 7,
+      "sourceFacts": 7,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "9. Applying the nursing process to pharmacology",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "10. Groups and classes of drugs",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "11. Antimicrobials and antimicrobial resistance",
+      "before": 0,
+      "added": 8,
+      "after": 8,
+      "sourceFacts": 8,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "12. Antibacterial, antifungal and antiparasitic groups",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "13. Antiretroviral drugs and HIV drug resistance",
+      "before": 0,
+      "added": 6,
+      "after": 6,
+      "sourceFacts": 6,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Pharmacology and Antimicrobial Resistance (AMR)",
+      "section": "14. Revision framework and course assessment",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "1. Course purpose, prerequisites and learning outcomes",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "2. Aseptic technique: terminology, lotions and preparation",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "3. Dressings and bandaging",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "4. Sutures, clips, drains and sinus irrigation/packing",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "5. Drug administration",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "6. Intravenous fluids",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "7. Blood transfusion and care of the patient",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "8. Catheterisation and catheter care",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "9. Operating theatre technique and aseptic tutorial",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "10. Family planning practical learning",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "11. Practical attachment and logbook requirements",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Nursing Sciences and Art",
+      "section": "12. Prescribed references and source limitations",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "1. Course purpose, prerequisites and key terms",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "2. Theatre design, layout and personnel",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "3. Roles of theatre personnel",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "4. Infection prevention and control in theatre",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "5. Care of specimens in theatre",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "6. Instruments and sutures",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "7. Medico-legal hazards in theatre",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Operating Theatre Technique",
+      "section": "8. Duties of a nurse in the recovery room",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "1. Definitions of key terms",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "2. Basic resuscitation principles in the acute-care phase",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "3. Basic trauma nursing assessment",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "4. Pre-hospital care",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "5. Emergency response",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "6. Disaster preparedness and management",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "7. Types of disasters and pre-hospital triage tools",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "8. Triage and triage tools",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "9. Mechanism of injury and kinematics",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "10. Spinal cord injury",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "11. Evidence preservation and forensics",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "12. Thoracic trauma",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "13. Abdominal trauma",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "14. Spiritual, cultural and psychosocial needs",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "15. Trauma prevention strategies",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "16. Trauma in special populations",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "17. Basic pharmacodynamics and kinetics for emergency-care drugs",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "18. Ethical considerations in trauma and emergency care",
+      "before": 0,
+      "added": 5,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Trauma and Emergency Care and Toxicology",
+      "section": "19. Toxicology",
+      "before": 1,
+      "added": 4,
+      "after": 5,
+      "sourceFacts": 5,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "1. Key terminology",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "2. Factors influencing prevalence",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "3. Required format for studying each disease",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "4. Tropical diseases named in the guide",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "5. Other infectious and communicable diseases",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "6. Tuberculosis and HIV co-infection",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "7. General principles of prevention and control",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "8. Legislative measures and notifiable diseases",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Tropical and Infectious/Communicable Diseases",
+      "section": "9. Nursing care and isolation concepts",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "1. Definition, benefits and unmet need",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "2. Counselling and client-centred care",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "3. Assessment and eligibility",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "4. Reproductive physiology and hormones",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "5. Combined and progestogen-only hormonal methods",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "6. Emergency contraception",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "7. Intrauterine contraception and postpartum IUCD",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "8. Natural methods and permanent methods",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "9. Condoms and dual protection",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "10. Diverse groups, fertility and reproductive rights",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Family Planning",
+      "section": "11. Clinical attachment and competency",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "1. Definitions and scope",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "2. Types and characteristics of communities",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "3. Historical background in Zimbabwe",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "4. Nursing theories applied in community health",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "5. Role of the general nurse",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "6. Ministry and health teams",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "7. Primary Health Care",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "8. Zimbabwe Expanded Programme on Immunization",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "9. Health-sector reforms and patient rights",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Community Health Nursing I",
+      "section": "10. HIV and community programmes",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "1. Key terms and age groups",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "2. Child psychology, growth and development",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "3. Role of the general nurse in paediatric nursing",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "4. Paediatric health assessment",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "5. Growth monitoring and the child health card",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "6. Zimbabwe immunisation schedule",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "7. Infant and young child feeding",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "8. Sick child assessment using IMNCI/IMCI",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "9. HIV and palliative care in children",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "10. Caregiver as the first health caregiver",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "11. Ethical, legal and safeguarding issues",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Health I/Paediatrics I",
+      "section": "12. Child abuse",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "1. Definitions and public-health importance",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "2. Epidemiology and prevention",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "3. Assessment of male and female clients",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "4. Syndromic presentations named in the guide",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "5. Genital ulcers and related conditions",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "6. Laboratory testing and co-infection",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "7. Sexual assault and rape survivor care",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "8. Counselling, partner services and follow-up",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Sexually Transmitted Infections",
+      "section": "9. Prevention, control and monitoring",
+      "before": 1,
+      "added": 1,
+      "after": 2,
+      "sourceFacts": 2,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "1. Key terminology",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "2. Epidemiology and public-health importance",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "3. Basic facts, transmission and disease progression",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "4. HIV testing services and laboratory methods",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "5. Antiretroviral therapy and adherence",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "6. Co-infections, opportunistic infections and TB",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "7. HIV-focused counselling and positive living",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "8. Elimination of mother-to-child transmission",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "9. HIV testing and counselling for children and adolescents",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "10. PEP, PrEP and prevention",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "11. Voluntary medical male circumcision (VMMC) theory",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+      "section": "12. Monitoring, evaluation and service quality",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "1. Key terms",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "2. Importance and operating environment",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "3. Rights, law, policy and strategy",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "4. Developmental and social challenges",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "5. Gender, sexuality and violence prevention",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "6. Interpersonal communication and counselling",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "7. Life skills and comprehensive sexuality education",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "8. Adolescent- and youth-friendly service provision",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+      "section": "9. Planning, monitoring and sustainability",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "1. Key terms",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "2. Prevalence and effects",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "3. Rights of survivors",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "4. Myths, misconceptions and barriers",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "5. Victim Friendly System",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "6. Criminology, investigation and legal processes",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "7. Forensic medical examination principles",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "8. Health assessment and documentation",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "9. Survivor-centred management and follow-up",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Gender Based Violence",
+      "section": "10. Staff wellbeing and vicarious trauma",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "1. Definition and forms of child abuse",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "2. Forms of child sexual abuse",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "3. Risk factors and vulnerability",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "4. Signs and symptoms",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "5. Short- and long-term impact",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "6. Communication with a child survivor",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "7. Immediate and longer-term care",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Child Abuse",
+      "section": "8. Counselling and support",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "1. Definition, principles and nursing role",
+      "before": 1,
+      "added": 3,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "2. Pain assessment and management",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "3. Management of key symptoms",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "4. Psychosocial, spiritual and family support",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "5. Discharge planning and home assessment",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "6. Community support systems",
+      "before": 0,
+      "added": 3,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "7. Death, dying and bereavement",
+      "before": 0,
+      "added": 4,
+      "after": 4,
+      "sourceFacts": 4,
+      "skipped": 0
+    },
+    {
+      "block": "II",
+      "course": "Palliative Care",
+      "section": "8. Palliative care for children and people living with HIV",
+      "before": 1,
+      "added": 2,
+      "after": 3,
+      "sourceFacts": 3,
+      "skipped": 0
+    }
+  ],
+  "sourceHolds": [],
+  "duplicateStemGroups": 3,
+  "duplicateStemDetails": [
+    {
+      "stem": "which statement is specifically addressed in 1 definitions of key terms",
+      "items": [
+        {
+          "block": "II",
+          "course": "Epidemiology",
+          "section": "1. Definitions of key terms",
+          "id": "b2-epidemiology-epi-terms-01"
+        },
+        {
+          "block": "II",
+          "course": "Trauma and Emergency Care and Toxicology",
+          "section": "1. Definitions of key terms",
+          "id": "b2-trauma-toxicology-trauma-terms-01"
+        }
+      ]
+    },
+    {
+      "stem": "which statement is specifically addressed in 1 key terminology",
+      "items": [
+        {
+          "block": "II",
+          "course": "Tropical and Infectious/Communicable Diseases",
+          "section": "1. Key terminology",
+          "id": "b2-tropical-infectious-diseases-terms-01"
+        },
+        {
+          "block": "II",
+          "course": "Human Immunodeficiency Virus (HIV) and Acquired Immunodeficiency Syndrome (AIDS)",
+          "section": "1. Key terminology",
+          "id": "b2-hiv-aids-terms-01"
+        }
+      ]
+    },
+    {
+      "stem": "which statement is specifically addressed in 1 key terms",
+      "items": [
+        {
+          "block": "II",
+          "course": "Adolescent and Youth Sexual and Reproductive Health (ASRH)",
+          "section": "1. Key terms",
+          "id": "b2-asrh-terms-01"
+        },
+        {
+          "block": "II",
+          "course": "Gender Based Violence",
+          "section": "1. Key terms",
+          "id": "b2-gender-based-violence-terms-01"
+        }
+      ]
+    }
+  ],
+  "newItemValidation": {
+    "count": 948,
+    "allFourOptionsDistinct": true,
+    "allAnswerIndicesValid": true,
+    "allHaveExplanation": true,
+    "allUnverified": true,
+    "allHaveProvenance": true,
+    "allHaveRiskFlags": true,
+    "protocolOrSafeguardingSensitive": 823,
+    "academicReviewRequired": 125
+  },
+  "release": {
+    "humanReviewRequired": true,
+    "clinicalReviewRequired": true,
+    "commercialRightsCleared": false,
+    "productionDeployed": false,
+    "approvalFlagsChanged": false
+  },
+  "method": "One item per distinct source-mapped key point/definition in each previously under-covered section, excluding points already represented in existing item text. Distractors are drawn from other source-mapped points in the same course. No numerical quota was imposed."
+}

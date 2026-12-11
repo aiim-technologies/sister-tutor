@@ -1,0 +1,19 @@
+{
+  "stage": 24,
+  "title": "Epidemiology expansion — Part 2",
+  "added": 45,
+  "sections": {
+    "epi-causation": 15,
+    "epi-measures-prevention": 15,
+    "epi-data": 15
+  },
+  "epidemiology_total": 92,
+  "block_i_total": 733,
+  "block_ii_total": 335,
+  "combined_total": 1068,
+  "tests": {"passed": 81, "failed": 0},
+  "syntax_check": "passed",
+  "review_status": "unverified; academic and clinical review pending",
+  "production_deployed": false,
+  "remaining_epidemiology_sections": ["epi-healthcare-use", "epi-epidemics", "epi-hiv"]
+}

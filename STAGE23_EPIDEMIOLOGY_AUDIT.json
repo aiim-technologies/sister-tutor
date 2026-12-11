@@ -1,0 +1,106 @@
+{
+  "stage": 23,
+  "title": "Epidemiology expansion — Part 1",
+  "status": "partial course expansion; unverified draft content",
+  "added": 44,
+  "blockI": {
+    "topics": 59,
+    "questions": 733
+  },
+  "blockII": {
+    "courses": 19,
+    "sections": 191,
+    "questions": 290
+  },
+  "combinedQuestions": 1023,
+  "courseProgress": {
+    "nursingFoundationII": {
+      "sections": 4,
+      "questions": 60,
+      "sectionsAt15": 4
+    },
+    "healthAssessment": {
+      "sections": 9,
+      "questions": 135,
+      "sectionsAt15": 9
+    },
+    "epidemiology": {
+      "sections": 9,
+      "questions": 47,
+      "sectionsAt15": 3,
+      "sectionsBelow15": 6,
+      "sectionCounts": [
+        {
+          "id": "epi-terms",
+          "title": "1. Definitions of key terms",
+          "count": 15
+        },
+        {
+          "id": "epi-history",
+          "title": "2. History of epidemiology",
+          "count": 15
+        },
+        {
+          "id": "epi-functions",
+          "title": "3. Functions of epidemiology",
+          "count": 15
+        },
+        {
+          "id": "epi-causation",
+          "title": "4. Epidemiological approach to disease causation",
+          "count": 0
+        },
+        {
+          "id": "epi-measures-prevention",
+          "title": "5. Major concepts: measures and levels of prevention",
+          "count": 1
+        },
+        {
+          "id": "epi-data",
+          "title": "6. Collection, analysis and interpretation of epidemiological data",
+          "count": 0
+        },
+        {
+          "id": "epi-healthcare-use",
+          "title": "7. Use of epidemiological findings in healthcare",
+          "count": 0
+        },
+        {
+          "id": "epi-epidemics",
+          "title": "8. Epidemics and their management",
+          "count": 0
+        },
+        {
+          "id": "epi-hiv",
+          "title": "9. Epidemiology in relation to HIV/AIDS",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "newQuestionControls": {
+    "uniqueIds": true,
+    "distinctStemsWithinExpandedSections": true,
+    "fourDistinctOptions": true,
+    "answerIndexValid": true,
+    "allUnverified": true,
+    "formalExamPoolExcludedByExistingApprovalGate": true
+  },
+  "qa": {
+    "automatedTests": "80 passed; 0 failed",
+    "syntaxCheck": "passed"
+  },
+  "knownDuplicateStemGroups": [
+    "Epidemiology and Trauma/Toxicology: Which statement is specifically addressed in “1. Definitions of key terms”?",
+    "Tropical Infectious Diseases and HIV/AIDS: Which statement is specifically addressed in “1. Key terminology”?",
+    "ASRH and GBV: Which statement is specifically addressed in “1. Key terms”?"
+  ],
+  "holds": [
+    "Six Epidemiology sections remain below 15 questions.",
+    "Most Block II courses remain at starter question coverage.",
+    "Block I remains unchanged at 733 questions across 59 topics.",
+    "Academic and clinical review pending; no questions approved.",
+    "Commercial rights review unresolved, including EDLIZ 2025 restriction.",
+    "No production deployment authorised."
+  ]
+}

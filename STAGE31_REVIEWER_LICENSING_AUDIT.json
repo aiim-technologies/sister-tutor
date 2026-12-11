@@ -1,0 +1,26 @@
+{
+  "stage": 31,
+  "title": "Time-limited, revocable reviewer licences",
+  "base": "Stage30 Reviewer Workspace",
+  "features": [
+    "Separate reviewer licence entitlement, independent of student licences",
+    "Configurable licence duration from 7 to 365 days; default 30 days",
+    "Licence period starts on reviewer activation",
+    "Licence status and expiry shown in administrator reviewer list",
+    "Immediate revocation disables reviewer account and rotates stored password hash",
+    "Every reviewer API request rechecks account and licence status/expiry",
+    "Existing signed sessions fail on their next API request after revocation",
+    "Re-invitation to an existing reviewer email creates a replacement licence on activation",
+    "Review decisions and append-only audit history retained after access revocation"
+  ],
+  "tests": {"passed": 101, "failed": 0},
+  "syntaxCheck": "passed",
+  "sqliteMigrationValidation": "passed",
+  "existingQuestionApprovalFlagsChanged": false,
+  "productionDeployed": false,
+  "limitations": [
+    "Revocation blocks future server access but cannot erase content already viewed, copied, photographed or downloaded.",
+    "Stage30 reviewer schema migration must already have been applied before the Stage31 reviewer-licence migration.",
+    "No production database migration or deployment has been performed by this build."
+  ]
+}

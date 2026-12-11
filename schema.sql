@@ -26,3 +26,17 @@ create table if not exists checkins (
 
 create index if not exists idx_devices_code on devices(code);
 create index if not exists idx_checkins_code on checkins(code);
+
+-- Compact per-question progress, synchronised across the two authorised devices.
+-- No patient data is stored. State is limited to attempt counts and timestamps.
+create table if not exists learner_progress (
+  licence_code       text not null references licences(code) on delete cascade,
+  device_id          text not null,
+  item_key           text not null,
+  state_json         text not null,
+  client_updated_at  integer not null,
+  updated_at         text default current_timestamp,
+  primary key (licence_code, device_id, item_key)
+);
+create index if not exists idx_learner_progress_updated on learner_progress(licence_code, client_updated_at);
+create index if not exists idx_learner_progress_device on learner_progress(licence_code, device_id);

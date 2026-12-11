@@ -1,0 +1,95 @@
+{
+  "stage": 21,
+  "courseId": "health-assessment",
+  "added": 90,
+  "sections": [
+    {
+      "id": "ha-purpose",
+      "title": "1. Definition, role and importance",
+      "questions": 15,
+      "sourcePages": [
+        122,
+        123
+      ]
+    },
+    {
+      "id": "ha-ethics",
+      "title": "2. Ethical considerations and a holistic approach",
+      "questions": 15,
+      "sourcePages": [
+        122,
+        123
+      ]
+    },
+    {
+      "id": "ha-principles-interview",
+      "title": "3. General principles and interviewing techniques",
+      "questions": 15,
+      "sourcePages": [
+        122,
+        123
+      ]
+    },
+    {
+      "id": "ha-equipment",
+      "title": "4. Equipment for health assessment",
+      "questions": 15,
+      "sourcePages": [
+        123
+      ]
+    },
+    {
+      "id": "ha-history",
+      "title": "5. Health history",
+      "questions": 15,
+      "sourcePages": [
+        124
+      ]
+    },
+    {
+      "id": "ha-examination-techniques",
+      "title": "6. Physical examination: techniques and sequence",
+      "questions": 15,
+      "sourcePages": [
+        124
+      ]
+    },
+    {
+      "id": "ha-systematic-sequence",
+      "title": "7. Systematic physical examination: body-system order",
+      "questions": 15,
+      "sourcePages": [
+        124
+      ]
+    },
+    {
+      "id": "ha-analysis-documentation",
+      "title": "8. Analyse, interpret and document findings",
+      "questions": 15,
+      "sourcePages": [
+        125
+      ]
+    },
+    {
+      "id": "ha-care-plan-competence",
+      "title": "9. Nursing care plan and course competence",
+      "questions": 15,
+      "sourcePages": [
+        125
+      ]
+    }
+  ],
+  "totalHealthAssessmentItems": 135,
+  "duplicateStems": 0,
+  "invalidItems": 0,
+  "reviewed": false,
+  "releaseApproved": false,
+  "source": "MoHCC Registered General Nurse Teaching Guide (Revised 2023), pp.121–125",
+  "limitations": [
+    "The guide provides curriculum topics and sequences, not a complete clinical procedure manual.",
+    "The minimum-four-patient competence requirement and State Final Examination clinical assessment requirement cannot be certified by this app.",
+    "Clinical, academic and Zimbabwe-specific protocol review remains outstanding.",
+    "Commercial adaptation rights and source licensing require legal assessment."
+  ],
+  "licenseNote": "Curriculum mapping does not establish commercial adaptation permission; legal review remains required."
+}
