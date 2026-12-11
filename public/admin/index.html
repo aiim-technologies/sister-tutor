@@ -47,6 +47,7 @@
 </header>
 <main>
   <h1>Licences</h1>
+  <p><a class="sbtn" href="/admin/reviewers.html">Manage question reviewers →</a></p>
   <p class="sub" id="summary">Loading&hellip;</p>
 
   <div id="gate" class="card" hidden>
@@ -82,6 +83,10 @@
     <h3>All licences</h3>
     <p><button class="sbtn" id="refresh">Refresh</button></p>
     <div id="list"></div>
+    <h3 style="margin-top:28px">Learner progress</h3>
+    <p class="muted small">Synced question attempts across authorised devices. No patient information is collected.</p>
+    <p><button class="sbtn" id="progressrefresh">Refresh learner progress</button></p>
+    <div id="progresslist"><p class="muted">Refresh to view learner activity.</p></div>
   </div>
 </main>
 
@@ -105,11 +110,12 @@
 
 <script>
 const KEY='st.adminkey';
+try{localStorage.removeItem(KEY)}catch(e){}
 const PRICE={1:10,3:27,6:48,12:84};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const getKey=()=>{try{return localStorage.getItem(KEY)||''}catch(e){return ''}};
-const setKey=k=>{try{localStorage.setItem(KEY,k)}catch(e){}};
+const getKey=()=>{try{return sessionStorage.getItem(KEY)||''}catch(e){return ''}};
+const setKey=k=>{try{sessionStorage.setItem(KEY,k)}catch(e){}};
 const lget=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
 const lset=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
@@ -238,10 +244,31 @@ function render(list){
   }).join('');
 }
 
+async function loadProgress(){
+  if(!getKey()) return;
+  const box=$('#progresslist'); box.innerHTML='<p class="muted">Loading learner progress…</p>';
+  try{
+    const r=await fetch('/api/admin/progress',{headers:{'x-admin-key':getKey()},cache:'no-store'});
+    const d=await r.json();
+    if(r.status===401){setKey('');showGate(d.error||'That key was not accepted.');return;}
+    if(!r.ok) throw new Error(d.error||'Could not load learner progress.');
+    const rows=d.learners||[];
+    if(!rows.length){box.innerHTML='<p class="muted">No learner records yet.</p>';return;}
+    box.innerHTML=rows.map(x=>{
+      const acc=Number(x.attempts)?Math.round(Number(x.correct)/Number(x.attempts)*100):null;
+      return '<div class="card" style="margin-bottom:8px"><div class="code">'+esc(x.learner||'Unnamed learner')+'</div>'+ 
+        '<div class="muted small">'+esc(x.code)+' · '+esc(x.status)+' · expires '+esc(x.expires_at||'—')+'</div>'+ 
+        '<div class="actions"><span class="badge">'+Number(x.items_attempted||0)+' questions</span><span class="badge">'+Number(x.attempts||0)+' attempts</span>'+ 
+        '<span class="badge">'+(acc===null?'No score':acc+'% accuracy')+'</span><span class="badge">'+Number(x.block2_items||0)+' Block II</span></div>'+ 
+        '<p class="src">Last activity: '+esc(x.last_activity||'No synced activity')+'</p></div>';
+    }).join('');
+  }catch(e){box.innerHTML='<p class="err">'+esc(e.message)+'</p>';}
+}
+
 async function load(){
   if(!getKey()){showGate();return;}
   $('#gate').hidden=true; $('#panel').hidden=false;
-  try{ const d=await api('GET'); render(d.licences||[]); }
+  try{ const d=await api('GET'); render(d.licences||[]); await loadProgress(); }
   catch(e){
     if(e.message==='__key')return;
     const msg = e instanceof TypeError
@@ -253,6 +280,7 @@ async function load(){
 
 $('#savekey').onclick=()=>{ const k=$('#key').value.trim(); if(!k)return; setKey(k); load(); };
 $('#refresh').onclick=load;
+$('#progressrefresh').onclick=loadProgress;
 $('#closesheet').onclick=closeSheet;
 $('#create').onclick=async()=>{
   const out=$('#created'); out.textContent='Creating…';

@@ -1,18 +1,4 @@
-const enc = new TextEncoder();
-
-function b64u(bytes) {
-  const a = new Uint8Array(bytes);
-  let s = '';
-  for (let i = 0; i < a.length; i++) s += String.fromCharCode(a[i]);
-  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function sign(payload, key) {
-  const body = b64u(enc.encode(JSON.stringify(payload)));
-  const k = await crypto.subtle.importKey('raw', enc.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', k, enc.encode(body));
-  return body + '.' + b64u(sig);
-}
+import { signToken } from '../_lib/token.js';
 
 const json = (o, status) => new Response(JSON.stringify(o), {
   status: status || 200,
@@ -32,8 +18,11 @@ export async function onRequestPost({ request, env }) {
 
   const code = String(body.code || '').trim().toUpperCase();
   const deviceId = String(body.deviceId || '').trim();
-  if (!code || !deviceId) return json({ error: 'Enter your access code.' }, 400);
+  if (!code || !deviceId || deviceId.length > 128) return json({ error: 'Enter your access code.' }, 400);
   if (!env.DB) return json({ error: 'The licence database is not connected.' }, 500);
+  if (typeof env.TOKEN_KEY !== 'string' || env.TOKEN_KEY.length < 32) {
+    return json({ error: 'Licence security is not configured. Contact support.' }, 500);
+  }
 
   const row = await env.DB.prepare('select * from licences where code = ?').bind(code).first();
   if (!row) return json({ error: 'That access code was not found.' }, 404);
@@ -56,7 +45,7 @@ export async function onRequestPost({ request, env }) {
 
   const five = addDays(today(), 5);
   const exp = five < row.expires_at ? five : row.expires_at;
-  const token = await sign({ code: code, dev: deviceId, exp: exp }, env.TOKEN_KEY || 'unset');
+  const token = await signToken({ code: code, dev: deviceId, exp: exp }, env.TOKEN_KEY);
   await env.DB.prepare('insert into checkins (code, device_id) values (?,?)').bind(code, deviceId).run();
 
   return json({ ok: true, code: code, learner: row.learner || '', stage: row.stage || '', expires: exp, token: token });

@@ -1,6 +1,6 @@
-const CACHE = 'sister-tutor-v8';
+const CACHE = 'sister-tutor-v22';
 const SHELL = ['/', '/styles.css', '/papers.js', '/app.js', '/manifest.webmanifest',
-               '/brand/icon.png', '/content/year1-block1.json'];
+               '/brand/icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET') return;
-  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin') || url.pathname.startsWith('/reviewer')) return;
   e.respondWith(
     fetch(e.request).then(res => {
       if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }

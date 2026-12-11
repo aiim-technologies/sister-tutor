@@ -1,8 +1,8 @@
 'use strict';
 
-const K = { lic:'st.licence', prog:'st.progress', trial:'st.trial',
+const K = { lic:'st.licence', prog:'st.progress', localProg:'st.progress.device', trial:'st.trial',
             device:'st.device', content:'st.content', seen:'st.seen',
-            last:'st.last', theme:'st.theme' };
+            last:'st.last', theme:'st.theme', showDrafts:'st.dev.showUnverified' };
 
 const LS = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
@@ -24,6 +24,9 @@ function shuffle(a) {
 }
 
 function theme() { return LS.get(K.theme, 'dark'); }
+// Development visibility is a local presentation preference, not an approval flag.
+// Default ON so draft content remains available during the current testing phase.
+function showUnverifiedContent() { return LS.get(K.showDrafts, true) !== false; }
 function applyTheme(t) {
   document.documentElement.dataset.theme = t;
   const m = document.querySelector('meta[name="theme-color"]');
@@ -42,39 +45,57 @@ function licence() {
     const mode = lic.exp >= today() ? 'active' : 'expired';
     return Object.assign({ mode: mode }, lic, { name: lic.learner || '' });
   }
-  const t = LS.get(K.trial);
-  if (t) {
-    const used = days(t.started, today());
-    if (used < 3) return { mode: 'trial', daysLeft: 3 - used, name: t.name || '' };
-    return { mode: 'expired', trial: true, name: t.name || '' };
-  }
+  // Legacy browser-only trials were resettable and cannot authorise protected content.
+  LS.del(K.trial);
   return { mode: 'new' };
 }
 
 let CONTENT = null;
 async function loadContent() {
   if (CONTENT) return CONTENT;
+  const lic = LS.get(K.lic);
+  if (!lic || !lic.token || !lic.code || !lic.exp || lic.exp < today()) return null;
   try {
-    const r = await fetch('/content/year1-block1.json', { cache: 'no-store' });
-    if (!r.ok) throw new Error('no content');
+    const r = await fetch('/api/content', { cache: 'no-store', headers: {
+      authorization: 'Bearer ' + lic.token, 'x-device-id': deviceId()
+    }});
+    if (!r.ok) {
+      if (r.status === 401 || r.status === 403) LS.del(K.content);
+      return null;
+    }
     CONTENT = await r.json();
-    LS.set(K.content, CONTENT);
+    LS.set(K.content, { savedAt: Date.now(), data: CONTENT });
+    return CONTENT;
   } catch (e) {
-    CONTENT = LS.get(K.content, null);
+    // Offline convenience only: browser storage is not DRM or copy prevention.
+    const cached = LS.get(K.content, null);
+    if (cached && cached.data && cached.savedAt && lic.exp >= today()) CONTENT = cached.data;
+    return CONTENT;
   }
-  return CONTENT;
 }
 
 function allTopics() {
   if (!CONTENT || !CONTENT.courses) return [];
   const out = [];
   CONTENT.courses.forEach(c => (c.topics || []).forEach(t => {
-    out.push({ id: t.id, title: t.title, course: String(c.title).replace(/ \(progression\)$/, ''), courseId: c.id, weight: t.weight, ahead: !!t.ahead, notes: t.notes, questions: t.questions || [] });
+    out.push({ id: t.id, title: t.title, course: String(c.title).replace(/ \(progression\)$/, ''), courseId: c.id, blockId: 'year1-block1', blockTitle: 'Year I Block I', group: t.group || '', weight: t.weight, ahead: !!t.ahead, notes: t.notes, questions: t.questions || [], draft: !!t.draft });
   }));
-  return out;
+  (CONTENT.learningModules || []).forEach(m => (m.sections || []).forEach(section => {
+    const id = m.courseId + '--' + section.id;
+    out.push({ id, sourceSectionId: section.id, title: section.title, course: m.title, courseId: m.courseId,
+      blockId: 'year1-block2', blockTitle: 'Year I Block II', group: section.group || 'Core learning',
+      weight: 0, ahead: false, draft: true, questions: section.questions || [], notes: {
+      summary: section.summary || (section.notes && section.notes[0]) || 'Learning draft section.',
+      key_points: section.keyPoints || (section.notes || []).slice(1),
+      numbers: section.numbers || [], mnemonics: section.mnemonics || [], red_flags: section.redFlags || [],
+      hiv: section.hivNote ? [section.hivNote] : [], answer_frame: section.answerFrame || [],
+      exam_traps: section.examTraps || [], source: section.source || (m.sourceBasis || []).map(x => x.title + ', pp. ' + x.pages).join('; ')
+    }});
+  }));
+  return showUnverifiedContent() ? out : out.filter(t => !t.draft);
 }
 const topicById = id => allTopics().find(t => t.id === id);
-const allQuestions = () => allTopics().flatMap(t => t.questions.map(q => Object.assign({ topic: t.title }, q)));
+const allQuestions = () => allTopics().flatMap(t => t.questions.map(q => Object.assign({ topic: t.title, draft: !!t.draft, blockId: t.blockId }, q)));
 
 const S = { view: 'learn', topicId: null, session: null, result: null, wr: null, paper: null, paperId: null };
 
@@ -128,12 +149,60 @@ async function checkin() {
   } catch (e) { /* offline is expected */ }
 }
 
+let progressSyncBusy = false;
+async function syncProgress() {
+  const lic = LS.get(K.lic);
+  if (!lic || !lic.token || !lic.code || !navigator.onLine || progressSyncBusy) return;
+  progressSyncBusy = true;
+  try {
+    let local = LS.get(K.localProg, null);
+    if (!local) { local = LS.get(K.prog, {}); LS.set(K.localProg, local); }
+    const entries = Object.entries(local);
+    const last = LS.get(K.last, null); if (last && last.id) entries.push(['__last_topic__', { n: 0, c: 0, topicId: last.id, updatedAt: last.updatedAt || 0 }]);
+    for (let i = 0; i < entries.length; i += 200) {
+      const records = entries.slice(i, i + 200).map(([itemKey, state]) => ({ itemKey, state, updatedAt: state.updatedAt || 0 }));
+      const r = await fetch('/api/progress', { method: 'POST', cache: 'no-store', headers: {
+        'content-type': 'application/json', authorization: 'Bearer ' + lic.token, 'x-device-id': deviceId()
+      }, body: JSON.stringify({ records }) });
+      if (!r.ok) return;
+    }
+    const g = await fetch('/api/progress', { cache: 'no-store', headers: { authorization: 'Bearer ' + lic.token, 'x-device-id': deviceId() } });
+    if (!g.ok) return;
+    const data = await g.json(), aggregate = {};
+    (data.records || []).forEach(row => {
+      const key = row.itemKey, state = row.state || {};
+      if (key === '__last_topic__') {
+        const saved = LS.get(K.last, null);
+        if (state.topicId && (!saved || Number(row.updatedAt || 0) > Number(saved.updatedAt || 0))) LS.set(K.last, { id: state.topicId, updatedAt: Number(row.updatedAt || 0) });
+        return;
+      }
+      const current = aggregate[key] || { n: 0, c: 0, updatedAt: 0 };
+      if (row.deviceId === deviceId()) {
+        const own = local[key];
+        const chosen = own && Number(own.updatedAt || 0) > Number(row.updatedAt || 0) ? own : state;
+        current.n += Number(chosen.n || 0); current.c += Number(chosen.c || 0);
+        current.updatedAt = Math.max(current.updatedAt, Number(chosen.updatedAt || 0));
+      } else {
+        current.n += Number(state.n || 0); current.c += Number(state.c || 0);
+        current.updatedAt = Math.max(current.updatedAt, Number(state.updatedAt || row.updatedAt || 0));
+      }
+      aggregate[key] = current;
+    });
+    // Preserve this device's unsynced/offline entries if the server has no row yet.
+    Object.entries(local).forEach(([key, state]) => {
+      if (!aggregate[key]) aggregate[key] = { n: Number(state.n || 0), c: Number(state.c || 0), updatedAt: Number(state.updatedAt || 0) };
+    });
+    LS.set(K.prog, aggregate);
+  } catch (_) { /* queued in local storage until the next connection */ }
+  finally { progressSyncBusy = false; }
+}
 function record(qid, correct) {
-  const p = LS.get(K.prog, {});
-  const e = p[qid] || { n: 0, c: 0 };
-  e.n++; if (correct) e.c++;
-  p[qid] = e;
-  LS.set(K.prog, p);
+  const local = LS.get(K.localProg, LS.get(K.prog, {}));
+  const own = local[qid] || { n: 0, c: 0 };
+  own.n++; if (correct) own.c++; own.updatedAt = Math.max(Date.now(), Number(own.updatedAt || 0) + 1); local[qid] = own; LS.set(K.localProg, local);
+  const aggregate = LS.get(K.prog, {}), current = aggregate[qid] || { n: 0, c: 0 };
+  current.n++; if (correct) current.c++; current.updatedAt = own.updatedAt; aggregate[qid] = current; LS.set(K.prog, aggregate);
+  syncProgress();
 }
 
 const TABS = [
@@ -157,7 +226,7 @@ function render() {
     : lic.mode === 'expired' ? 'Ended' : 'Start';
 
   const app = document.getElementById('app');
-  if (!CONTENT) { app.innerHTML = '<p class="muted">Loading…</p>'; tabs.hidden = true; return; }
+  if (!CONTENT && lic.mode !== 'new' && lic.mode !== 'expired') { app.innerHTML = '<p class="muted">Loading…</p>'; tabs.hidden = true; return; }
 
   tabs.hidden = lic.mode === 'new';
   if (!tabs.hidden) {
@@ -189,7 +258,6 @@ function render() {
 }
 
 function viewWelcome() {
-  const t = LS.get(K.trial);
   return '<div style="text-align:center;padding:26px 0 8px">' +
     '<img src="/brand/icon.png" alt="" style="height:74px;width:74px;margin:0 auto 16px">' +
     '<h1>Sister Tutor</h1><p class="tag">Know it before Sister asks.</p></div>' +
@@ -199,9 +267,7 @@ function viewWelcome() {
     '<input id="code" type="text" autocomplete="off" autocapitalize="characters" placeholder="ST-XXXX-XXXX">' +
     '<p class="err" id="err"></p>' +
     '<button class="btn" data-act="activate">Activate</button>' +
-    '<label for="tname" style="margin-top:20px">Or try it free for 3 days</label>' +
-    '<input id="tname" type="text" placeholder="Your first name" value="' + esc((t && t.name) || '') + '">' +
-    '<button class="btn ghost" data-act="trial">Start free trial</button>' +
+    '<p class="muted" style="margin-top:18px">A free sample is being prepared. An access code is needed for the full question bank.</p>' +
     '</div>';
 }
 
@@ -223,8 +289,8 @@ function viewLearn() {
   const t = nextUp();
   const p = t ? progressOf(t) : { done: 0, total: 0, pct: 0 };
   const sub = lic.mode === 'trial'
-    ? 'Year I Block I · trial, ' + lic.daysLeft + ' day' + (lic.daysLeft === 1 ? '' : 's') + ' left'
-    : 'Year I Block I · licensed until ' + esc(lic.exp);
+    ? 'Year I · trial, ' + lic.daysLeft + ' day' + (lic.daysLeft === 1 ? '' : 's') + ' left'
+    : 'Year I · licensed until ' + esc(lic.exp);
   const heading = greet();
   LS.set(K.seen, true);
 
@@ -263,15 +329,16 @@ function viewLearn() {
   const open = LS.get(OPEN, null);
   const nextCourse = t ? t.courseId : null;
   const courses = {};
-  allTopics().forEach(x => { (courses[x.courseId] = courses[x.courseId] || { title: x.course, items: [] }).items.push(x); });
+  allTopics().forEach(x => { const key = x.blockId + '::' + x.courseId; (courses[key] = courses[key] || { title: x.course, items: [], blockTitle: x.blockTitle, blockId: x.blockId, courseId: x.courseId }).items.push(x); });
   let n = 0;
+  let previousBlock = '';
   const groups = Object.keys(courses).map(cid => {
     const c = courses[cid];
     const sts = c.items.map(topicStats);
     const done = sts.reduce((a, s) => a + s.done, 0), total = sts.reduce((a, s) => a + s.total, 0);
     const att = sts.reduce((a, s) => a + s.n, 0), cor = sts.reduce((a, s) => a + s.c, 0);
     const pct = total ? Math.round(done / total * 100) : 0;
-    const isOpen = open ? open.indexOf(cid) >= 0 : cid === nextCourse;
+    const isOpen = open ? open.indexOf(c.courseId) >= 0 : c.courseId === nextCourse;
     let body = '', lastG = null;
     c.items.forEach(x => {
       if (x.group !== lastG) { body += '<p class="grp-h">' + esc(x.group || '') + '</p>'; lastG = x.group; }
@@ -284,7 +351,8 @@ function viewLearn() {
         '<span class="bar-p"><i class="' + (q.pct === 100 ? 'full' : '') + '" style="width:' + q.pct + '%"></i></span></span>' +
         '<span class="chev">&rsaquo;</span></button>';
     });
-    return '<details class="subj" data-cid="' + cid + '"' + (isOpen ? ' open' : '') + '><summary>' +
+    const blockHeading = previousBlock !== c.blockId ? '<h2 class="block-heading" id="block-' + c.blockId + '">' + esc(c.blockTitle) + '</h2>' : ''; previousBlock = c.blockId;
+    return blockHeading + '<details class="subj" data-cid="' + c.courseId + '" data-block="' + c.blockId + '"' + (isOpen ? ' open' : '') + '><summary>' +
       '<span class="stxt"><span class="sttl">' + esc(c.title) + '</span>' +
       '<span class="smeta">' + c.items.length + ' topics · ' + pct + '% started' + (att ? ' · ' + Math.round(cor / att * 100) + '% right' : '') + '</span>' +
       '<span class="bar-p"><i style="width:' + pct + '%"></i></span></span><span class="chev">&rsaquo;</span></summary>' +
@@ -292,7 +360,7 @@ function viewLearn() {
   }).join('');
 
   return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero + revise +
-    '<h3>Subjects</h3><div class="subjs">' + groups + '</div>' +
+    '<h3>Subjects</h3><nav class="block-nav"><a href="#block-year1-block1">Year I Block I</a><a href="#block-year1-block2">Year I Block II</a></nav><div class="subjs">' + groups + '</div>' +
     '<a class="row" href="#/paper" style="text-decoration:none;color:inherit;margin-top:14px"><span class="num">&#9201;</span>' +
     '<span class="txt"><span class="ttl">Full exam papers</span><span class="meta">Timed, like the real sitting</span></span><span class="chev">&rsaquo;</span></a>' +
     (CONTENT.planned && CONTENT.planned.length
@@ -316,13 +384,14 @@ function viewTopic() {
   const q = progressOf(t);
   return '<a class="back" href="#/">&lsaquo; All topics</a>' +
     '<h1>' + esc(t.title) + '</h1><p class="sub">' + esc(t.course) + ' · ' + q.done + ' of ' + q.total + ' answered</p>' +
+    (t.draft ? '<div class="card"><strong>LEARNING DRAFT — NOT YET VERIFIED</strong><p class="muted">Available for student study and feedback. Do not use as clinical instruction or to guide patient care. Raise uncertainties with your tutor.</p></div>' : '') +
     '<div class="card"><p>' + esc(t.notes.summary) + '</p>' +
     '<button class="btn ghost" data-act="note" data-id="' + t.id + '">Read the revision notes</button></div>' +
     (locked
       ? '<div class="card" style="margin-top:12px"><p class="muted">Questions are paused until your access is renewed.</p>' +
         '<button class="btn" data-act="renew">Enter a code</button></div>'
-      : '<button class="btn" data-act="practice" data-id="' + t.id + '">Practise, ' + t.questions.length + ' questions</button>' +
-        '<button class="btn ghost" data-act="test-topic" data-id="' + t.id + '">Topic test, marked at the end</button>');
+      : (t.questions.length ? '<button class="btn" data-act="practice" data-id="' + t.id + '">Practise, ' + t.questions.length + ' questions</button>' +
+        '<button class="btn ghost" data-act="test-topic" data-id="' + t.id + '">Topic test, marked at the end</button>' : '<p class="muted">Revision content only. Questions will be added separately after review.</p>'));
 }
 
 function viewNote() {
@@ -332,13 +401,14 @@ function viewNote() {
   const sec = (h, arr) => arr && arr.length
     ? '<h3>' + h + '</h3><ul>' + arr.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
   return '<a class="back" href="#/topic/' + t.id + '">&lsaquo; ' + esc(t.title) + '</a>' +
-    '<h1>' + esc(t.title) + '</h1><p class="sub">' + esc(t.course) + (t.ahead ? ' · ahead of Block I' : '') + '</p><div class="note">' +
+    '<h1>' + esc(t.title) + '</h1><p class="sub">' + esc(t.course) + (t.draft ? ' · learning draft' : t.ahead ? ' · ahead of Block I' : '') + '</p>' +
+    (t.draft ? '<div class="card"><strong>UNVERIFIED LEARNING DRAFT</strong><p>Use for study and feedback only. Not clinical guidance. Follow current authorised protocols and tutor direction in practice.</p></div>' : '') + '<div class="note">' +
     '<p>' + esc(n.summary) + '</p>' + sec('Key points', n.key_points) +
     sec('Numbers to know', n.numbers) + sec('Remember it', n.mnemonics) +
     sec('Red flags', n.red_flags) + sec('HIV and AIDS link', n.hiv) +
     sec('Written answer framework', n.answer_frame) + sec('Exam traps', n.exam_traps) +
     '<p class="src" style="margin-top:16px">Source: ' + esc(n.source) + '</p></div>' +
-    '<button class="btn" data-act="practice" data-id="' + t.id + '">Practise this topic</button>';
+    (t.questions.length ? '<button class="btn" data-act="practice" data-id="' + t.id + '">Practise this topic</button>' : '');
 }
 
 function viewTest() {
@@ -428,6 +498,7 @@ function viewMe() {
     : lic.mode === 'trial' ? 'Trial, ' + lic.daysLeft + ' days left'
     : lic.mode === 'expired' ? 'Ended' : 'Not activated';
   const isLight = theme() === 'light';
+  const all = allTopics(); const answered = all.reduce((n, t) => n + progressOf(t).done, 0); const total = all.reduce((n, t) => n + t.questions.length, 0);
   return '<h1>' + (first(lic.name) ? esc(first(lic.name)) : 'You') + '</h1>' +
     '<p class="sub">Your licence, your device, your look.</p><div class="card">' +
     '<div class="stat"><span>Name</span><span>' + (esc(lic.name) || 'Not set') + '</span></div>' +
@@ -435,7 +506,12 @@ function viewMe() {
     '<div class="stat"><span>Code</span><span>' + (esc(lic.code) || 'Trial') + '</span></div>' +
     '<div class="stat"><span>Device</span><span>' + esc(deviceId().slice(-6)) + '</span></div>' +
     '<div class="stat"><span>Appearance</span><span>' + (isLight ? 'Clinic light' : 'Night shift') + '</span></div>' +
-    '</div>' + progressCard() +
+    '</div>' +
+    '<h3>Learning progress</h3><div class="card"><div class="stat"><span>Questions answered</span><strong>' + answered + ' / ' + total + '</strong></div><div class="stat"><span>Progress sync</span><strong>' + (navigator.onLine ? 'Online · syncing' : 'Offline · saved on this device') + '</strong></div><p class="muted">Progress is saved locally and synchronised to your licence when online, so it can follow you to another authorised device.</p></div>' +
+    '<h3>Development visibility</h3><div class="card"><div class="stat"><span>Unverified learning content</span><strong>' + (showUnverifiedContent() ? 'Shown' : 'Hidden') + '</strong></div>' +
+    '<p class="muted">Testing control for this device only. It changes visibility, not the review status or formal-exam eligibility of any content.</p>' +
+    '<button class="btn" data-act="toggle-unverified">' + (showUnverifiedContent() ? 'Hide unverified content' : 'Show unverified content') + '</button></div>' +
+    progressCard() +
     '<button class="btn ghost" data-act="theme">Switch to ' + (isLight ? 'Night shift' : 'Clinic light') + '</button>' +
     '<button class="btn" data-act="renew">Enter a code</button>' +
     '<button class="btn ghost" data-act="reset">Clear progress on this device</button>' +
@@ -488,6 +564,7 @@ function viewSession() {
     '<a class="back" href="#/" style="margin:0">&lsaquo; Exit</a>' + timer + '</div>' +
     '<div class="progress"><span style="width:' + pct + '%"></span></div>' +
     '<p class="sub" style="margin-bottom:10px">' + esc(s.label || '') + ' · ' + (s.i + 1) + ' of ' + s.qs.length + '</p>' +
+    (q.draft ? '<div class="card"><strong>UNVERIFIED REVISION QUESTION</strong><p class="muted">Draft item for study and feedback only. It is not approved for formal assessment or clinical decision-making.</p></div>' : '') +
     '<p class="q">' + esc(q.stem) + '</p><div class="opts">' + opts + '</div>' + fb + btn;
 }
 
@@ -564,6 +641,9 @@ async function activate() {
     const d = await r.json();
     if (!r.ok || !d.ok) { err.textContent = d.error || 'That code could not be activated.'; return; }
     LS.set(K.lic, { code: d.code, token: d.token, exp: d.expires, learner: d.learner || '' });
+    await checkin();
+    CONTENT = null;
+    await loadContent();
     render();
   } catch (e) {
     err.textContent = 'No connection. Activation needs the internet once.';
@@ -581,13 +661,15 @@ document.addEventListener('click', e => {
     const next = theme() === 'light' ? 'dark' : 'light';
     LS.set(K.theme, next); applyTheme(next); render(); return;
   }
-  if (act === 'activate') return activate();
-  if (act === 'trial') {
-    const n = (document.getElementById('tname') || {}).value || '';
-    LS.set(K.trial, { started: today(), name: n.trim() });
-    render(); return;
+  if (act === 'toggle-unverified') {
+    const next = !showUnverifiedContent();
+    LS.set(K.showDrafts, next);
+    if (!next && S.view === 'topic' && S.topicId && !topicById(S.topicId)) { location.hash = '#/'; }
+    else render();
+    return;
   }
-  if (act === 'open') { location.hash = '#/topic/' + t.dataset.id; return; }
+  if (act === 'activate') return activate();
+  if (act === 'open') { LS.set(K.last, { id: t.dataset.id, updatedAt: Date.now() }); syncProgress(); location.hash = '#/topic/' + t.dataset.id; return; }
   if (act === 'note') { location.hash = '#/notes/' + t.dataset.id; return; }
   if (act === 'renew') { LS.del(K.lic); render(); return; }
   if (act === 'reset') {
@@ -661,16 +743,15 @@ async function boot() {
   const q = new URLSearchParams(location.search).get('theme');
   if (q === 'light' || q === 'dark') LS.set(K.theme, q);
   applyTheme(theme());
+  await checkin();
   await loadContent();
-  if (!CONTENT) {
-    document.getElementById('app').innerHTML =
-      '<p class="muted">Content could not be loaded. Check your connection once, then reopen.</p>';
-    return;
-  }
+  await syncProgress();
+  window.addEventListener('online', syncProgress);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   window.addEventListener('hashchange', route);
-  route();
-  checkin().then(render);
+  if (CONTENT || licence().mode === 'new' || licence().mode === 'expired') route();
+  else document.getElementById('app').innerHTML =
+    '<p class="muted">Study content could not be loaded. Connect to the internet and reopen Sister Tutor. Your saved offline copy is available only while your licence remains active.</p>'; 
 }
 
 boot();

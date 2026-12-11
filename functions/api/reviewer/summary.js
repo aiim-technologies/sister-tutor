@@ -1,0 +1,10 @@
+import {allItems} from './content.js';
+import {authenticateReviewer,reviewerJson} from '../../_lib/reviewer-auth.js';
+export async function onRequestGet({request,env}){
+ const auth=await authenticateReviewer(request,env);if(auth.response)return auth.response;
+ const d=await env.DB.prepare('select question_id,review_type,decision from review_decisions order by created_at asc').all();
+ const decisions=new Map();for(const x of d.results||[]){const k=x.question_id+'|'+x.review_type;const a=decisions.get(k)||[];a.push(x.decision);decisions.set(k,a)}
+ const groups=new Map();for(const q of allItems()){const key=[q.block,q.courseId,q.sectionId,q.kind].join('|');if(!groups.has(key))groups.set(key,{block:q.block,courseId:q.courseId,course:q.course,sectionId:q.sectionId,section:q.section,kind:q.kind,items:[]});groups.get(key).items.push(q)}
+ const sections=[...groups.values()].map(g=>{let academicApproved=0,clinicalApproved=0,clinicalRequiredCount=0,readyForMaintainer=0,revise=0,reject=0;for(const q of g.items){const a=decisions.get(q.id+'|academic')||[],c=decisions.get(q.id+'|clinical')||[];const academicOk=a.length>0&&a.every(x=>x==='approve');const clinicalRequired=(q.riskFlags||[]).some(x=>/clinical|protocol|safeguard/i.test(x));if(clinicalRequired)clinicalRequiredCount++;const clinicalOk=!clinicalRequired||(c.length>0&&c.every(x=>x==='approve'));if(academicOk)academicApproved++;if(c.length&&c.every(x=>x==='approve'))clinicalApproved++;if(academicOk&&clinicalOk)readyForMaintainer++;if(a.includes('revise')||c.includes('revise'))revise++;if(a.includes('reject')||c.includes('reject'))reject++;}return {block:g.block,courseId:g.courseId,course:g.course,sectionId:g.sectionId,section:g.section,kind:g.kind,total:g.items.length,academicApproved,clinicalApproved,clinicalRequired:clinicalRequiredCount,readyForMaintainer,revise,reject,sectionComplete:g.items.length>0&&readyForMaintainer===g.items.length};});
+ return reviewerJson({ok:true,sections,role:auth.reviewer.role,totalQuestions:allItems().length});
+}

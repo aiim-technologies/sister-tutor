@@ -9,15 +9,39 @@ const PH = 'st.paperhistory';   // finished papers (scores only)
 const paperDefs = () => (CONTENT && CONTENT.papers) || [];
 const paperDef = id => paperDefs().find(p => p.id === id);
 const pSave = () => { if (S.paper) LS.set(PK, S.paper); };
+function paperHasOnlyApprovedContent(p) {
+  return !!p && Array.isArray(p.mcq) && Array.isArray(p.sn) && Array.isArray(p.es) &&
+    p.mcq.every(q => q && q.reviewed === true) && p.sn.every(w => w && w.reviewed === true) &&
+    p.es.every(w => w && w.reviewed === true);
+}
 const mmss = ms => {
   const s = Math.max(0, Math.round(ms / 1000));
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
   return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(x).padStart(2, '0');
 };
 
-/* ---------- build a paper from the question pools ---------- */
+/* ---------- approved content pools and paper construction ---------- */
+function paperPools(def) {
+  const topics = allTopics().filter(t =>
+    (def.courses.indexOf(t.courseId) >= 0 || (def.extra || []).indexOf(t.id) >= 0) && (t.weight || 0) > 0
+  ).map(t => Object.assign({}, t, { questions: t.questions.filter(q => q.reviewed === true) }))
+    .filter(t => t.questions.length);
+  const written = (CONTENT.written || []).filter(w =>
+    w.reviewed === true && (w.papers || []).indexOf(def.id) >= 0
+  );
+  return { topics: topics, written: written, mcqCount: topics.reduce((n, t) => n + t.questions.length, 0),
+    shortCount: written.filter(w => w.type === 'Short note').length,
+    essayCount: written.filter(w => w.type === 'Essay').length };
+}
+function paperReadiness(def) {
+  const pools = paperPools(def);
+  const ready = pools.mcqCount >= def.mcq && pools.shortCount >= def.short && pools.essayCount >= def.essay;
+  return Object.assign({ ready: ready }, pools);
+}
 function buildPaper(def) {
-  const tops = allTopics().filter(t => (def.courses.indexOf(t.courseId) >= 0 || (def.extra || []).indexOf(t.id) >= 0) && (t.weight || 0) > 0 && t.questions.length);
+  const pools = paperReadiness(def);
+  if (!pools.ready) return null;
+  const tops = pools.topics;
   const total = tops.reduce((a, t) => a + t.weight, 0);
   let alloc = tops.map(t => ({ t: t, n: Math.min(t.questions.length, Math.round(def.mcq * t.weight / total)) }));
   let have = alloc.reduce((a, x) => a + x.n, 0);
@@ -33,9 +57,18 @@ function buildPaper(def) {
   }
   const mcq = shuffle(alloc.flatMap(a => shuffle(a.t.questions).slice(0, a.n)
     .map(q => shuffleQ(Object.assign({ topic: a.t.title }, q)))));
-  const pool = (CONTENT.written || []).filter(w => (w.papers || []).indexOf(def.id) >= 0);
-  const sn = shuffle(pool.filter(w => w.type === 'Short note')).slice(0, def.short);
-  const es = shuffle(pool.filter(w => w.type === 'Essay')).slice(0, def.essay);
+  const pool = pools.written;
+  // one written question per subject in a sitting, so a short note never repeats an essay
+  const used = new Set();
+  const key = w => (w.topic || w.id).toLowerCase().replace(/^primary health.*/, 'phc').replace(/.*nursing process.*/, 'process');
+  const pick = (type, n) => {
+    const all = shuffle(pool.filter(w => w.type === type)), out = [];
+    all.forEach(w => { if (out.length < n && !used.has(key(w))) { out.push(w); used.add(key(w)); } });
+    all.forEach(w => { if (out.length < n && out.indexOf(w) < 0) out.push(w); });
+    return out;
+  };
+  const es = pick('Essay', def.essay);
+  const sn = pick('Short note', def.short);
   const now = Date.now();
   return { id: def.id, title: def.title, minutes: def.minutes, choose: def.choose || es.length,
     phase: 'exam', started: now, ends: now + def.minutes * 60000, sec: 'A',
@@ -58,10 +91,16 @@ function scorePaper(p) {
   const bMax = p.sn.reduce((x, it) => x + it.marks, 0);
   const bGot = sn.reduce((x, r) => x + r.got, 0);
   const es = p.es.map(it => ({ it: it, got: itemScore(it, p.ticks[it.id]), tried: !!(p.ticks[it.id] && Object.keys(p.ticks[it.id]).some(k => p.ticks[it.id][k])) }));
-  const ranked = es.slice().sort((x, y) => y.got - x.got);
+  // When essay maxima differ, compare percentage achieved, not raw marks.
+  // The denominator must be the marks available on those same selected essays.
+  const ranked = es.slice().sort((x, y) => {
+    const xr = x.it.marks ? x.got / x.it.marks : 0;
+    const yr = y.it.marks ? y.got / y.it.marks : 0;
+    return yr - xr || y.got - x.got;
+  });
   const counted = ranked.slice(0, p.choose);
   const cGot = counted.reduce((x, r) => x + r.got, 0);
-  const cMax = p.es.slice().sort((x, y) => y.marks - x.marks).slice(0, p.choose).reduce((x, it) => x + it.marks, 0);
+  const cMax = counted.reduce((x, r) => x + r.it.marks, 0);
   const got = a + bGot + cGot, max = p.mcq.length + bMax + cMax;
   return { a: a, aMax: p.mcq.length, bGot: bGot, bMax: bMax, cGot: cGot, cMax: cMax, got: got, max: max,
     pct: max ? Math.round(got / max * 100) : 0, wrongQ: wrongQ, byTopic: byTopic, sn: sn, es: es, counted: counted.map(r => r.it.id) };
@@ -74,7 +113,8 @@ function bandOf(pct) {
 /* ---------- views ---------- */
 function paperList() {
   const lic = licence();
-  const act = LS.get(PK);
+  let act = LS.get(PK);
+  if (act && !paperHasOnlyApprovedContent(act)) { LS.del(PK); if (S.paper && S.paper.id === act.id) S.paper = null; act = null; }
   const hist = LS.get(PH, []);
   let h = '<a class="back" href="#/test">&lsaquo; Tests</a><h1>Full exam papers</h1>' +
     '<p class="sub">Timed like the real thing: multiple choice, short notes and essays, one sitting. ' +
@@ -90,7 +130,7 @@ function paperList() {
     return '<a class="row" href="#/paper/' + d.id + '" style="text-decoration:none;color:inherit">' +
       '<span class="num">' + (d.minutes >= 60 ? (d.minutes / 60) + 'h' : d.minutes + 'm') + '</span><span class="txt">' +
       '<span class="ttl">' + esc(d.title) + '</span><span class="meta">' + d.mcq + ' MCQs, ' + d.short + ' short notes, ' +
-      d.essay + ' essays (answer ' + (d.choose || d.essay) + ')' + (best >= 0 ? ' · best ' + best + '%' : '') + '</span></span>' +
+      d.essay + (d.essay === 1 ? ' essay' : ' essays') + ' (answer ' + (d.choose || d.essay) + ')' + (best >= 0 ? ' · best ' + best + '%' : '') + '</span></span>' +
       '<span class="chev">&rsaquo;</span></a>';
   }).join('') + '</div>';
   if (hist.length) {
@@ -101,22 +141,22 @@ function paperList() {
 }
 
 function paperIntro(def) {
-  const have = (CONTENT.written || []).filter(w => (w.papers || []).indexOf(def.id) >= 0);
-  const sn = have.filter(w => w.type === 'Short note').length, es = have.filter(w => w.type === 'Essay').length;
-  const thin = sn < def.short || es < def.essay;
+  const pools = paperReadiness(def);
+  const sn = pools.shortCount, es = pools.essayCount;
+  const thin = !pools.ready;
   return '<a class="back" href="#/paper">&lsaquo; Exam papers</a><h1>' + esc(def.title) + '</h1>' +
     '<p class="sub">' + (def.minutes / 60 >= 1 ? (def.minutes / 60) + ' hour' + (def.minutes === 60 ? '' : 's') : def.minutes + ' minutes') + ' · one sitting</p>' +
     '<div class="card"><div class="stat"><span>Section A</span><span>' + def.mcq + ' multiple choice, 1 mark each</span></div>' +
     '<div class="stat"><span>Section B</span><span>' + def.short + ' short notes, answer all</span></div>' +
-    '<div class="stat"><span>Section C</span><span>' + def.essay + ' essays, answer ' + (def.choose || def.essay) + '</span></div>' +
+    '<div class="stat"><span>Section C</span><span>' + def.essay + (def.essay === 1 ? ' essay' : ' essays') + ', answer ' + (def.choose || def.essay) + '</span></div>' +
     '<div class="stat"><span>Pass mark</span><span>50%</span></div></div>' +
     '<h3>Rules</h3><div class="note"><ul>' +
     '<li>The clock starts when you press Start and does not stop. When it reaches zero the paper closes.</li>' +
     '<li>Write Sections B and C on paper, as in the exam. You may also type notes in the boxes.</li>' +
     '<li>Suggested split: Section A ' + def.splitA + ' minutes, Section B ' + def.splitB + ', Section C ' + def.splitC + '.</li>' +
     '<li>After the paper, you mark your own written answers against a marking outline. Be honest: one tick per point you really covered.</li></ul></div>' +
-    (thin ? '<p class="src" style="margin-top:12px">This paper has a smaller written pool at present (' + sn + ' short notes, ' + es + ' essays available).</p>' : '') +
-    '<button class="btn" data-act="p-start" data-id="' + def.id + '">Start the paper</button>';
+    (thin ? '<p class="src" style="margin-top:12px">This paper is not available yet. Approved pool: ' + pools.mcqCount + '/' + def.mcq + ' MCQs, ' + sn + '/' + def.short + ' short notes and ' + es + '/' + def.essay + ' essays. Only content explicitly marked reviewed by the human reviewer can enter a formal paper.</p>' : '') +
+    (pools.ready ? '<button class="btn" data-act="p-start" data-id="' + def.id + '">Start the paper</button>' : '<button class="btn" disabled>Awaiting content review</button>');
 }
 
 function mcqCard(q, i, chosen) {
@@ -217,7 +257,8 @@ function viewPaper() {
     const saved = LS.get(PK);
     if (saved && saved.id === def.id && saved.phase !== 'result') S.paper = saved;
   }
-  const p = S.paper && S.paper.id === def.id ? S.paper : null;
+  let p = S.paper && S.paper.id === def.id ? S.paper : null;
+  if (p && !paperHasOnlyApprovedContent(p)) { S.paper = null; LS.del(PK); p = null; }
   if (p && p.phase === 'exam' && Date.now() >= p.ends) { p.phase = 'mark'; p.finishedAt = p.ends; pSave(); }
   if (!p) return paperIntro(def);
   if (p.phase === 'exam') return paperExam();
@@ -250,7 +291,9 @@ function paperAct(act, t) {
   const p = S.paper;
   if (act === 'p-start') {
     const def = paperDef(t.dataset.id);
-    S.paper = buildPaper(def); S.paperId = def.id; pSave(); render(); return true;
+    const paper = buildPaper(def);
+    if (!paper) { render(); return true; }
+    S.paper = paper; S.paperId = def.id; pSave(); render(); return true;
   }
   if (act === 'p-sec') { if (p) { p.sec = t.dataset.s; pSave(); render(); } return true; }
   if (act === 'p-ans') {
