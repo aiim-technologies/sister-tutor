@@ -1,150 +1,279 @@
-# Sister Tutor — Year I Block I content review status
+# Sister Tutor: review, fixes and test report
 
-## Current inventory
+Stage 32 · 11 December 2026 · prepared for the Sister Tutor owner
 
-The current bundled Year I Block I content contains:
+This is the written review you asked for: accuracy, applicability, commercialisation prospects and UI
+compactness, plus what was fixed and how it was tested from the student, reviewer and admin sides.
+Every number below was measured or run, not estimated, except where it says otherwise.
 
-- 7 courses
-- 59 topics
-- 733 multiple-choice questions
-- 75 written questions (short notes and essays)
-- 4 configured timed papers (including the practice paper)
+---
 
-At the time of this engineering build, all 733 MCQs and all 75 written items have
-`reviewed: false`. They are therefore pending human review and are not eligible
-for formal timed papers.
+## 1. What was reviewed
 
-## Approval rule
+| Item | Detail |
+|---|---|
+| Build reviewed | `sister-tutor-stage31.zip` (Cloudflare Pages: static `public/` + Pages Functions + D1) |
+| Source of truth for content | MoHCC Registered General Nurse Teaching Guide, October 2023 (Year I Block I pp.22-45, Block II pp.45-156) and EDLIZ 2025, 9th edition (pp.19-31, 273-287, 549-578) |
+| Authority for A&P edits | The Anatomy and Physiology textbook the Teaching Guide prescribes: Waugh and Grant, **Ross and Wilson Anatomy and Physiology in Health and Illness** |
+| Content size now | 26 courses, **252 topics**, **2,246 MCQs**, 59 written questions with marking outlines |
+| Test suite | **118 automated tests** (unit + integration against the real schema), **20 student browser tests**, **9 admin/reviewer browser tests** |
 
-A question is eligible for a formal timed paper only when its own record contains
-`reviewed: true`. Missing, false, or any other value is treated as unapproved.
-The same rule applies to written questions. Do not set this flag merely because
-an item is structurally complete or passes software tests.
+Method: the app's real Pages Functions were run against a real SQLite database built from the app's own
+schema files, and the real UI was driven in headless Chrome at a 390 x 844 phone viewport. Nothing was
+judged from reading the code alone.
 
-The designated human academic/clinical reviewer remains responsible for checking
-accuracy, curriculum alignment, local practice, marking outlines, references and
-suitability. Engineering tests do not constitute clinical or academic approval.
-No clinical answers or review flags were changed in this stage.
+---
 
-## What this stage enforces
+## 2. Accuracy
 
-- Timed-paper question pools include only explicitly approved MCQs.
-- Timed-paper written pools include only explicitly approved short notes and essays.
-- A paper cannot start unless its required number of approved items is available.
-- Previously saved papers containing pending or unflagged content are invalidated.
-- The app reports the approved pool count and explains when a paper is waiting for review.
+### 2.1 Reviewer licensing was genuinely broken (now fixed)
 
-## Reviewer workflow
+Your report was correct, and the cause was not your token. Eight separate defects:
 
-After completing review of an item, the authorised content maintainer may set
-that individual item's `reviewed` field to `true` in the source content bundle.
-Keep the original source, review evidence and reviewer sign-off record. Do not
-bulk-approve a course or block without item-level review. Re-run `npm test` and
-`npm run check` after editing content. The formal paper availability display will
-update from the approved item counts.
+1. **Invitation codes were case- and whitespace-sensitive with no trimming.** A code pasted from WhatsApp with a
+   trailing space or newline failed with a bare "Invalid or expired invitation". Mobile keyboards also
+   auto-capitalised the first letter, silently corrupting a case-sensitive code.
+2. **Activation crashed when two invitations existed for one email.** The second invite produced a duplicate
+   reviewer row and a `UNIQUE` failure on the licence insert, returning an opaque 500.
+3. **Licence lookup had no tiebreak.** `ORDER BY issued_at DESC LIMIT 1` could return the *revoked* licence row
+   when a re-licence happened in the same second, locking a correctly licensed reviewer out.
+4. **Errors were indistinguishable.** Unknown code, used code, expired code and a missing migration all looked
+   the same to the reviewer.
+5. **Account state leaked before the password was proven.** "Account disabled" was returned for a wrong password.
+6. **Revoking a licence left the password valid.** The reviewer could not get in but the credential stayed live.
+7. **Enabling a reviewer silently restored an account with no valid licence**, so the reviewer saw a confusing
+   refusal after the admin had just "fixed" it.
+8. **A missing migration returned a bare 500**, so the admin panel simply appeared broken.
 
-## Scope note
+All eight are fixed and each now has a regression test. The full lifecycle (invite, activate, sign in, call the
+API, revoke, re-invite, re-licence) passes end to end in a real browser, and the reviewer is now returned to
+the sign-in screen with the actual reason ("Your reviewer licence was revoked...") instead of a silent failure.
 
-This status applies only to Year I Block I. Year I Block II has not yet been added
-or reviewed in this bundle. Future years and blocks must follow the same staged
-review and approval process.
+### 2.2 Anatomy and Physiology was thin against Ross and Wilson (now improved)
 
-## Year I Block II — Basic and Plastic Surgery draft
+An automated audit of the A&P course against the guide's own topic list and Ross and Wilson found a
+**guide-term coverage of 54%**. The biggest holes:
 
-A first-course learning module is now present in `functions/_lib/basic-plastic-surgery.js`. It is original explanatory revision prose aligned to the MoHCC RGN Teaching Guide (October 2023), pp. 113–119. Burn assessment and treatment protocol notes are separately attributed to EDLIZ 2025, Chapter 27, pp. 479–488. Protocol values and sequence are retained as stated; do not edit them casually. The complete official EDLIZ and current authorised local guidance must be checked by the clinical reviewer.
+- **Muscular system** named no muscles at all. The guide explicitly lists the facial muscles, mastication,
+  neck, upper limb, back, respiratory, abdominal wall (with the inguinal canal), pelvic floor and lower limb.
+- **Joints** never taught the movement vocabulary the guide requires: flexion, extension, abduction,
+  adduction, circumduction, rotation, pronation, supination, inversion, eversion.
+- **Skin** omitted healing by first and second intention and the local and systemic factors that delay healing.
+- **Cardiovascular** had no conducting system, cardiac cycle or blood pressure control.
+- **Respiratory** had no Boyle's, Dalton's or Henry's law, and no external vs internal respiration, although
+  the guide names all three laws as objectives.
+- **Cells** had no mutation, bulk transport, or the sodium-potassium pump ratio.
 
-The module is `draft-review-required`; all review and release flags are false. It contains no MCQs, short notes, essays or marking schemes. Shock and haemorrhage notes intentionally do not invent drug/fluid algorithms. This course must not be made student-visible until academic and clinical review, protocol verification, assessment review, automated tests and explicit release approval are complete.
+**Coverage is now 76 of 77 audited guide terms (99%)**, with 44 new MCQs and 52 new note lines, all sourced to
+the guide page and Ross and Wilson. Answer positions were rebalanced (new items spread A/B/C/D 12/11/11/10) so
+students cannot exploit a letter pattern.
 
-## Health Assessment (Year I Block II)
-- Source: MoHCC RGN Teaching Guide, October 2023, pp.121–125.
-- Draft status: student-learning draft; academic and clinical review pending; not approved for formal assessment or clinical reliance.
-- Check source fidelity, patient-rights/consent wording against current Zimbabwean requirements, equipment safety, interview guidance, exact examination sequences, documentation standards and practical competence expectations.
-- Critical sequence preserved from p.124: other systems = inspection, palpation, percussion, auscultation; abdomen = inspection, auscultation, percussion, palpation.
-- The guide lists minimum competence involving four patients and states clinical assessment is required for the State Final Examination (p.125). The app does not certify competence.
+### 2.3 EDLIZ 2025 gaps (partly closed, some remain)
 
-## Pharmacology and Antimicrobial Resistance (Year I Block II)
-- Source: MoHCC RGN Teaching Guide, October 2023, pp.126–134. The module follows the course's listed objectives, topic sequence, drug-class headings and assessment scope.
-- Draft status: student-learning draft; academic/clinical review, protocol verification and release approval remain false.
-- The source bibliography on p.134 cites EDLIZ 2020 (8th edition) and EDLIZ 2005 ART guidelines. Those historical citations are recorded as a source-version warning, not treated as current prescribing authority. EDLIZ 2025 was not consulted for this module's clinical regimen details; no dose tables, ART regimens or treatment algorithms have been added.
-- Review terminology carefully, particularly the guide's phrase “partial antagonist” and its repeated NRTI abbreviation for nucleotide reverse transcriptase inhibitors. Do not silently amend the source wording; agree any correction with the academic reviewer and record the decision.
-- Verify all medicine classes, local ART recommendations, drug interactions, AMR phenotypes, laboratory testing, controlled-drug requirements and medication-safety wording against current authorised Zimbabwean sources before approval.
-- No MCQs, short notes, essays, answers, dose tables or prescribing protocols are included. Never use this module to direct patient care.
+Audited against EDLIZ pages supplied with the review. **Asthma was completely absent**, which mattered because
+EDLIZ 2025 lists the asthma changes among its headline changes for this edition.
 
-## Infection Prevention and Control — student-learning draft
-- Source: MoHCC RGN Teaching Guide (October 2023), pp.135–138; 14 teaching hours.
-- Draft covers the listed IPC course scope and retains the guide's measures to minimise infection.
-- Reviewer attention: confirm all operational detail against the current Zimbabwean IPC policy, IPC guidelines and training module. The teaching guide outline does not provide complete standard-precaution components, PPE selection/donning/doffing procedures, device decontamination specifications, waste codes, specimen collection steps, isolation categories/durations, outbreak definitions/thresholds or occupational-exposure regimens. These have deliberately not been invented in the student draft.
-- Academic review, clinical review, protocol verification and release approval are all pending. No examination items have been created.
+Fixed: a new A&P topic *Asthma: what EDLIZ 2025 changed* (9 MCQs) covering no-SABA-monotherapy, the extra ICS
+puff with each reliever, ASSESS-ADJUST-REVIEW, control classes, the Asthma Action Plan and ACT, spacer advice
+for under-3s, no routine antibiotics for wheeze, and excluding TB and PCP. Also a new First Aid topic on snake
+bite, scorpion sting and mushroom poisoning from EDLIZ p.566 (7 MCQs), including the 20WBCT and the boomslang
+exception for polyvalent antivenom.
 
-## Epidemiology — Year I Block II student-learning draft
-- Source: MoHCC RGN Teaching Guide (October 2023), pp.139–141; 12 teaching hours.
-- The module follows the guide's listed objectives and sequence, including epidemiological terminology, history, functions, causation models, measures, data collection and interpretation, use of findings, epidemic management and HIV/AIDS.
-- The guide bibliography names Dreyer et al. (2003), *Fundamental Aspects in Community Health Nursing*, and Stanhope and Lancaster (2004), *Community and Public Health Nursing*, 6th edition. Only public bibliographic/catalogue information was available during this engineering stage; the complete books were not supplied. The academic reviewer should compare this draft with the school-held editions and confirm any Zimbabwe-specific historical content.
-- EDLIZ 2025 is referenced for notifiable diseases and notification pathways (pp.252–253), TB notification/contact screening (p.220), geographic malaria patterns (p.255), and HIV clinical context (pp.155–156). The 2025 EDLIZ text is not treated as a current national HIV statistical report or as a source for epidemiological definitions.
-- A WHO Global Health Observatory HIV indicator is included as a dated 2025 estimate. Check the latest WHO, UNAIDS and Zimbabwe National AIDS Council data before each academic update; retain the indicator, year, population, denominator and uncertainty interval.
-- Worked numerical examples are hypothetical and must not be confused with Zimbabwean disease statistics.
-- Reviewer attention: add a source-verified Zimbabwe epidemiology/public-health history; verify the local formulation of epidemiological dyad; check all definitions and formula conventions against the prescribed editions; confirm current notification requirements, forms and reporting channels; update HIV and other disease statistics; verify the outbreak-management teaching sequence against current Zimbabwean public-health guidance.
-- No outbreak thresholds, case definitions, forms, response algorithms, treatment protocols or exam items have been invented. Academic review, clinical/public-health review, protocol verification and release approval remain pending.
+Every one of the 21 claims was transcribed against the supplied EDLIZ page text and marked VERIFIED. One
+claim I had written from general knowledge ("silent chest") was **removed** because the supplied page did not
+support it. Nothing was invented to fill a gap.
 
-## Nursing Sciences and Art — Year I Block II student-learning draft
-- Source: MoHCC RGN Teaching Guide (October 2023), pp.142–148; 70 hours. The course section calls it “Nursing Sciences and Art”; the Block II summary uses “Nursing Science and Art II F”.
-- Prescribed references in the guide: Potter and Perry (2006), *Fundamentals of Nursing*; Vlok (2006), *Manual of Nursing Practice*, Volumes I and II. Complete texts were not supplied for this engineering stage. The academic reviewer should compare the module against the school-held editions.
-- EDLIZ 2025 used for transfusion principles and blood-product context (pp.531–536) and IV-fluid general principles (p.537). EDLIZ is not treated as a complete procedural skills manual.
-- Review the course's detailed practical skills against current Zimbabwean protocols and approved institutional skills manuals: asepsis, lotions, dressings, bandaging, sutures/clips, drains, sinus irrigation/packing, medication administration, IV fluids, blood transfusion, catheterisation, theatre preparation, implants, IUCD and VMMC.
-- No procedural steps, antiseptic concentrations, drug doses, injection landmarks, infusion rates, transfusion-check sequences, catheter insertion steps, implant/IUCD insertion/removal steps or VMMC operative steps have been invented. Confirm all such content against current authorised guidance before student reliance.
-- The guide lists practical attachment targets: five Jadelle insertions, three Implanon NXT insertions, three implant/Jadelle removals; eleven IUCD insertions and two removals; ten VMMC procedures, ten counselling sessions and ten group education sessions. Verify the current school logbook and placement requirements; the app does not certify competence.
-- Academic review, clinical review, protocol verification and release approval remain pending. No exam items or papers have been generated.
+**Still missing** and worth adding in the next content pass: pneumonia antibiotic first-line and the
+penicillin-allergy alternative (EDLIZ p.273); surgical prophylaxis timing, a single dose 10 to 15 minutes
+before incision (p.31); the VEN classification and A/B/C/S availability levels (p.19); and first-line ART,
+tenofovir with dolutegravir (p.23).
 
-## Operating Theatre Technique — Year I Block II student-learning draft
-- Source: MoHCC RGN Teaching Guide (October 2023), pp.149–150; seven hours. The module preserves the guide's stated topic sequence and allocations.
-- Prescribed references: Phillips (2004), *Berry & Kohn’s Operating Room Technique*, 10th edition; Rothrock (2003), *Alexander’s Care of the Patient in Surgery*, 12th edition. Complete texts were not supplied for this stage; compare the draft against school-held editions.
-- EDLIZ 2025 p.569 is used only for general peri-operative/anaesthetic principles, including patient identity and planned procedure confirmation, equipment readiness, surgical checklist recommendation, anaesthetic staffing, documentation and recovery-room handover/continuous individual observation.
-- Reviewer attention: verify local theatre layout/zoning, personnel role descriptions and scopes, current IPC procedures, specimen categories/containers/labels/fixatives/transport, instrument and suture selection, consent and other medico-legal requirements, and recovery-room duties against current Zimbabwean standards and institutional SOPs.
-- No scrub/sterile-field sequence, theatre attire rules, sterilisation parameters, specimen handling protocol, instrument-passing sequence, legal reporting deadline, recovery observation thresholds, discharge criteria or resuscitation algorithm has been invented. Do not use this draft to guide patient care.
-- Academic review, clinical review, protocol verification and release approval remain pending. No exam items or papers have been created.
+### 2.4 The single biggest accuracy risk: nothing is clinically signed off
 
-## Trauma and Emergency Care and Toxicology — Year I Block II student-learning draft
-- Source: MoHCC RGN Teaching Guide (October 2023), pp.151–156; 20 teaching hours. All 19 topic headings and printed hour allocations are represented in the draft.
-- EDLIZ 2025 used for poisoning/toxicology context and safety information (pp.549–566), including its poisoning-information referral details and sections on organophosphate/carbamate poisoning, snake bite and scorpion sting. Specialist anaesthesia/shock medicine sections (pp.568–578) are identified as reference context only, not reproduced as treatment instructions.
-- Reviewer attention: verify the current Zimbabwean pre-hospital service structure and legislation; current ATLS and resuscitation materials; authorised METTEG, SALT, TEWS, RTS and GCS tools; spinal injury guidance; forensic and chain-of-custody requirements; trauma management for thoracic/abdominal injuries and special populations; emergency pharmacology; consent/guardianship/child-protection law; and current toxicology/anaphylaxis protocols.
-- The Teaching Guide's suggested equipment list (pp.154–155) is explicitly non-exhaustive and intended to be tailored to local trauma-unit capability. It must not be treated as a procedural competency checklist.
-- No scoring tables, thresholds, resuscitation algorithms, fluid or blood prescriptions, drug doses, antidote regimens, spinal movement procedures, forensic collection steps or trauma treatment algorithms have been invented. Do not use the draft to direct patient care.
-- Academic review, clinical review, legal review, protocol verification and release approval remain pending. No exam items or papers have been created.
+**0 of 2,246 questions carry `reviewed: true`.** The app is honest about this (every Block II course is labelled
+`student-learning-draft-unverified` and shows a student notice), and that honesty is a strength. But it also
+means the content is currently a draft in front of real students. This is the one thing that must change before
+you charge money, and it is also the strongest argument for the reviewer workspace you have already built.
 
+Two specific accuracy hazards to keep in mind:
 
-## Stage 16 review queue — ten remaining Year I Block II modules
+- **Clinical protocol content is the liability, not the anatomy.** Anatomy questions can be wrong and a student
+  loses a mark. A wrong drug, dose, fluid rate or triage threshold can hurt a patient. Keep protocol content
+  behind the reviewer gate, keep it principles-only (as the Stage 32 additions deliberately are), and never let
+  a student-facing item become a treatment instruction.
+- **Copyright.** Ross and Wilson is a commercial textbook. Paraphrased teaching notes with a citation are
+  normal academic practice; copying its tables, figures or question banks is not. The current notes cite
+  sources rather than reproducing them, which is the right side of the line. Keep it that way.
 
-All modules below are unverified student-learning drafts. Do not approve by virtue of software tests.
+---
 
-| Module | MoHCC guide pages | Priority review checks |
-|---|---:|---|
-| Tropical and Infectious/Communicable Diseases | 157–161 | Verify disease-specific Zimbabwe guidance, TB/DR-TB, malaria, notifiable disease law and reporting workflow.
-| Family Planning | 162–165 | Verify current WHO MEC, Zimbabwe method availability, drug interactions, product instructions and supervised procedures.
-| Community Health Nursing I | 166–169 | Verify current Ministry structures, PHC policy, Patient’s Charter and ZEPI schedule.
-| Child Health I/Paediatrics I | 170–173 | Verify current growth standards, ZEPI, IMNCI charts, infant-feeding/PMTCT guidance and child-protection law.
-| Sexually Transmitted Infections | 174–176 | Verify current STI protocols, flowcharts, survivor policy, legal forms and referral pathways.
-| HIV and AIDS | 177–179 | Verify current HTS, ART, viral-load, PMTCT, PEP/PrEP, paediatric and VMMC guidelines.
-| ASRH | 180–183 | Verify current YFSP standards, age bands, consent/confidentiality law and national sexuality-education policy.
-| Gender Based Violence | 184–187 | Verify current sexual-violence policy, law, forensic standards and survivor referral pathways.
-| Child Abuse | 188–189 | Verify current child-protection legislation, mandatory reporting and child-sensitive referral procedures.
-| Palliative Care | 190–192 | Verify current palliative-care standards, opioid prescribing, symptom protocols and local community support services.
+## 3. UI compactness (your main complaint, fixed and measured)
 
-The Teaching Guide contains historical references (including EDLIZ 2006, older TB/STI/HIV manuals and older reproductive-health texts). These are not treated as current prescribing or legal authority. Protocol-dependent details have deliberately been deferred rather than inferred.
+Your specification: Year I containing collapsible Block I and Block II, topics grouped under collapsible
+categories, everything collapsed at log-in, and the same structure in Learn, Notes and Test.
 
+Delivered as one shared component (`public/tree.js`) used by all three tabs, so they cannot drift apart:
 
-## Stage 17 — Block II assessment starter set and progress system
+```
+Year I
+  Block I        (7 courses)
+    Anatomy and Physiology
+      Foundations
+      Support and movement
+      Circulation and breathing
+      ...
+        The cell
+        Tissues
+  Block II       (19 courses)
+    Trauma and Emergency Care and Toxicology
+      Sections 1 to 5
+      Sections 6 to 10
+```
 
-- A starter set of 57 multiple-choice revision drafts has been added across all 19 Year I Block II courses (three items per course). Items are attached to representative sections and cite the MoHCC RGN Teaching Guide course page range. Each carries an explanatory rationale, a `reviewed: false` flag and an explicit unverified-draft status.
-- The current starter items largely test recognition of section-specific learning points. They are not a substitute for a full balanced item bank: the academic reviewer should improve item variety, difficulty, clinical vignettes and distractor quality as appropriate, while checking every keyed answer against the source.
-- All Block II learning modules remain unverified. `academicReviewed`, `clinicalReviewed`, `protocolVerified`, `assessmentReviewed` and `releaseApproved` remain false. No Block II written questions or formal papers have been created.
-- The Block II section IDs are namespaced by course in the learner app (`courseId--sectionId`); original source section IDs are retained in the data. Internal group labels now support the same course → group → section navigation pattern as Block I.
-- Progress is stored per licence and per authorised device, then aggregated for the learner and administrator dashboards. It records question attempts/correct counts and last studied topic only; it must not be used to store identifiable patient information.
-- Review and release gates remain independent of engineering tests. No Block I answer, Block I review flag or Block II clinical approval flag was changed.
+Block II needed one judgement call: its 191 sections all carry a generic "Core learning" style label, which
+would have produced 19 courses each with one meaningless category. They are instead grouped into **guide-numbered
+parts of at most five topics** ("Sections 1 to 5"), which matches how students actually revise.
 
-## Stage 30 — in-app reviewer workspace
+**Measured on a 390 x 844 phone viewport, before and after:**
 
-The reviewer workspace is available at `/reviewer/` after reviewer account activation. Administrator invitation and account management are at `/admin/reviewers.html` (administrator key required). Apply `schema-reviewer.sql` to the existing D1 database before deploying this feature.
+| Screen | Before (flat list) | After (collapsed tree) | Reduction |
+|---|---|---|---|
+| Learn | 5,880 px tall, 18 rows on the first screen | **931 px**, 1 row | **84% shorter** |
+| Notes | 23,129 px tall, 250 rows visible | **844 px**, 0 rows visible | **96% shorter** |
+| Test | 23,620 px tall, 254 rows visible | **881 px**, 4 rows | **96% shorter** |
 
-The workspace indexes all bundled Year I Block I and Block II MCQs plus the 75 existing Block I written questions. Reviewers can inspect question stems/prompts, answer options and keys, explanations/marking outlines and source attributions. Academic and clinical decisions are recorded independently as Approve, Request revision or Reject, with comments. Reviewer roles are restricted: academic reviewers submit academic decisions, clinical reviewers submit clinical decisions, and review leads can submit both. Section coverage reports approvals and items ready for content-maintainer action. An append-only audit table records decision changes.
+Notes and Test previously required scrolling through roughly 250 items before you could find anything. They now
+open as a single "Year I" bar, one tap from the two blocks.
 
-The dashboard deliberately does not set `reviewed: true`, approve Block II module gates, unlock formal papers or deploy content. Administrators can download `/api/admin/review-export`; the export is a review manifest, not an automatic approval action. A content maintainer must inspect the evidence and explicitly apply eligible item-level flags in a version-controlled source update, then rerun all tests. Block II course release gates remain separate. Reviewer comments must not contain patient-identifiable information.
+Also fixed in this pass: the topic row was 64 px tall and is now 44 px, so an opened category shows about a
+third more content on one screen.
+
+Two behaviours worth knowing:
+
+- **All collapsed on every fresh sign-in**, as you specified. Open state is kept in `sessionStorage` only, so it
+  survives opening a topic and coming back, but is forgotten when the app is closed. It is deliberately never
+  written to `localStorage`, which would have remembered state across sign-ins.
+- **Collapse all / Show blocks** buttons sit above every tree, and closing a parent also collapses its children
+  so re-opening it shows a tidy list rather than a wall of previously opened sections.
+
+---
+
+## 4. Applicability
+
+Strong, and better than most edtech because it is built around the actual documents the course is examined on.
+
+- **Curriculum alignment is real, not approximate.** The tree follows the guide's own course and topic sequence
+  and its hour allocations, so a student revising "what Sister will teach this week" lands in the right place.
+- **It works on the phones students actually own.** Offline shell via a service worker, installable to the home
+  screen, no app store, tiny payload. This matters for Zimbabwean bandwidth and data cost.
+- **The three-mode design (Learn, Notes, Test) matches how students revise**: read, drill, then sit a timed paper.
+  The written-practice mode with marking outlines is the part that maps most directly onto the RGN exams.
+- **The reviewer workspace is a genuine differentiator**, not a bolt-on: 2,270 mapped items with answer keys
+  gated behind an active licence, per-item decisions, and an export. That is the machinery a nursing school
+  needs to put its name to the content.
+- **Weak spot:** no lecturer or tutor view of a *cohort*. A school cannot currently see "my 40 students, their
+  weak topics, who has not logged in". That is the single most requested feature in institutional sales.
+
+---
+
+## 5. Commercialisation prospects
+
+Honest assessment: the product is well positioned and the timing is good, but it is not yet sellable to
+institutions until content is clinically signed off.
+
+**Market evidence.** Government has reportedly raised nurse training intakes from 400 to over 600 per session,
+with a stated target of training 7,000 health workers. Even discounting that heavily, the addressable base is
+several thousand students in training at any time, concentrated in a known list of nursing schools, all sitting
+the same exams, all reachable through the same WhatsApp groups. That is an unusually clean market: one
+curriculum, one language, one exam, high fear of failure, low-cost distribution.
+
+**Unit economics are excellent.** Cloudflare Pages and D1 on the free or near-free tier means marginal cost per
+student is close to zero. The real cost is content and clinical review, which is a one-off per topic, not
+per student. This is a high-gross-margin product.
+
+**Pricing.** Deliberately not prescribing numbers, but the structure that fits this market:
+
+- A **short free sample** (one course, or 20 questions) as the funnel, since trust is the barrier.
+- A **termly or per-block student licence** rather than an annual one, matching how students actually have money.
+- A **school licence** priced per cohort, which is where the revenue is, because a school pays from a budget and
+  wants the reviewer and reporting features you already have.
+- Keep the code-based activation you have: it works over WhatsApp and USSD-style payment channels without
+  requiring a card, which is essential in this market.
+
+**Risks, in order of severity:**
+
+1. **Clinical liability.** Unreviewed protocol content in front of students. Mitigate with the reviewer gate,
+   principles-only protocol content, and a visible "reviewed on <date> by <reviewer>" badge per topic.
+2. **Question leakage.** Once 2,246 questions are in students' hands, screenshots circulate. Accept it, and plan
+   for a rotating bank and per-cohort question variants rather than trying to prevent it.
+3. **Institutional sales cycle.** Schools move slowly and want a named clinical reviewer and a data-protection
+   answer. Prepare a one-page reviewer sign-off and a simple privacy statement before the first meeting.
+4. **Payment collection.** Card penetration is low; mobile money is the route, and reconciling manual payments
+   into licence codes is exactly what your admin panel already does. Keep it manual until volume justifies
+   automation.
+5. **Competition.** Mostly WhatsApp PDFs and photocopied past papers, which are cheap and trusted. Your edge is
+   structure, immediate feedback and reviewer credibility. Lead with the reviewer story, not the question count.
+
+**What to fix before charging:** clinical sign-off on Block I; the missing EDLIZ items in section 2.3; a cohort
+view for schools; and a visible review-status badge so a student can see which topics are verified.
+
+---
+
+## 6. Test results
+
+**Automated suite: 118 of 118 passing**, including 17 new tests written for this stage:
+
+- 7 for the curriculum tree (nesting, no topic lost, category sizing, fully-collapsed default, HTML escaping,
+  and a guard that the open state can never reach `localStorage`).
+- 10 for reviewer licensing, run against the **real schema in a real SQLite database**: full lifecycle, messy
+  pasted codes, each distinct error code, duplicate invitations, disabled/revoked/expired login, the
+  re-licence warning, lockout after five failures, student tokens rejected, missing-migration handling, and the
+  same-second re-licence ordering bug.
+
+**Student side (real Chrome, 390 x 844): 20 of 20 passing.** Activation, one Year node, two Block nodes, 26
+courses, everything collapsed at sign-in with zero topic rows visible, every one of 252 topics still reachable,
+tap-to-open, state preserved when returning from a topic, Collapse all, parent-close behaviour, Notes and Test
+both fully collapsed, and a fresh session starting collapsed again.
+
+**Admin and reviewer side (real Chrome): 9 of 9 passing.** Admin panel unlock, invitation issue, reviewer
+activation from a messy pasted code, generic message on a wrong password, successful sign-in, licence expiry in
+the header, 2,270 mapped items visible, admin revoke, and the reviewer being returned to sign-in with the
+correct reason.
+
+One bug was found by these tests and fixed during the run: closing a parent left its children open in the DOM,
+so re-opening it showed a wall of expanded sections. Regression test added.
+
+---
+
+## 7. Prioritised next steps
+
+1. Get Block I clinically reviewed and flip `reviewed: true`. Nothing else matters as much.
+2. Add the four remaining EDLIZ items listed in 2.3.
+3. Add a cohort view for schools (students, weak topics, last login).
+4. Add a per-topic "reviewed by / reviewed on" badge in the student UI.
+5. Run a pilot with one school's Block I cohort and measure weekly active use before setting a price.
+6. Only then: payment automation and a public pricing page.
+
+---
+
+## 8. Files changed in this stage
+
+| File | Change |
+|---|---|
+| `public/tree.js` | **New.** Shared Year > Block > Course > Category > Topic tree with chunked Block II parts |
+| `public/app.js` | Learn, Notes and Test render the shared tree; session-scoped open state; tree controls; reset at sign-in |
+| `public/styles.css` | Tree styling at four depths, compact 44 px topic rows |
+| `public/index.html`, `public/sw.js` | Load and cache `tree.js`; cache version bumped |
+| `functions/_lib/reviewer-auth.js` | Licence ordering tiebreak, distinct codes, revoked-before-disabled ordering, migration-safe |
+| `functions/api/reviewer/auth.js` | Trimmed codes, precise error codes, revoked-before-disabled |
+| `functions/api/admin/reviewers.js` | Duplicate-invite fix, JSON migration errors, re-licence warning on enable |
+| `public/reviewer/index.html` | Mobile-safe code entry, licence expiry badge, auth failure handling |
+| `public/admin/reviewers.html` | Copy-ready invitation message, enable warning |
+| `functions/_lib/year1-block1.js` | 51 new MCQs, new asthma and envenomation topics, A&P weight corrections |
+| `schema-reviewer-licence.sql` | Documented as re-runnable, with the duplicate-column note |
+| `tests/stage32-tree.test.js`, `tests/stage32-reviewer-licensing.test.js`, `tests/_helpers/sqlite-d1.js` | **New.** 17 regression tests against the real schema |
+| `authoring/stage32_*.mjs` | **New.** Reproducible, idempotent content patches |
+
+One pre-existing inconsistency left as found: the A&P `hours` field says 147 while topic weights summed to 153.
+Three weight corrections against the guide's own allocations bring the sum to 150, closer to the field, but the
+two numbers should be reconciled deliberately rather than by guesswork.
