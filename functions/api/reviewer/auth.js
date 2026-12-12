@@ -3,7 +3,7 @@ const json=(v,s=200)=>new Response(JSON.stringify(v),{status:s,headers:{'content
 const b64u=b=>{let s='';for(const x of new Uint8Array(b))s+=String.fromCharCode(x);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 function random(n=16){const b=new Uint8Array(n);crypto.getRandomValues(b);return b64u(b)}
 async function sha(s){return b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));}
-async function derive(password,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);return b64u(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:210000,hash:'SHA-256'},key,256));}
+async function derive(password,salt){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveBits']);return b64u(await crypto.subtle.deriveBits({name:'PBKDF2',salt:new TextEncoder().encode(salt),iterations:100000,hash:'SHA-256'},key,256));}
 const cleanCode=v=>String(v||'').normalize('NFKC').replace(/[\s\u200B-\u200D\uFEFF"'`]/g,'').slice(0,256);
 const dbError=(e)=>{const m=String(e&&e.message||e);if(/no such table|no column named|no such column/i.test(m))return json({error:'Reviewer licensing database is not fully migrated. Ask the administrator to apply schema-reviewer.sql and schema-reviewer-licence.sql.',code:'MIGRATION_REQUIRED'},503);return json({error:'Reviewer service error. Please try again or contact the administrator.',code:'SERVER_ERROR'},500)};
 const addDays=n=>{const d=new Date();d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
