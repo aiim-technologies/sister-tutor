@@ -217,6 +217,8 @@ const TABS = [
 ];
 
 function render() {
+  // A practice or test session runs full screen: no tab bar competing with the question.
+  document.body.classList.toggle('focus', S.view === 'session');
   if (tick) { clearInterval(tick); tick = null; }
   const lic = licence();
   const chip = document.getElementById('licchip');
@@ -307,12 +309,65 @@ function treeControls() {
     '<button class="tr-btn" data-act="tree-expand-year">Show blocks</button></div>';
 }
 // Compact one-line row used inside every category in Learn / Notes / Test.
-function treeRow(attrs, num, ttl, meta, tag, done) {
-  return '<' + tag + ' class="row cp" ' + attrs + '>' +
-    '<span class="num' + (done ? ' done' : '') + '">' + num + '</span>' +
-    '<span class="txt"><span class="ttl">' + esc(ttl) + '</span>' + (meta ? '<span class="meta">' + meta + '</span>' : '') + '</span>' +
+function treeRow(attrs, num, ttl, meta, tag, prog) {
+  const obj = prog && typeof prog === 'object';
+  const total = obj ? (prog.total || 0) : 0;
+  const doneN = obj ? (prog.done || 0) : 0;
+  const pct = total ? Math.round(doneN / total * 100) : 0;
+  const full = obj ? (total > 0 && pct === 100) : !!prog;
+  const bar = total ? '<span class="pbar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' : '';
+  const metaTxt = meta ? '<span class="meta">' + meta + '</span>'
+    : (total ? '<span class="meta">' + doneN + ' of ' + total + ' answered</span>' : '');
+  return '<' + tag + ' class="row cp' + (full ? ' full' : '') + '" ' + attrs + '>' +
+    '<span class="num' + (full ? ' done' : '') + '">' + num + '</span>' +
+    '<span class="txt"><span class="ttl">' + esc(ttl) + '</span>' + metaTxt + bar + '</span>' +
     '<span class="chev">&rsaquo;</span></' + tag + '>';
 }
+
+// ---- Search: one box across topics, notes and questions ----
+// The whole curriculum is already on the device, so search is instant and works offline.
+const SEARCH_MIN = 2;
+let SEARCH_INDEX = null;
+function searchIndex() {
+  if (SEARCH_INDEX) return SEARCH_INDEX;
+  SEARCH_INDEX = allTopics().map(t => {
+    const n = t.notes || {};
+    const parts = [t.title, t.course, t.group || '', n.summary || ''].concat(
+      n.key_points || [], n.numbers || [], n.mnemonics || [], n.red_flags || [],
+      n.hiv || [], n.answer_frame || [], n.exam_traps || []);
+    (t.questions || []).forEach(q => parts.push(q.stem, (q.options || []).join(' ')));
+    const raw = parts.join(' \u00b7 ');
+    return { t: t, raw: raw, low: raw.toLowerCase() };
+  });
+  return SEARCH_INDEX;
+}
+function searchBox(tab) {
+  return '<div class="sbox"><input id="q" class="search" type="search" data-tab="' + tab + '" ' +
+    'placeholder="Search topics, notes and questions" autocomplete="off" ' +
+    'aria-label="Search topics, notes and questions"></div><div id="qres"></div>';
+}
+function searchRun(term, tab) {
+  const q = String(term || '').trim().toLowerCase();
+  if (q.length < SEARCH_MIN) return '';
+  const hits = searchIndex().filter(x => x.low.indexOf(q) >= 0).slice(0, 40);
+  if (!hits.length) return '<p class="muted small" style="padding:10px 2px">Nothing matched "' + esc(term) + '".</p>';
+  const act = tab === 'notes' ? 'note' : tab === 'test' ? 'test-topic' : 'open';
+  return '<p class="src" style="padding:10px 2px 4px">' + hits.length + ' topic' + (hits.length === 1 ? '' : 's') +
+    ' matched, best first</p><div class="list">' + hits.map(x => {
+      const i = x.low.indexOf(q);
+      const snip = x.raw.slice(Math.max(0, i - 30), i + 70).replace(/\s+/g, ' ').trim();
+      return treeRow('data-act="' + act + '" data-id="' + x.t.id + '"', '&#9906;', x.t.title,
+        esc(x.t.course) + ' \u00b7 \u2026' + esc(snip) + '\u2026', 'button', progressOf(x.t));
+    }).join('') + '</div>';
+}
+document.addEventListener('input', e => {
+  if (!e.target || e.target.id !== 'q') return;
+  const box = document.getElementById('qres');
+  const wrap = document.getElementById('treewrap');
+  const term = e.target.value;
+  if (box) box.innerHTML = searchRun(term, e.target.dataset.tab || 'learn');
+  if (wrap) wrap.hidden = String(term).trim().length >= SEARCH_MIN;
+});
 
 function viewLearn() {
   const lic = licence();
@@ -324,17 +379,21 @@ function viewLearn() {
   const heading = greet();
   LS.set(K.seen, true);
 
-  let hero;
+  // No topic is pushed at a learner who has not started anything: on a fresh licence the
+  // curriculum is the whole screen. The strip appears only to resume work already begun.
+  let hero = '';
   if (lic.mode === 'expired') {
     hero = '<div class="hero"><div class="lab">Access ended</div><h2>Renew to keep going</h2>' +
       '<p>Notes stay open. Send your payment and your code gets extended.</p>' +
       '<button class="cta" data-act="renew"><span>Enter a code</span><span>&rarr;</span></button></div>';
-  } else if (t) {
-    hero = '<div class="hero"><div class="lab">' + (p.done ? 'Pick up where you left off' : 'Start here') + '</div>' +
-      '<h2>' + esc(t.title) + '</h2><p>' + p.done + ' of ' + p.total + ' answered</p>' +
-      '<button class="cta" data-act="open" data-id="' + t.id + '"><span>' +
-      (p.done ? 'Resume practice' : 'Begin') + '</span><span>&rarr;</span></button></div>';
-  } else {
+  } else if (t && p.done > 0) {
+    // One slim line, not a billboard: the collapsed curriculum stays the focus of the screen.
+    hero = '<button class="resume" data-act="open" data-id="' + t.id + '">' +
+      '<span class="rs-lab">Continue</span>' +
+      '<span class="rs-t">' + esc(t.title) + '</span>' +
+      '<span class="rs-m">' + p.done + ' of ' + p.total + '</span>' +
+      '<span class="rs-go">&rarr;</span></button>';
+  } else if (!t) {
     hero = '<div class="hero"><div class="lab">Everything answered</div><h2>Ready for a paper?</h2>' +
       '<p>Try a mixed set or a timed paper.</p>' +
       '<a class="cta" href="#/paper"><span>Full exam papers</span><span>&rarr;</span></a></div>';
@@ -367,17 +426,17 @@ function viewLearn() {
     return items.length + (items.length === 1 ? ' topic' : ' topics') + (total ? ' · ' + Math.round(done / total * 100) + '% started' : '') + (att ? ' · ' + Math.round(cor / att * 100) + '% right' : '');
   };
   const groups = STTree.renderTree(tree, {
-    openSet: treeOpen(),
+    openSet: treeOpen(), progress: id => progressOf(topicById(id) || { questions: [] }),
     meta: learnMeta,
     leaf: x => {
       const q = progressOf(x), st = topicStats(x);
       return treeRow('data-act="open" data-id="' + x.id + '"', String(++n).padStart(2, '0'), x.title,
-        q.done + ' of ' + q.total + ' answered' + (st.acc !== null ? ' · ' + st.acc + '% right' : ''), 'button', q.pct === 100);
+        q.done + ' of ' + q.total + ' answered' + (st.acc !== null ? ' · ' + st.acc + '% right' : ''), 'button', q);
     }
   });
 
-  return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero + revise +
-    '<h3>Curriculum</h3>' + treeControls() + '<div class="subjs">' + groups + '</div>' +
+  return '<h1>' + heading + '</h1><p class="sub">' + sub + '</p>' + hero + searchBox('learn') + revise +
+    '<div id="treewrap"><h3>Curriculum</h3>' + treeControls() + '<div class="subjs">' + groups + '</div></div>' +
     '<a class="row" href="#/paper" style="text-decoration:none;color:inherit;margin-top:14px"><span class="num">&#9201;</span>' +
     '<span class="txt"><span class="ttl">Full exam papers</span><span class="meta">Timed, like the real sitting</span></span><span class="chev">&rsaquo;</span></a>' +
     (CONTENT.planned && CONTENT.planned.length
@@ -437,20 +496,21 @@ function viewTest() {
     row('href="#/written"', (CONTENT.written || []).length, 'Written practice', 'One short note or essay at a time, with a marking outline', 'a') +
     '</div>';
   const tree = STTree.buildTree(allTopics());
-  h += '<h3>Topic tests</h3>' + treeControls() + '<div class="subjs">' + STTree.renderTree(tree, {
-    openSet: treeOpen(),
-    leaf: t => treeRow('data-act="test-topic" data-id="' + t.id + '"', t.questions.length, t.title + (t.ahead ? ' (ahead of block)' : ''), '', 'button', false)
-  }) + '</div>';
+  h += searchBox('test') + '<div id="treewrap"><h3>Topic tests</h3>' + treeControls() + '<div class="subjs">' + STTree.renderTree(tree, {
+    openSet: treeOpen(), progress: id => progressOf(topicById(id) || { questions: [] }),
+    leaf: t => treeRow('data-act="test-topic" data-id="' + t.id + '"', t.questions.length, t.title + (t.ahead ? ' (ahead of block)' : ''), '', 'button', progressOf(t))
+  }) + '</div></div>';
   return h;
 }
 
 function viewNotes() {
   const tree = STTree.buildTree(allTopics());
-  return '<h1>Revision notes</h1><p class="sub">Open a block, then a course, then a category.</p>' + treeControls() +
+  return '<h1>Revision notes</h1><p class="sub">Open a block, then a course, then a category.</p>' + searchBox('notes') +
+    '<div id="treewrap">' + treeControls() +
     '<div class="subjs">' + STTree.renderTree(tree, {
-      openSet: treeOpen(),
-      leaf: t => treeRow('data-act="note" data-id="' + t.id + '"', '&#9636;', t.title, '', 'button', false)
-    }) + '</div>';
+      openSet: treeOpen(), progress: id => progressOf(topicById(id) || { questions: [] }),
+      leaf: t => treeRow('data-act="note" data-id="' + t.id + '"', '&#9636;', t.title, '', 'button', progressOf(t))
+    }) + '</div></div>';
 }
 
 
@@ -502,6 +562,27 @@ function progressCard() {
     '<span style="color:' + (x.acc >= 75 ? 'var(--teal)' : x.n >= 5 ? 'var(--badline)' : 'var(--muted)') + '">' + x.acc + '%</span></div>').join('') +
     '</div><p class="src" style="margin-top:8px">75% and above is the study target. Topics under it, with at least five answers, appear as areas to revise on the Learn tab.</p>';
 }
+async function saveName(value) {
+  const name = String(value || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (name.length < 2) { alert('Please enter at least two characters for your name.'); return; }
+  const lic = LS.get(K.lic);
+  if (!lic || !lic.token) { alert('Activate a licence first.'); return; }
+  try {
+    const r = await fetch('/api/profile', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + lic.token, 'x-device-id': deviceId() },
+      body: JSON.stringify({ name: name })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Could not save your name.');
+    LS.set(K.lic, Object.assign({}, lic, { learner: d.name || name }));
+    S.editName = false;
+    render();
+  } catch (e) {
+    alert(e.message || 'Could not save your name. Check your connection.');
+  }
+}
+
 function viewMe() {
   const lic = licence();
   const status = lic.mode === 'active' ? 'Active until ' + esc(lic.exp)
@@ -511,7 +592,14 @@ function viewMe() {
   const all = allTopics(); const answered = all.reduce((n, t) => n + progressOf(t).done, 0); const total = all.reduce((n, t) => n + t.questions.length, 0);
   return '<h1>' + (first(lic.name) ? esc(first(lic.name)) : 'You') + '</h1>' +
     '<p class="sub">Your licence, your device, your look.</p><div class="card">' +
-    '<div class="stat"><span>Name</span><span>' + (esc(lic.name) || 'Not set') + '</span></div>' +
+    (S.editName
+      ? '<div class="namerow"><input id="nameinput" type="text" maxlength="60" autocomplete="name" ' +
+        'value="' + esc(lic.name) + '" placeholder="Your full name"><div class="nb">' +
+        '<button class="btn" data-act="save-name">Save</button>' +
+        '<button class="btn ghost" data-act="cancel-name">Cancel</button></div>' +
+        '<p class="src">Your name appears on your licence in the administrator portal.</p></div>'
+      : '<div class="stat"><span>Name</span><span>' + (esc(lic.name) || 'Not set') +
+        ' <button class="sbtn" data-act="edit-name">Edit</button></span></div>') +
     '<div class="stat"><span>Status</span><span>' + status + '</span></div>' +
     '<div class="stat"><span>Code</span><span>' + (esc(lic.code) || 'Trial') + '</span></div>' +
     '<div class="stat"><span>Device</span><span>' + esc(deviceId().slice(-6)) + '</span></div>' +
@@ -555,26 +643,32 @@ function viewSession() {
   let fb = '';
   if (s.revealed) {
     const ok = chosen === q.answer;
+    // Keep the verdict and the one-paragraph explanation in view; tuck the long tails away
+    // so a question and its feedback fit on one phone screen.
+    const extra = (q.why_not || q.source)
+      ? '<details class="more"><summary>More on this question</summary>' +
+        (q.why_not ? '<h4>Why the others are wrong</h4><p>' + esc(q.why_not) + '</p>' : '') +
+        (q.source ? '<h4>Source</h4><p class="src">' + esc(q.source) + '</p>' : '') +
+        '</details>'
+      : '';
     fb = '<div class="feedback' + (ok ? '' : ' bad') + '">' +
       '<h4>' + (ok ? 'Correct' : 'Answer: ' + esc(q.options[q.answer])) + '</h4>' +
-      '<p>' + esc(q.why) + '</p>' +
-      (q.why_not ? '<h4>Why the others are wrong</h4><p>' + esc(q.why_not) + '</p>' : '') +
-      '<h4>Source</h4><p class="src">' + esc(q.source) + '</p>' +
+      '<p>' + esc(q.why) + '</p>' + extra +
       (q.reviewed ? '' : '<span class="flag">Not yet reviewed</span>') + '</div>';
   }
 
   const last = s.i === s.qs.length - 1;
   const btn = s.revealed
-    ? '<button class="btn" data-act="next">' + (last ? 'Finish' : 'Next question') + '</button>'
+    ? '<div class="actbar"><button class="btn" data-act="next">' + (last ? 'Finish' : 'Next question') + '</button></div>'
     : (s.mode === 'test' || s.mode === 'paper')
-      ? '<button class="btn" data-act="next"' + (chosen === null ? ' disabled' : '') + '>' +
-        (last ? 'Submit' : 'Next') + '</button>' : '';
+      ? '<div class="actbar"><button class="btn" data-act="next"' + (chosen === null ? ' disabled' : '') + '>' +
+        (last ? 'Submit' : 'Next') + '</button></div>' : '';
 
   return '<div style="display:flex;justify-content:space-between;align-items:center">' +
     '<a class="back" href="#/" style="margin:0">&lsaquo; Exit</a>' + timer + '</div>' +
     '<div class="progress"><span style="width:' + pct + '%"></span></div>' +
-    '<p class="sub" style="margin-bottom:10px">' + esc(s.label || '') + ' · ' + (s.i + 1) + ' of ' + s.qs.length + '</p>' +
-    (q.draft ? '<div class="card"><strong>UNVERIFIED REVISION QUESTION</strong><p class="muted">Draft item for study and feedback only. It is not approved for formal assessment or clinical decision-making.</p></div>' : '') +
+    '<p class="sub" style="margin-bottom:10px">' + esc(s.label || '') + ' \u00b7 ' + (s.i + 1) + ' of ' + s.qs.length +
+    (q.draft ? ' <span class="chip">unverified draft</span>' : '') + '</p>' +
     '<p class="q">' + esc(q.stem) + '</p><div class="opts">' + opts + '</div>' + fb + btn;
 }
 
@@ -683,6 +777,9 @@ document.addEventListener('click', e => {
   if (act === 'open') { LS.set(K.last, { id: t.dataset.id, updatedAt: Date.now() }); syncProgress(); location.hash = '#/topic/' + t.dataset.id; return; }
   if (act === 'note') { location.hash = '#/notes/' + t.dataset.id; return; }
   if (act === 'renew') { LS.del(K.lic); render(); return; }
+  if (act === 'edit-name') { S.editName = true; render(); return; }
+  if (act === 'cancel-name') { S.editName = false; render(); return; }
+  if (act === 'save-name') { saveName(document.getElementById('nameinput').value); return; }
   if (act === 'reset') {
     if (!confirm('Clear your answers on this device? Your licence stays.')) return;
     LS.del(K.prog); LS.del(K.last); render(); return;

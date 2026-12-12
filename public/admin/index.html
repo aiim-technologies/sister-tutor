@@ -30,6 +30,22 @@
   .sheet .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
   .sheet .head b{font-size:var(--t4)}
   .close{background:transparent;border:0;color:var(--muted);font-size:var(--t5);cursor:pointer;padding:0 4px}
+  .findbar{display:flex;gap:8px;align-items:center;margin:6px 0}
+  .findbar input{flex:1;padding:11px 13px;border-radius:10px;border:1px solid var(--line);
+    background:var(--surface);color:var(--ink);font:inherit;font-size:var(--t3)}
+  details.cov{margin-top:26px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 13px}
+  details.cov>summary{cursor:pointer;list-style:none;padding:12px 0;font-weight:700;font-size:var(--t4)}
+  details.cov>summary::-webkit-details-marker{display:none}
+  details.cov>summary::after{content:"\203A";float:right;color:var(--muted);transition:transform .15s}
+  details.cov[open]>summary::after{transform:rotate(90deg)}
+  details.lic{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:8px}
+  details.lic>summary{display:flex;align-items:center;gap:10px;padding:11px 13px;cursor:pointer;list-style:none}
+  details.lic>summary::-webkit-details-marker{display:none}
+  .lic-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .lic-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:var(--t2)}
+  .lic-chev{color:var(--muted);transition:transform .15s}
+  details.lic[open] .lic-chev{transform:rotate(90deg)}
+  .lic-body{padding:0 13px 12px;border-top:1px solid var(--line-soft);margin-top:2px;padding-top:10px}
   .sendgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
   @media (min-width:560px){.sendgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
@@ -81,12 +97,18 @@
     </div>
 
     <h3>All licences</h3>
-    <p><button class="sbtn" id="refresh">Refresh</button></p>
+    <div class="findbar">
+      <input id="find" type="search" autocomplete="off" placeholder="Search by licence code, name or phone">
+      <button class="sbtn" id="refresh">Refresh</button>
+    </div>
+    <p class="src" id="found"></p>
     <div id="list"></div>
-    <h3 style="margin-top:28px">Learner progress</h3>
-    <p class="muted small">Synced question attempts across authorised devices. No patient information is collected.</p>
-    <p><button class="sbtn" id="progressrefresh">Refresh learner progress</button></p>
-    <div id="progresslist"><p class="muted">Refresh to view learner activity.</p></div>
+    <details class="cov" id="progressbox">
+      <summary>Learner progress</summary>
+      <p class="muted small">Synced question attempts across authorised devices. No patient information is collected.</p>
+      <p><button class="sbtn" id="progressrefresh">Refresh learner progress</button></p>
+      <div id="progresslist"><p class="muted">Open this panel to load learner activity.</p></div>
+    </details>
   </div>
 </main>
 
@@ -226,21 +248,30 @@ function render(list){
   const active=list.filter(l=>l.status==='active'&&l.expires_at>=today).length;
   $('#summary').textContent=list.length+' licences, '+active+' active today.';
   if(!list.length){$('#list').innerHTML='<p class="muted">No licences yet. Create the first one above.</p>';return;}
-  $('#list').innerHTML=list.map(l=>{
+  const term=(document.getElementById('find')?.value||'').trim().toLowerCase();
+  const shown=term?list.filter(l=>[l.code,l.learner,l.phone].some(v=>String(v||'').toLowerCase().includes(term))):list;
+  const found=document.getElementById('found');
+  if(found) found.textContent=term?(shown.length+' of '+list.length+' shown'):'';
+  if(!shown.length){$('#list').innerHTML='<p class="muted">No licence matches "'+esc(term)+'".</p>';return;}
+  // One line per licence. Every action lives inside the row, so the list stays short.
+  $('#list').innerHTML=shown.map(l=>{
     const live=l.status==='active'&&l.expires_at>=today;
-    return '<div class="card" style="margin-bottom:10px">'+
-      '<div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start">'+
-      '<div><div class="code">'+esc(l.code)+'</div>'+
-      '<div class="muted small">'+(esc(l.learner)||'No name')+(l.phone?' · '+esc(l.phone):'')+'</div></div>'+
-      '<span class="badge '+(live?'on':'off')+'">'+(live?'Active':'Expired')+'</span></div>'+
-      '<div class="muted small" style="margin-top:8px">Expires '+esc(l.expires_at)+
+    const name=esc(l.learner)||'No name yet';
+    return '<details class="lic"><summary>'+
+      '<span class="lic-code">'+esc(l.code)+'</span>'+
+      '<span class="lic-name">'+name+'</span>'+
+      '<span class="badge '+(live?'on':'off')+'">'+(live?'Active':'Expired')+'</span>'+
+      '<span class="lic-chev" aria-hidden="true">&rsaquo;</span></summary>'+
+      '<div class="lic-body">'+
+      '<div class="muted small">Phone '+(esc(l.phone)||'not given')+'</div>'+
+      '<div class="muted small">Expires '+esc(l.expires_at)+
       ' · '+esc(l.devices)+' device'+(Number(l.devices)===1?'':'s')+'</div>'+
       '<div class="actions">'+
       '<button class="sbtn primary" data-act="send" data-code="'+esc(l.code)+'">Send</button>'+
       ['1','3','6','12'].map(m=>'<button class="sbtn" data-act="extend" data-months="'+m+'" data-code="'+esc(l.code)+'">+'+m+'m</button>').join('')+
       '<button class="sbtn" data-act="reset" data-code="'+esc(l.code)+'">Reset devices</button>'+
       '<button class="sbtn" data-act="'+(l.status==='active'?'block':'unblock')+'" data-code="'+esc(l.code)+'">'+
-      (l.status==='active'?'Block':'Unblock')+'</button></div></div>';
+      (l.status==='active'?'Block':'Unblock')+'</button></div></div></details>';
   }).join('');
 }
 
@@ -268,7 +299,7 @@ async function loadProgress(){
 async function load(){
   if(!getKey()){showGate();return;}
   $('#gate').hidden=true; $('#panel').hidden=false;
-  try{ const d=await api('GET'); render(d.licences||[]); await loadProgress(); }
+  try{ const d=await api('GET'); render(d.licences||[]); }
   catch(e){
     if(e.message==='__key')return;
     const msg = e instanceof TypeError
@@ -280,7 +311,10 @@ async function load(){
 
 $('#savekey').onclick=()=>{ const k=$('#key').value.trim(); if(!k)return; setKey(k); load(); };
 $('#refresh').onclick=load;
+$('#find').oninput=()=>render(LIC);
+$('#find').onkeydown=e=>{if(e.key==='Escape'){e.target.value='';render(LIC)}};
 $('#progressrefresh').onclick=loadProgress;
+$('#progressbox').ontoggle=e=>{if(e.target.open&&!e.target.dataset.loaded){e.target.dataset.loaded='1';loadProgress()}};
 $('#closesheet').onclick=closeSheet;
 $('#create').onclick=async()=>{
   const out=$('#created'); out.textContent='Creating…';

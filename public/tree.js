@@ -107,6 +107,22 @@
     return 0;
   }
 
+  // Sum learner progress across every topic under a node, so course and category headers
+  // can show "12 of 26 answered" rather than only a topic count.
+  function sumProgress(node, get) {
+    if (node.items) {
+      return node.items.reduce(function (a, t) {
+        var p = get(t.id) || {};
+        return { done: a.done + (p.done || 0), total: a.total + (p.total || 0) };
+      }, { done: 0, total: 0 });
+    }
+    var kids = node.categories || node.courses || node.blocks || [];
+    return kids.reduce(function (a, k) {
+      var p = sumProgress(k, get);
+      return { done: a.done + p.done, total: a.total + p.total };
+    }, { done: 0, total: 0 });
+  }
+
   // Open state: a plain array of node ids kept in sessionStorage by the caller.
   function details(level, id, title, meta, inner, openSet) {
     var open = openSet && openSet.indexOf(id) >= 0 ? ' open' : '';
@@ -126,7 +142,15 @@
   function renderTree(tree, opts) {
     opts = opts || {};
     var openSet = opts.openSet || [];
-    var meta = opts.meta || function (node) { return countTopics(node) + ' topics'; };
+    var meta = opts.meta;
+    if (!meta) {
+      meta = function (node) {
+        if (!opts.progress) return countTopics(node) + ' topics';
+        var p = sumProgress(node, opts.progress);
+        if (!p.total) return countTopics(node) + ' topics';
+        return p.done + ' of ' + p.total + ' answered';
+      };
+    }
     return tree.map(function (y) {
       var inner = y.blocks.map(function (b) {
         var courses = b.courses.map(function (c) {
@@ -142,7 +166,7 @@
     }).join('');
   }
 
-  var api = { buildTree: buildTree, renderTree: renderTree, countTopics: countTopics, chunkIntoParts: chunkIntoParts, categoriesFor: categoriesFor, MAX_PER_CATEGORY: MAX_PER_CATEGORY };
+  var api = { buildTree: buildTree, renderTree: renderTree, countTopics: countTopics, sumProgress: sumProgress, chunkIntoParts: chunkIntoParts, categoriesFor: categoriesFor, MAX_PER_CATEGORY: MAX_PER_CATEGORY };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.STTree = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -190,3 +190,46 @@ details.tr-cat .list{gap:5px}
 .tr-ctl{display:flex;gap:8px;margin:0 0 10px}
 .tr-btn{font:inherit;font-size:var(--t1);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:7px 12px;min-height:34px;cursor:pointer}
 .tr-btn:active{background:var(--surface-2)}
+
+/* ---- Stage 33: search, progress, compact question card ---- */
+.sbox{position:sticky;top:calc(var(--bar-h) + 4px);z-index:6;padding:8px 0 4px;background:var(--bg)}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:var(--t3);
+  -webkit-appearance:none;appearance:none}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:2px solid var(--teal);outline-offset:1px}
+#qres .row{margin-bottom:8px}
+.pbar{display:block;height:3px;border-radius:2px;background:var(--line-soft);margin-top:6px;overflow:hidden}
+.pbar>span{display:block;height:100%;background:var(--teal);border-radius:2px}
+.row.full .pbar>span{background:var(--teal)}
+.row.full .ttl{color:var(--muted)}
+.resume{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;
+  margin:0 0 6px;padding:11px 14px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.resume:active{background:var(--surface-2)}
+.resume .rs-lab{font-size:var(--t1);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);font-weight:700;white-space:nowrap}
+.resume .rs-t{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resume .rs-m{font-size:var(--t2);color:var(--muted);white-space:nowrap}
+.resume .rs-go{color:var(--plum);font-weight:700}
+.chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;
+  font-size:var(--t1);letter-spacing:.04em;background:rgba(211,142,67,.16);color:var(--amber);vertical-align:1px}
+.more{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.more>summary{cursor:pointer;font-size:var(--t2);color:var(--teal);font-weight:600;list-style:none}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::before{content:"+ ";font-weight:700}
+.more[open]>summary::before{content:"\2212 "}
+.actbar{position:sticky;bottom:0;padding:10px 0 calc(6px + env(safe-area-inset-bottom));
+  background:linear-gradient(to top,var(--bg) 70%,transparent);margin-top:10px}
+.actbar .btn{width:100%}
+.namerow{margin:10px 0}
+.namerow input{width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);font:inherit}
+.namerow .nb{display:flex;gap:8px;margin-top:8px}
+
+/* ---- Stage 33: full-screen focus while answering, tighter options ---- */
+body.focus{padding-bottom:0}
+body.focus nav.tabs{display:none}
+body.focus .actbar{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.opt{padding:11px 14px;line-height:1.35}
+p.q{margin:6px 0 12px}
