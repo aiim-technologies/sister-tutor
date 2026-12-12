@@ -57,10 +57,6 @@ export async function onRequestPost(ctx) {
   try {
     return await handle(ctx);
   } catch (e) {
-    console.error('[REVIEWER AUTH ERROR]', {
-      message: e?.message || String(e),
-      stack: e?.stack || 'No stack available'
-    });
 
     return dbError(e);
   }
