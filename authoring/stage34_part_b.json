@@ -1,0 +1,584 @@
+{
+  "courses": [
+    {
+      "id": "socio",
+      "title": "Sociology",
+      "topics": [
+        {
+          "id": "so-family",
+          "title": "Family, kinship and household",
+          "weight": 3,
+          "group": "Sociology",
+          "notes": {
+            "summary": "The family is the basic social unit. It raises children, gives identity and support, and is usually the first place where health is protected or neglected.",
+            "key_points": [
+              "A nuclear family is parents and their dependent children. An extended family adds grandparents, uncles, aunts and cousins.",
+              "Other household forms include single-parent, child-headed, polygamous and blended households.",
+              "Kinship is the network of relationships created by descent and marriage, and it carries duties of care and support.",
+              "The family performs functions of reproduction, socialisation, economic support, protection and care of the sick and elderly.",
+              "Health is shaped by the household: income, food security, housing, water, sanitation and the ability to pay for care.",
+              "Child-headed households, often caused by HIV and AIDS, are a recognised vulnerable group needing referral for support."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Sociology: the family",
+            "answer_frame": [
+              "Define the family type. State its functions. Then link the household situation to a health risk and a referral."
+            ],
+            "exam_traps": [
+              "Kinship is wider than the household; relatives who live elsewhere still carry duties.",
+              "A child-headed household is a vulnerability, not a lifestyle choice, and needs social support."
+            ]
+          },
+          "questions": [
+            {
+              "id": "so-family-1",
+              "stem": "A household made up of parents, their children, grandparents and cousins is called",
+              "options": ["Nuclear", "Extended", "Single-parent", "Blended"],
+              "answer": 1,
+              "why": "An extended family includes relatives beyond parents and children.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: the family",
+              "reviewed": false
+            },
+            {
+              "id": "so-family-2",
+              "stem": "Which is a function of the family?",
+              "options": ["Collecting taxes", "Socialisation of children", "Making laws", "Running schools"],
+              "answer": 1,
+              "why": "The family socialises children into the values and behaviour of their society.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: the family",
+              "reviewed": false
+            },
+            {
+              "id": "so-family-3",
+              "stem": "Child-headed households in the region are most often a result of",
+              "options": ["Urbanisation", "HIV and AIDS deaths among parents", "Migration for work", "Rising school fees"],
+              "answer": 1,
+              "why": "Loss of parents to HIV and AIDS has left many children heading households.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: the family",
+              "reviewed": false
+            },
+            {
+              "id": "so-family-4",
+              "stem": "Relationships created by descent and marriage are called",
+              "options": ["Kinship", "Class", "Caste", "Ethnicity"],
+              "answer": 0,
+              "why": "Kinship is the web of relationships based on blood and marriage.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: the family",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "so-culture",
+          "title": "Culture, beliefs and health behaviour",
+          "weight": 4,
+          "group": "Sociology",
+          "notes": {
+            "summary": "Culture is the learned way of life of a group: its beliefs, values, norms, customs and practices. It decides what people see as illness, what they do about it and who they trust.",
+            "key_points": [
+              "Culture is learned, shared and passed between generations. It is not the same as race or nationality.",
+              "Norms are expected behaviour. Values are what a group holds to be good. A taboo is a strong prohibition.",
+              "Ethnocentrism is judging another culture by the standards of your own. Cultural relativism is trying to understand behaviour within its own culture.",
+              "Explanatory models are a person's own account of what caused their illness and what will cure it. They decide whether they come to hospital and whether they stay.",
+              "Traditional and faith-based healers are often the first point of care. Asking about them, without judgement, improves trust and safety.",
+              "Beliefs about food, blood, breastfeeding and immunisation affect nutrition and prevention, so care must work with culture rather than against it."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Sociology: culture and health",
+            "answer_frame": [
+              "Define the concept. Give an example from care. Then state the respectful nursing response."
+            ],
+            "exam_traps": [
+              "Cultural relativism does not mean accepting harmful practice; it means understanding before acting.",
+              "A patient's belief about cause is not ignorance, and correcting it is not the first task."
+            ]
+          },
+          "questions": [
+            {
+              "id": "so-culture-1",
+              "stem": "Judging another culture by the standards of one's own is",
+              "options": ["Cultural relativism", "Ethnocentrism", "Socialisation", "Acculturation"],
+              "answer": 1,
+              "why": "Ethnocentrism is judging others by your own cultural standards.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: culture and health",
+              "reviewed": false
+            },
+            {
+              "id": "so-culture-2",
+              "stem": "Trying to understand a practice within the patient's own culture is",
+              "options": ["Ethnocentrism", "Cultural relativism", "Prejudice", "Stigma"],
+              "answer": 1,
+              "why": "Cultural relativism means interpreting behaviour in its own cultural context.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: culture and health",
+              "reviewed": false
+            },
+            {
+              "id": "so-culture-3",
+              "stem": "Why should a nurse ask about traditional remedies?",
+              "options": ["To report the patient", "Because remedies can interact with treatment and affect safety", "To prove the patient is wrong", "To save time"],
+              "answer": 1,
+              "why": "Herbal and traditional preparations can interact with medicines or cause harm, so the nurse needs to know what is being taken.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: culture and health",
+              "reviewed": false
+            },
+            {
+              "id": "so-culture-4",
+              "stem": "A patient's own explanation of what caused their illness is called their",
+              "options": ["Diagnosis", "Explanatory model", "Prognosis", "Care plan"],
+              "answer": 1,
+              "why": "The explanatory model is the patient's understanding of cause, course and cure.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: culture and health",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "so-strat",
+          "title": "Social class, gender and health inequality",
+          "weight": 4,
+          "group": "Sociology",
+          "notes": {
+            "summary": "Health is not shared equally. Income, occupation, education, gender and location decide who becomes ill, who reaches care and who recovers.",
+            "key_points": [
+              "Social stratification is the ranking of people into layers with unequal access to money, power and opportunity.",
+              "There is a social gradient in health: each step down the social scale carries worse health, not only the poorest.",
+              "Social determinants of health include income, education, housing, water and sanitation, nutrition, employment and transport.",
+              "Poverty causes delayed care-seeking because of cost of transport, lost income and fees, and it causes poor adherence because of food and distance.",
+              "Gender roles affect health: women often carry care work and face barriers to decision-making, while men may delay care because of expectations of toughness.",
+              "Reducing inequality needs action beyond the clinic: health education, community outreach, social support and fair service access."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Sociology: social stratification",
+            "answer_frame": [
+              "Name the determinant. Describe how it operates. Then state the practical action that reduces its effect."
+            ],
+            "exam_traps": [
+              "The social gradient means health worsens at every step down, not only at the very bottom.",
+              "Gender is about social roles, not only biological sex."
+            ]
+          },
+          "questions": [
+            {
+              "id": "so-strat-1",
+              "stem": "Ranking people into unequal social layers is called",
+              "options": ["Socialisation", "Social stratification", "Kinship", "Migration"],
+              "answer": 1,
+              "why": "Stratification is the layering of society with unequal access to resources.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: social stratification",
+              "reviewed": false
+            },
+            {
+              "id": "so-strat-2",
+              "stem": "Which is a social determinant of health?",
+              "options": ["Blood group", "Housing and sanitation", "Height", "Eye colour"],
+              "answer": 1,
+              "why": "Housing and sanitation are conditions of daily life that shape health.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: social stratification",
+              "reviewed": false
+            },
+            {
+              "id": "so-strat-3",
+              "stem": "The social gradient in health means",
+              "options": ["Only the poorest are affected", "Health worsens at each step down the social scale", "Wealth has no effect", "Everyone has equal health"],
+              "answer": 1,
+              "why": "Health improves progressively with higher social position, so the effect is seen at every level.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: social stratification",
+              "reviewed": false
+            },
+            {
+              "id": "so-strat-4",
+              "stem": "A common reason men delay seeking care is",
+              "options": ["Better immunity", "Social expectations of toughness", "Higher income", "Shorter distances"],
+              "answer": 1,
+              "why": "Masculine norms that value toughness can make it harder to admit illness.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: social stratification",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "so-community",
+          "title": "Community, social change and health services",
+          "weight": 3,
+          "group": "Sociology",
+          "notes": {
+            "summary": "A community is a group of people who share a place, an interest or an identity. Social change alters how that community lives and therefore what its health problems are.",
+            "key_points": [
+              "Communities may be defined by geography, such as a village or suburb, or by shared interest or identity.",
+              "Urbanisation moves people to towns, which can bring overcrowding, poor water and sanitation, informal work and weaker family support.",
+              "Migration and labour movement spread infection between places and separate families, which affects adherence and follow-up.",
+              "Social change includes changes in family structure, education, employment, technology and health behaviour.",
+              "Community participation is a core principle of primary health care: people help plan, deliver and monitor their own services.",
+              "The referral system links village health workers and clinics to district and provincial hospitals, and its strength decides whether care arrives in time."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Sociology: community and social change",
+            "answer_frame": [
+              "Define the community. Name the social change. Then state the effect on health and on services."
+            ],
+            "exam_traps": [
+              "A community is not only a place; it can be a shared identity.",
+              "Urbanisation can raise income while worsening crowding and sanitation."
+            ]
+          },
+          "questions": [
+            {
+              "id": "so-community-1",
+              "stem": "Movement of people from rural areas to towns is called",
+              "options": ["Migration between countries only", "Urbanisation", "Socialisation", "Stratification"],
+              "answer": 1,
+              "why": "Urbanisation is the growth of town populations as people move in from rural areas.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: community and social change",
+              "reviewed": false
+            },
+            {
+              "id": "so-community-2",
+              "stem": "Which is a principle of primary health care?",
+              "options": ["Hospital-only care", "Community participation", "Central control without local input", "Free care for the rich"],
+              "answer": 1,
+              "why": "Primary health care requires people to take part in planning and running their services.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: community and social change",
+              "reviewed": false
+            },
+            {
+              "id": "so-community-3",
+              "stem": "Overcrowding in towns most directly increases the risk of",
+              "options": ["Sickle cell disease", "Tuberculosis spread", "Down syndrome", "Haemophilia"],
+              "answer": 1,
+              "why": "Tuberculosis spreads easily in crowded, poorly ventilated conditions.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: community and social change",
+              "reviewed": false
+            },
+            {
+              "id": "so-community-4",
+              "stem": "A community is best defined as",
+              "options": ["Only people living in one street", "A group sharing a place, interest or identity", "Only people who attend a clinic", "Only relatives"],
+              "answer": 1,
+              "why": "Communities can be based on place, interest or identity.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: community and social change",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "so-illness",
+          "title": "The sick role, stigma and care-seeking",
+          "weight": 3,
+          "group": "Sociology",
+          "notes": {
+            "summary": "Society has expectations about how sick people should behave, and about what a diagnosis means. Those expectations decide how quickly someone seeks care and whether they stay in it.",
+            "key_points": [
+              "Parsons described the sick role. The sick person is exempt from normal duties, is not blamed for the illness, must want to get well and must seek competent help and follow it.",
+              "Stigma is a mark that lowers a person's standing and leads to rejection. It is strong around HIV, tuberculosis, mental illness and sexually transmitted infections.",
+              "Goffman described stigma as spoiled identity. Labelling a person by their condition, for example calling someone a TB case, reinforces it.",
+              "Stigma delays care-seeking, drives concealment and reduces adherence, because being seen at a clinic can reveal the diagnosis.",
+              "Care-seeking also depends on cost, distance, waiting time, staff attitude, previous experience and family decision-making.",
+              "The nursing response is confidential, respectful, non-judgemental care, and support that protects privacy, such as separate queues and counselling."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Sociology: illness behaviour",
+            "answer_frame": [
+              "Name the concept. Describe its effect on behaviour. Then state the nursing action that limits harm."
+            ],
+            "exam_traps": [
+              "The sick role expects the person to want to recover and to cooperate with treatment.",
+              "Stigma is a social process, not a personal weakness of the patient."
+            ]
+          },
+          "questions": [
+            {
+              "id": "so-illness-1",
+              "stem": "According to Parsons, a person in the sick role is expected to",
+              "options": ["Hide the illness", "Seek competent help and cooperate", "Continue all duties", "Avoid treatment"],
+              "answer": 1,
+              "why": "The sick role carries an obligation to want to get well and to seek and follow competent help.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: illness behaviour",
+              "reviewed": false
+            },
+            {
+              "id": "so-illness-2",
+              "stem": "The main effect of stigma on tuberculosis control is",
+              "options": ["Faster diagnosis", "Delayed care-seeking and concealment", "Better adherence", "Fewer clinic visits only"],
+              "answer": 1,
+              "why": "Fear of being identified keeps people away from testing and treatment.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: illness behaviour",
+              "reviewed": false
+            },
+            {
+              "id": "so-illness-3",
+              "stem": "The sociologist associated with the idea of spoiled identity is",
+              "options": ["Parsons", "Goffman", "Durkheim", "Marx"],
+              "answer": 1,
+              "why": "Goffman wrote about stigma as a spoiled identity.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: illness behaviour",
+              "reviewed": false
+            },
+            {
+              "id": "so-illness-4",
+              "stem": "Which action best reduces clinic-related stigma?",
+              "options": ["Calling patients by diagnosis", "Protecting privacy and treating patients respectfully", "Discussing cases in public areas", "Displaying test results openly"],
+              "answer": 1,
+              "why": "Confidentiality and respectful, non-judgemental care reduce the fear that keeps people away.",
+              "source": "MoHCC RGN Teaching Guide 2023, Sociology: illness behaviour",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "firstaid",
+      "title": "First Aid and Emergency Preparedness",
+      "append": true,
+      "topics": [
+        {
+          "id": "fa-bandage",
+          "title": "Bandaging and dressings",
+          "weight": 4,
+          "group": "First Aid",
+          "notes": {
+            "summary": "A dressing covers a wound and a bandage holds the dressing in place. Both must control bleeding and protect the wound without cutting off the circulation.",
+            "key_points": [
+              "A dressing is the pad that lies on the wound. A bandage is the material that secures it. They are not the same thing.",
+              "Common bandages are roller bandages, triangular bandages used as a sling, and tubular bandages.",
+              "The bandage should be firm enough to hold the dressing and stop bleeding, but not tight enough to stop circulation.",
+              "Check the circulation after bandaging: colour, warmth, sensation, movement, pulse and capillary refill below the bandage.",
+              "If blood soaks through, do not remove the dressing. Add another dressing on top and press again, because removing it disturbs the clot.",
+              "For burns, cover with cling film or a clean non-fluffy dressing. Do not apply ice, butter or toothpaste, and do not burst blisters."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, First Aid: bandaging; EDLIZ 2025 first aid section",
+            "answer_frame": [
+              "Name the material. State its purpose. Then state the check that proves the bandage is safe."
+            ],
+            "exam_traps": [
+              "Never remove a soaked dressing; add another on top.",
+              "Pale, cold, numb fingers below a bandage mean it is too tight, not that it is working well."
+            ]
+          },
+          "questions": [
+            {
+              "id": "fa-bandage-1",
+              "stem": "After bandaging a forearm, which finding shows the bandage is too tight?",
+              "options": ["Warm pink fingers", "Pale cold numb fingers", "A dry dressing", "A neat bandage"],
+              "answer": 1,
+              "why": "Pale, cold and numb fingers mean the circulation is being cut off, so the bandage must be loosened.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: bandaging",
+              "reviewed": false
+            },
+            {
+              "id": "fa-bandage-2",
+              "stem": "Blood has soaked through a dressing on a limb wound. The correct action is to",
+              "options": ["Remove it and clean the wound", "Add another dressing on top and press", "Wash the wound with water", "Leave it completely alone"],
+              "answer": 1,
+              "why": "Adding on top preserves the forming clot. Removing the dressing disturbs it and restarts bleeding.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: bandaging",
+              "reviewed": false
+            },
+            {
+              "id": "fa-bandage-3",
+              "stem": "A triangular bandage is most often used to",
+              "options": ["Cover a large burn", "Support the arm as a sling", "Bandage a finger", "Secure a spinal board"],
+              "answer": 1,
+              "why": "Folded into a sling, a triangular bandage supports an injured arm against the body.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: bandaging",
+              "reviewed": false
+            },
+            {
+              "id": "fa-bandage-4",
+              "stem": "The difference between a dressing and a bandage is that",
+              "options": ["They are the same", "The dressing covers the wound and the bandage holds it in place", "The bandage covers the wound and the dressing secures it", "Only dressings stop bleeding"],
+              "answer": 1,
+              "why": "The dressing is the pad on the wound; the bandage secures it.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: bandaging",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "fa-move",
+          "title": "Moving and transporting a casualty",
+          "weight": 3,
+          "group": "First Aid",
+          "notes": {
+            "summary": "Most casualties should not be moved. Moving is only justified when staying would be more dangerous than moving, and it must protect the spine.",
+            "key_points": [
+              "The first action at any scene is to check for danger to yourself, the casualty and bystanders.",
+              "Do not move a casualty unless there is continuing danger, such as fire or traffic, or the casualty must be moved to give effective CPR or to reach hospital.",
+              "A casualty who is breathing but unconscious should be placed in the recovery position to keep the airway open.",
+              "If a spinal injury is possible, keep the head, neck and trunk in line. The log roll is used to turn the casualty while keeping the spine aligned.",
+              "Carries include the two-handed seat, the four-handed seat, the human crutch and the stretcher. A hoist or stretcher is safer than a single rescuer lift.",
+              "When lifting, keep the casualty close, bend the knees, keep the back straight and move on command with your partner."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, First Aid: casualty handling",
+            "answer_frame": [
+              "State the danger check first. Say whether movement is justified. Then name the technique and the protection it gives."
+            ],
+            "exam_traps": [
+              "An unconscious but breathing casualty is placed in the recovery position, not sat up.",
+              "A suspected spinal injury does not forbid all movement; it requires aligned movement when movement is essential."
+            ]
+          },
+          "questions": [
+            {
+              "id": "fa-move-1",
+              "stem": "The first thing to do on reaching an accident scene is to",
+              "options": ["Move the casualty", "Check for danger to yourself and others", "Give water", "Take a photograph"],
+              "answer": 1,
+              "why": "A rescuer who becomes a casualty helps no one, so danger is assessed first.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: casualty handling",
+              "reviewed": false
+            },
+            {
+              "id": "fa-move-2",
+              "stem": "A casualty is unconscious but breathing normally and there is no danger. You should",
+              "options": ["Sit them upright", "Place them in the recovery position", "Leave them on their back", "Give them fluids"],
+              "answer": 1,
+              "why": "The recovery position keeps the airway open and allows fluid to drain.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: casualty handling",
+              "reviewed": false
+            },
+            {
+              "id": "fa-move-3",
+              "stem": "To turn a casualty with a suspected spinal injury, use",
+              "options": ["A single-rescuer shoulder pull", "A log roll with the head and trunk kept in line", "The fireman's lift", "A wrist pull"],
+              "answer": 1,
+              "why": "The log roll turns the whole body as one unit, keeping the spine aligned.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: casualty handling",
+              "reviewed": false
+            },
+            {
+              "id": "fa-move-4",
+              "stem": "Moving a casualty is justified when",
+              "options": ["Always, to reach hospital quickly", "Only when staying is more dangerous or movement is needed for CPR or access", "When the casualty asks", "When relatives insist"],
+              "answer": 1,
+              "why": "Movement can worsen injury, so it is reserved for danger, CPR or essential access.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: casualty handling",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "fa-hiv",
+          "title": "HIV and infection risk in first aid",
+          "weight": 4,
+          "group": "First Aid",
+          "notes": {
+            "summary": "First aid carries a real risk of blood exposure. Standard precautions and prompt action after an exposure protect both the rescuer and the casualty.",
+            "key_points": [
+              "Standard precautions apply to every casualty, because you cannot tell who is infected. Treat all blood and body fluids as potentially infectious.",
+              "Use gloves if available. If not, use any clean barrier such as a plastic bag. Avoid contact between broken skin and blood.",
+              "After a needlestick or splash to broken skin or eyes, wash immediately with soap and running water, do not scrub, and report to the nearest health facility at once.",
+              "Post-exposure prophylaxis should start as soon as possible, ideally within hours, and no later than 72 hours after exposure. It is taken for 28 days.",
+              "HIV testing and counselling are offered after exposure, with confidentiality. Consent is required for testing.",
+              "Resuscitation should never be refused because of HIV status. Use a barrier device for rescue breaths and continue."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, First Aid: HIV; EDLIZ 2025 HIV section",
+            "answer_frame": [
+              "State the precaution. Describe the immediate action after exposure. Give the timing of prophylaxis and its duration."
+            ],
+            "exam_traps": [
+              "Prophylaxis after 72 hours is not started as routine post-exposure prophylaxis.",
+              "The course is 28 days, not 7 or 14."
+            ]
+          },
+          "questions": [
+            {
+              "id": "fa-hiv-1",
+              "stem": "Post-exposure prophylaxis for HIV should be started",
+              "options": ["Only after a positive test at six weeks", "As soon as possible and within 72 hours", "After one week", "Only if the source is known positive"],
+              "answer": 1,
+              "why": "Prophylaxis is most effective when started immediately and is considered up to 72 hours after exposure.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: HIV; EDLIZ 2025 HIV section",
+              "reviewed": false
+            },
+            {
+              "id": "fa-hiv-2",
+              "stem": "A full course of HIV post-exposure prophylaxis lasts",
+              "options": ["7 days", "14 days", "28 days", "6 months"],
+              "answer": 2,
+              "why": "The standard course is 28 days.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: HIV; EDLIZ 2025 HIV section",
+              "reviewed": false
+            },
+            {
+              "id": "fa-hiv-3",
+              "stem": "After a needlestick injury the first action is to",
+              "options": ["Squeeze the site hard and cover it", "Wash with soap and running water and report at once", "Wait for symptoms", "Apply a tight tourniquet"],
+              "answer": 1,
+              "why": "Washing removes contamination and urgent reporting allows assessment and prophylaxis.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: HIV; EDLIZ 2025 HIV section",
+              "reviewed": false
+            },
+            {
+              "id": "fa-hiv-4",
+              "stem": "Standard precautions in first aid mean",
+              "options": ["Gloves only for known HIV patients", "Treating all blood and body fluids as potentially infectious", "Refusing to help infected casualties", "Wearing a mask only"],
+              "answer": 1,
+              "why": "Infection status is usually unknown, so precautions apply to everyone.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: HIV; EDLIZ 2025 HIV section",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "fa-otheracc",
+          "title": "Drowning, electrocution and heat illness",
+          "weight": 3,
+          "group": "First Aid",
+          "notes": {
+            "summary": "These emergencies each have a specific first action. Getting that first action right matters more than anything that follows.",
+            "key_points": [
+              "Drowning: reach, throw or use a boat rather than swimming in. Once the casualty is out, give five initial rescue breaths, then continue CPR if there is no normal breathing.",
+              "Electrocution: switch off the current at the mains or separate the casualty using a dry non-conductor before touching them.",
+              "Heat exhaustion causes heavy sweating, weakness, headache and nausea with a normal or slightly raised temperature. Move to shade, cool and give oral fluids if fully conscious.",
+              "Heat stroke is an emergency: hot dry skin, confusion, collapse and a temperature usually above 40 degrees Celsius. Cool actively and transfer urgently.",
+              "Cool a burn with cool running water for 20 minutes, then cover with cling film or a clean non-fluffy dressing. Do not use ice.",
+              "After any drowning or electrocution, arrange hospital assessment even if the casualty seems recovered, because complications can be delayed."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, First Aid: accidents; EDLIZ 2025 first aid section",
+            "answer_frame": [
+              "Name the emergency. State the first action that removes the danger. Then state the cooling, breathing or transfer step."
+            ],
+            "exam_traps": [
+              "Never touch a casualty who is still in contact with live current.",
+              "Heat stroke has hot dry skin with confusion; heat exhaustion has heavy sweating and an alert patient."
+            ]
+          },
+          "questions": [
+            {
+              "id": "fa-otheracc-1",
+              "stem": "The first action for a casualty still holding a live electrical wire is to",
+              "options": ["Pull them clear by the arm", "Switch off the current", "Start chest compressions", "Throw water on the wire"],
+              "answer": 1,
+              "why": "Touching the casualty while the current is on electrocutes the rescuer as well.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: accidents",
+              "reviewed": false
+            },
+            {
+              "id": "fa-otheracc-2",
+              "stem": "For a drowning casualty who is not breathing, rescue breathing begins with",
+              "options": ["Thirty chest compressions", "Five initial rescue breaths", "Abdominal thrusts", "Waiting for an ambulance"],
+              "answer": 1,
+              "why": "Drowning causes hypoxia first, so five initial rescue breaths are given before continuing CPR.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: accidents",
+              "reviewed": false
+            },
+            {
+              "id": "fa-otheracc-3",
+              "stem": "Hot dry skin with confusion and collapse suggests",
+              "options": ["Heat exhaustion", "Heat stroke", "Hypothermia", "Fever from malaria only"],
+              "answer": 1,
+              "why": "Heat stroke is marked by failure of sweating, altered consciousness and very high temperature, and is an emergency.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: accidents",
+              "reviewed": false
+            },
+            {
+              "id": "fa-otheracc-4",
+              "stem": "A fresh burn should be cooled with running water for",
+              "options": ["One minute", "Five minutes", "Twenty minutes", "One hour"],
+              "answer": 2,
+              "why": "Twenty minutes of cool running water limits the depth of the burn.",
+              "source": "MoHCC RGN Teaching Guide 2023, First Aid: accidents",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

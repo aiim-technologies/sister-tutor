@@ -1,0 +1,1168 @@
+{
+  "courses": [
+    {
+      "id": "biochem",
+      "title": "Biochemistry",
+      "topics": [
+        {
+          "id": "bc-water",
+          "title": "Water, electrolytes and body fluids",
+          "weight": 4,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "Water is the medium in which every body reaction happens. Total body water is about 60% of body weight in a healthy adult, split into two main compartments: two thirds inside cells and one third outside them.",
+            "key_points": [
+              "Total body water is about 60% of body weight in an adult, higher in infants and lower in older people and in obesity.",
+              "Intracellular fluid holds about two thirds of body water; extracellular fluid holds about one third, made up of interstitial fluid and plasma.",
+              "Sodium is the main extracellular cation and potassium is the main intracellular cation. This difference across the cell membrane is what makes nerve and muscle activity possible.",
+              "Water moves between compartments by osmosis, from the side with less solute to the side with more solute.",
+              "Sodium controls the volume of extracellular fluid; potassium controls the excitability of heart and muscle.",
+              "Losses happen through urine, faeces, sweat and insensible loss from skin and lungs. Fever and hot weather increase insensible loss."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: water and electrolytes",
+            "answer_frame": [
+              "State the compartments and their proportions. Name the dominant electrolyte in each. Explain osmosis. Link the electrolyte to its clinical effect."
+            ],
+            "exam_traps": [
+              "Sodium is the main extracellular cation, not the main intracellular one. Potassium is intracellular.",
+              "A low serum potassium is dangerous because of its effect on the heart, not because of a change in fluid volume."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-water-1",
+              "stem": "Which is the main cation of intracellular fluid?",
+              "options": ["Sodium", "Potassium", "Calcium", "Chloride"],
+              "answer": 1,
+              "why": "Potassium is the dominant intracellular cation; sodium is dominant outside the cell.",
+              "why_not": "Sodium is extracellular. Calcium is mostly in bone and is present in small amounts in both fluids. Chloride is an anion, not a cation.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: water and electrolytes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-water-2",
+              "stem": "About what proportion of body water is inside the cells?",
+              "options": ["One quarter", "One third", "Two thirds", "All of it"],
+              "answer": 2,
+              "why": "Intracellular fluid holds about two thirds of total body water.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: water and electrolytes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-water-3",
+              "stem": "Water moves across a cell membrane mainly by",
+              "options": ["Active transport", "Osmosis", "Filtration", "Pinocytosis"],
+              "answer": 1,
+              "why": "Osmosis is the movement of water from the side with less solute to the side with more solute.",
+              "why_not": "Active transport moves ions against a gradient and uses energy. Filtration depends on pressure. Pinocytosis takes in droplets, not the bulk movement of water.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: water and electrolytes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-water-4",
+              "stem": "Which electrolyte mainly determines the volume of extracellular fluid?",
+              "options": ["Potassium", "Sodium", "Magnesium", "Phosphate"],
+              "answer": 1,
+              "why": "Sodium holds water in the extracellular space, so sodium balance sets extracellular fluid volume.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: water and electrolytes",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bc-carb",
+          "title": "Carbohydrates and energy metabolism",
+          "weight": 4,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "Carbohydrates are the body's fastest source of energy. They are broken down to glucose, used for ATP, and stored as glycogen in liver and muscle.",
+            "key_points": [
+              "Monosaccharides are single sugars: glucose, fructose and galactose. Disaccharides are two sugars: sucrose (glucose + fructose), lactose (glucose + galactose) and maltose (glucose + glucose).",
+              "Polysaccharides are long chains: starch in plants, glycogen in animals, cellulose in plant fibre which humans cannot digest.",
+              "Glycolysis splits glucose to pyruvate in the cytoplasm and yields a small amount of ATP. With oxygen, pyruvate enters the mitochondrion and the citric acid cycle and electron transport chain yield far more ATP.",
+              "Without oxygen, pyruvate becomes lactate. This is anaerobic glycolysis, and it yields only a little ATP.",
+              "Glycogen in the liver is released as glucose to keep blood glucose steady between meals. Glycogen in muscle is used locally by that muscle.",
+              "Insulin lowers blood glucose. Glucagon and adrenaline raise it."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: carbohydrate metabolism",
+            "answer_frame": [
+              "Classify the sugar. Follow the pathway. Say where it happens. Link the hormone to the direction of blood glucose."
+            ],
+            "exam_traps": [
+              "Lactate is the end product when oxygen is lacking. Pyruvate is the end product of glycolysis when oxygen is present.",
+              "Liver glycogen serves the whole body; muscle glycogen serves only the muscle."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-carb-1",
+              "stem": "In the human body carbohydrate is stored as",
+              "options": ["Starch", "Glycogen", "Cellulose", "Lactose"],
+              "answer": 1,
+              "why": "Glycogen is the storage polysaccharide in liver and muscle.",
+              "why_not": "Starch is the plant store. Cellulose is plant fibre that humans cannot digest. Lactose is a disaccharide in milk.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: carbohydrate metabolism",
+              "reviewed": false
+            },
+            {
+              "id": "bc-carb-2",
+              "stem": "When oxygen is insufficient, glucose is converted mainly to",
+              "options": ["Lactate", "Glycogen", "Fatty acids", "Urea"],
+              "answer": 0,
+              "why": "Anaerobic glycolysis ends in lactate.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: carbohydrate metabolism",
+              "reviewed": false
+            },
+            {
+              "id": "bc-carb-3",
+              "stem": "Lactose is made of glucose plus",
+              "options": ["Fructose", "Galactose", "Maltose", "Sucrose"],
+              "answer": 1,
+              "why": "Lactose is glucose joined to galactose.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: carbohydrate metabolism",
+              "reviewed": false
+            },
+            {
+              "id": "bc-carb-4",
+              "stem": "Which hormone lowers blood glucose?",
+              "options": ["Glucagon", "Adrenaline", "Insulin", "Cortisol"],
+              "answer": 2,
+              "why": "Insulin moves glucose into cells and lowers blood glucose.",
+              "why_not": "Glucagon, adrenaline and cortisol all raise blood glucose.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: carbohydrate metabolism",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bc-protein",
+          "title": "Proteins, enzymes and plasma proteins",
+          "weight": 4,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "Proteins are chains of amino acids. They build tissue, act as enzymes and hormones, carry substances in blood and defend the body. Enzymes are proteins that speed up reactions without being used up.",
+            "key_points": [
+              "Amino acids join by peptide bonds. Essential amino acids must come from the diet; non-essential ones the body can make.",
+              "Enzymes are biological catalysts. They are specific, they work at an optimum temperature and pH, and they speed a reaction by lowering the activation energy.",
+              "Heat above the optimum denatures an enzyme: the shape of the active site changes and the enzyme stops working. This is irreversible.",
+              "Some enzymes need a cofactor, such as a metal ion, or a coenzyme, which is often derived from a vitamin.",
+              "Albumin is the most abundant plasma protein. It holds water in the capillaries by oncotic pressure, so low albumin causes oedema.",
+              "Globulins include antibodies. Fibrinogen is converted to fibrin in clotting. Protein breakdown produces urea, which the kidney excretes."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: proteins and enzymes",
+            "answer_frame": [
+              "Name the protein or enzyme. State its function. Say what happens when it fails or is denatured. Link to a clinical sign."
+            ],
+            "exam_traps": [
+              "An enzyme is not used up in the reaction it catalyses.",
+              "Low albumin shows as oedema, not as anaemia."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-protein-1",
+              "stem": "The enzyme that begins protein digestion in the stomach is",
+              "options": ["Trypsin", "Pepsin", "Amylase", "Lipase"],
+              "answer": 1,
+              "why": "Pepsin is the stomach protease and works in acid.",
+              "why_not": "Trypsin works in the small intestine. Amylase digests starch. Lipase digests fat.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: proteins and enzymes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-protein-2",
+              "stem": "Which plasma protein keeps fluid inside the capillaries?",
+              "options": ["Fibrinogen", "Albumin", "Globulin", "Haemoglobin"],
+              "answer": 1,
+              "why": "Albumin provides most of the plasma oncotic pressure, which holds water in the vessel.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: proteins and enzymes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-protein-3",
+              "stem": "Enzymes speed up reactions by",
+              "options": ["Raising body temperature", "Lowering activation energy", "Being used up", "Changing the products"],
+              "answer": 1,
+              "why": "An enzyme provides an easier route for the reaction, which lowers the activation energy.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: proteins and enzymes",
+              "reviewed": false
+            },
+            {
+              "id": "bc-protein-4",
+              "stem": "Boiling an enzyme stops it working because",
+              "options": ["It is diluted", "Its active site loses shape", "It becomes a coenzyme", "The substrate disappears"],
+              "answer": 1,
+              "why": "Heat denatures the protein, so the active site no longer fits the substrate.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: proteins and enzymes",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bc-lipid",
+          "title": "Lipids, membranes and lipoproteins",
+          "weight": 3,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "Lipids store energy, form every cell membrane and carry the fat-soluble vitamins. They travel in blood packed into lipoproteins because fat and water do not mix.",
+            "key_points": [
+              "Triglycerides are the main storage form of fat and the most concentrated source of energy.",
+              "Phospholipids have a water-loving head and a water-fearing tail. They form the double layer of every cell membrane.",
+              "Cholesterol stiffens and stabilises the membrane and is the starting material for steroid hormones, bile salts and vitamin D.",
+              "Lipoproteins carry fat in blood: chylomicrons carry absorbed dietary fat, VLDL and LDL carry fat to tissues, and HDL carries cholesterol back to the liver.",
+              "High LDL cholesterol is associated with atherosclerosis. HDL is protective.",
+              "In prolonged starvation fat is broken down and ketone bodies form, which the brain can use as fuel."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: lipids",
+            "answer_frame": [
+              "Name the lipid. State its role. Say how it travels. Link to a disease when asked."
+            ],
+            "exam_traps": [
+              "Cholesterol is not only harmful; it is needed for membranes, steroid hormones and bile salts.",
+              "LDL carries cholesterol to the tissues and is the one linked to plaque; HDL carries it away."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-lipid-1",
+              "stem": "The main storage form of fat in the body is",
+              "options": ["Cholesterol", "Triglyceride", "Phospholipid", "Ketone body"],
+              "answer": 1,
+              "why": "Triglycerides are the concentrated energy store in adipose tissue.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: lipids",
+              "reviewed": false
+            },
+            {
+              "id": "bc-lipid-2",
+              "stem": "The main lipid of the cell membrane bilayer is",
+              "options": ["Triglyceride", "Phospholipid", "Cholesterol ester", "Free fatty acid"],
+              "answer": 1,
+              "why": "Phospholipids form the bilayer because one end is attracted to water and the other repels it.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: lipids",
+              "reviewed": false
+            },
+            {
+              "id": "bc-lipid-3",
+              "stem": "Which lipoprotein is most strongly linked to atherosclerosis?",
+              "options": ["HDL", "LDL", "Chylomicron", "Albumin"],
+              "answer": 1,
+              "why": "LDL deposits cholesterol in artery walls and is linked to plaque formation.",
+              "why_not": "HDL carries cholesterol away from tissues and is protective. Chylomicrons carry dietary fat after a meal. Albumin is a protein, not a lipoprotein.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: lipids",
+              "reviewed": false
+            },
+            {
+              "id": "bc-lipid-4",
+              "stem": "Ketone bodies are produced mainly during",
+              "options": ["A heavy meal", "Prolonged starvation", "Immediately after exercise", "Sleep"],
+              "answer": 1,
+              "why": "When carbohydrate is scarce the body breaks down fat and forms ketones for the brain and other tissues.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: lipids",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bc-vitmin",
+          "title": "Vitamins, minerals and their deficiencies",
+          "weight": 4,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "Vitamins and minerals are needed in small amounts but cannot be made in sufficient quantity by the body, so they must come from food. Each deficiency has a recognisable picture.",
+            "key_points": [
+              "Fat-soluble vitamins are A, D, E and K. They are stored in the body, so deficiency takes time to appear and excess can be toxic.",
+              "Water-soluble vitamins are the B group and vitamin C. They are not stored in large amounts, so deficiency appears sooner.",
+              "Vitamin A deficiency causes night blindness and dry eyes. Vitamin D deficiency causes rickets in children and osteomalacia in adults.",
+              "Vitamin K is needed for clotting factors. Vitamin C is needed for collagen, so deficiency causes scurvy with bleeding gums and poor wound healing.",
+              "Thiamine (B1) deficiency causes beriberi. Niacin (B3) deficiency causes pellagra with dermatitis, diarrhoea and dementia. Folate and B12 deficiency cause anaemia.",
+              "Iron deficiency causes a microcytic hypochromic anaemia. Iodine deficiency causes goitre. Calcium deficiency causes tetany and poor bone strength."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: vitamins and minerals",
+            "answer_frame": [
+              "Name the vitamin or mineral. State its function. Describe the deficiency picture. Name a food source."
+            ],
+            "exam_traps": [
+              "Vitamin K is about clotting, not about eyesight.",
+              "Iron deficiency gives small pale red cells; B12 and folate deficiency give large red cells."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-vitmin-1",
+              "stem": "Which vitamin is needed for blood clotting?",
+              "options": ["Vitamin A", "Vitamin C", "Vitamin K", "Vitamin D"],
+              "answer": 2,
+              "why": "Vitamin K is required for the synthesis of several clotting factors in the liver.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: vitamins and minerals",
+              "reviewed": false
+            },
+            {
+              "id": "bc-vitmin-2",
+              "stem": "Night blindness is caused by deficiency of",
+              "options": ["Vitamin A", "Vitamin B1", "Vitamin C", "Iron"],
+              "answer": 0,
+              "why": "Vitamin A forms rhodopsin in the retina, which is needed for vision in dim light.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: vitamins and minerals",
+              "reviewed": false
+            },
+            {
+              "id": "bc-vitmin-3",
+              "stem": "Bleeding gums and poor wound healing suggest deficiency of",
+              "options": ["Vitamin D", "Vitamin C", "Vitamin K", "Calcium"],
+              "answer": 1,
+              "why": "Vitamin C is needed for collagen, so deficiency causes scurvy.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: vitamins and minerals",
+              "reviewed": false
+            },
+            {
+              "id": "bc-vitmin-4",
+              "stem": "Iron deficiency anaemia is described as",
+              "options": ["Macrocytic", "Microcytic hypochromic", "Normocytic with reticulocytosis", "Pancytopenia"],
+              "answer": 1,
+              "why": "Without iron the red cells are made small and pale.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: vitamins and minerals",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bc-acidbase",
+          "title": "Acid-base balance and buffers",
+          "weight": 3,
+          "group": "Biochemistry",
+          "notes": {
+            "summary": "The body keeps blood pH between 7.35 and 7.45. Lungs remove carbon dioxide and the kidneys deal with fixed acid, while buffer systems absorb sudden changes.",
+            "key_points": [
+              "Normal arterial pH is 7.35 to 7.45. Below 7.35 is acidaemia and above 7.45 is alkalaemia.",
+              "The bicarbonate buffer system is the main buffer of extracellular fluid: carbon dioxide and water form carbonic acid, which is in balance with bicarbonate.",
+              "Carbon dioxide is the volatile acid. The lungs remove it, so breathing controls the respiratory side of acid-base balance.",
+              "Fixed acids come from metabolism. The kidney excretes hydrogen ions and reabsorbs bicarbonate.",
+              "Hyperventilation blows off carbon dioxide and causes respiratory alkalosis. Slow shallow breathing causes respiratory acidosis.",
+              "Metabolic acidosis produces deep rapid breathing, Kussmaul breathing, as the lungs try to remove carbon dioxide. Compensation is never complete on its own."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: acid-base balance",
+            "answer_frame": [
+              "Give the normal range. Say whether the problem starts with breathing or with bicarbonate. Then describe the compensation."
+            ],
+            "exam_traps": [
+              "Breathing faster lowers carbon dioxide and makes the blood more alkaline, not more acid.",
+              "Kussmaul breathing is a sign of metabolic acidosis, even though it looks like overbreathing."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bc-acidbase-1",
+              "stem": "The normal range for arterial blood pH is",
+              "options": ["7.25 to 7.35", "7.35 to 7.45", "7.45 to 7.55", "7.00 to 7.20"],
+              "answer": 1,
+              "why": "Normal arterial pH is 7.35 to 7.45.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: acid-base balance",
+              "reviewed": false
+            },
+            {
+              "id": "bc-acidbase-2",
+              "stem": "The main buffer of extracellular fluid is",
+              "options": ["Phosphate", "Bicarbonate", "Haemoglobin", "Protein"],
+              "answer": 1,
+              "why": "The bicarbonate system is the main extracellular buffer.",
+              "why_not": "Phosphate is a buffer but mainly intracellular and renal. Haemoglobin is an important intracellular buffer in red cells. Proteins buffer, but bicarbonate is the main extracellular one.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: acid-base balance",
+              "reviewed": false
+            },
+            {
+              "id": "bc-acidbase-3",
+              "stem": "A patient breathing very fast for an hour is likely to develop",
+              "options": ["Respiratory acidosis", "Respiratory alkalosis", "Metabolic acidosis", "No change"],
+              "answer": 1,
+              "why": "Fast breathing removes carbon dioxide, so the blood becomes alkaline.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: acid-base balance",
+              "reviewed": false
+            },
+            {
+              "id": "bc-acidbase-4",
+              "stem": "Deep rapid breathing in a patient with diabetic ketoacidosis is",
+              "options": ["Compensation for metabolic acidosis", "A sign of alkalosis", "Cheyne-Stokes breathing", "Normal for sleep"],
+              "answer": 0,
+              "why": "The lungs blow off carbon dioxide to counter the metabolic acidosis. This is Kussmaul breathing.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biochemistry: acid-base balance",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophys",
+      "title": "Biophysics",
+      "topics": [
+        {
+          "id": "bp-units",
+          "title": "Measurement, units and the body",
+          "weight": 3,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "Nursing depends on measurement. Biophysics applies the units and instruments of physics to the body so that observations are correct and comparable.",
+            "key_points": [
+              "The SI system is used for scientific measurement: metre for length, kilogram for mass, second for time, kelvin for temperature and mole for amount of substance.",
+              "Derived units come from the base units: newton for force, pascal for pressure, joule for energy, watt for power, ampere for current.",
+              "Clinical pressure is usually reported in millimetres of mercury, as in blood pressure. Clinical temperature is reported in degrees Celsius.",
+              "Accuracy is how close a reading is to the true value. Precision is how close repeated readings are to each other.",
+              "Read a scale at eye level to avoid parallax error. Record the unit every time.",
+              "Normal oral temperature is about 36.5 to 37.5 degrees Celsius. Normal adult pulse is 60 to 100 per minute."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: measurement",
+            "answer_frame": [
+              "Name the quantity. Give the unit. State the instrument. Then state the normal range if asked."
+            ],
+            "exam_traps": [
+              "Blood pressure is recorded in millimetres of mercury, not in pascals, in everyday practice.",
+              "A precise reading can still be inaccurate if the instrument is faulty."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-units-1",
+              "stem": "Blood pressure is normally recorded in",
+              "options": ["Pascals", "Millimetres of mercury", "Newtons", "Joules"],
+              "answer": 1,
+              "why": "Clinical blood pressure is recorded in millimetres of mercury.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: measurement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-units-2",
+              "stem": "The SI unit of force is the",
+              "options": ["Newton", "Joule", "Watt", "Pascal"],
+              "answer": 0,
+              "why": "Force is measured in newtons.",
+              "why_not": "The joule is energy, the watt is power and the pascal is pressure.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: measurement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-units-3",
+              "stem": "A thermometer read from an angle gives a wrong value because of",
+              "options": ["Parallax error", "Zero error", "Friction", "Radiation"],
+              "answer": 0,
+              "why": "Parallax error happens when the scale is not viewed straight on.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: measurement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-units-4",
+              "stem": "Repeated readings that agree closely with each other but are all far from the true value are",
+              "options": ["Accurate and precise", "Precise but not accurate", "Accurate but not precise", "Neither precise nor accurate"],
+              "answer": 1,
+              "why": "Agreement between readings is precision. Closeness to the true value is accuracy, so this instrument is precise but wrongly calibrated.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: measurement",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bp-force",
+          "title": "Force, levers and safe moving of patients",
+          "weight": 3,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "The body is a system of levers moved by muscles. Understanding force, gravity and friction explains both how the body moves and how to move a patient without injuring yourself.",
+            "key_points": [
+              "Force is a push or a pull measured in newtons. Gravity pulls the body downwards through its centre of gravity.",
+              "In a standing adult the centre of gravity lies roughly at the level of the second sacral vertebra.",
+              "A lever has a fulcrum, a load and an effort. First class levers have the fulcrum between effort and load, second class have the load in the middle, and third class have the effort in the middle.",
+              "The elbow is a third class lever: the joint is the fulcrum, the biceps provides the effort and the hand holds the load. This arrangement gives speed rather than force.",
+              "Friction opposes movement. Sliding sheets, hoists and smooth surfaces reduce friction and protect the nurse's back.",
+              "When lifting, keep the load close, bend the knees, keep the back straight and do not twist."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: force and movement",
+            "answer_frame": [
+              "Identify the lever class. Name fulcrum, effort and load. Then state the safe handling principle."
+            ],
+            "exam_traps": [
+              "The elbow is a third class lever, not a first class one.",
+              "Keeping the load close to the body reduces the strain on the back even when the weight is unchanged."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-force-1",
+              "stem": "The elbow joint is an example of which class of lever?",
+              "options": ["First", "Second", "Third", "None"],
+              "answer": 2,
+              "why": "The effort from the biceps acts between the fulcrum at the joint and the load in the hand, which makes it third class.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: force and movement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-force-2",
+              "stem": "Which action reduces friction when moving a patient up the bed?",
+              "options": ["Pulling by the arms", "Using a sliding sheet", "Lifting alone", "Twisting the trunk"],
+              "answer": 1,
+              "why": "A sliding sheet lowers friction so less force is needed.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: force and movement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-force-3",
+              "stem": "In a standing adult the centre of gravity is roughly at the level of the",
+              "options": ["Chest", "Second sacral vertebra", "Knees", "Head"],
+              "answer": 1,
+              "why": "The centre of gravity lies in the pelvis, near the second sacral vertebra.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: force and movement",
+              "reviewed": false
+            },
+            {
+              "id": "bp-force-4",
+              "stem": "The safest way to lift a heavy object is to",
+              "options": ["Bend at the waist and twist", "Hold it away from the body", "Bend the knees and keep it close", "Lift quickly with straight legs"],
+              "answer": 2,
+              "why": "Bending the knees uses leg muscles and keeping the load close reduces the moment on the spine.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: force and movement",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bp-pressure",
+          "title": "Pressure, fluids and blood flow",
+          "weight": 4,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "Pressure is force spread over an area. It explains blood pressure, how an infusion runs, why a small needle hurts less and why a narrowed artery reduces flow so much.",
+            "key_points": [
+              "Pressure equals force divided by area. The same force on a smaller area gives a higher pressure.",
+              "Hydrostatic pressure is the pressure produced by the weight of a column of fluid. The height of an infusion bag above the patient sets the driving pressure.",
+              "Blood flows from high pressure to low pressure. The heart creates the pressure gradient.",
+              "Flow through a tube is very sensitive to the radius: halving the radius reduces flow about sixteen fold. This is why a small narrowing of an artery matters so much.",
+              "Viscosity also slows flow. Thick blood, as in severe dehydration or polycythaemia, flows less easily.",
+              "Blood pressure is measured with a sphygmomanometer. The cuff must be the right size and at the level of the heart."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: pressure and fluids",
+            "answer_frame": [
+              "Define pressure. Name the driving force. Then link the physical factor to the clinical situation."
+            ],
+            "exam_traps": [
+              "Raising an infusion bag increases flow by raising hydrostatic pressure, not by widening the cannula.",
+              "A cuff that is too small reads falsely high."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-pressure-1",
+              "stem": "Pressure is defined as",
+              "options": ["Force multiplied by area", "Force divided by area", "Mass divided by volume", "Work done per second"],
+              "answer": 1,
+              "why": "Pressure is force per unit area.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: pressure and fluids",
+              "reviewed": false
+            },
+            {
+              "id": "bp-pressure-2",
+              "stem": "An intravenous infusion runs because of",
+              "options": ["The patient's heartbeat", "Hydrostatic pressure from the height of the bag", "Osmosis", "Active transport"],
+              "answer": 1,
+              "why": "The column of fluid above the cannula creates the pressure that drives the infusion.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: pressure and fluids",
+              "reviewed": false
+            },
+            {
+              "id": "bp-pressure-3",
+              "stem": "Blood flow through a vessel is most affected by a change in",
+              "options": ["Vessel length", "Vessel radius", "Blood colour", "Heart rate alone"],
+              "answer": 1,
+              "why": "Flow varies with the fourth power of the radius, so a small change in radius has a very large effect.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: pressure and fluids",
+              "reviewed": false
+            },
+            {
+              "id": "bp-pressure-4",
+              "stem": "A blood pressure cuff that is too small for the arm will tend to read",
+              "options": ["Falsely low", "Falsely high", "Correctly", "Zero"],
+              "answer": 1,
+              "why": "A small cuff needs more pressure to compress the artery, so the reading is falsely high.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: pressure and fluids",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bp-heat",
+          "title": "Heat, temperature and the body",
+          "weight": 3,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "The body balances heat gained against heat lost. Heat moves by conduction, convection, radiation and evaporation, and each route matters in nursing care.",
+            "key_points": [
+              "Heat always moves from a hotter object to a cooler one. It stops moving when both are at the same temperature.",
+              "Conduction is heat transfer by direct contact, as with a hot water bottle or a cold compress.",
+              "Convection is heat carried by moving air or water, as with a fan or a draught.",
+              "Radiation is heat lost as infrared waves, which is how most heat leaves the uncovered body.",
+              "Evaporation of sweat removes a large amount of heat. It works poorly in humid air, which is why humid heat is more dangerous.",
+              "Normal core temperature is about 37 degrees Celsius. The hypothalamus is the control centre. Shivering generates heat and sweating loses it."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: heat",
+            "answer_frame": [
+              "Name the method of transfer. State the direction of heat flow. Then link it to the nursing action."
+            ],
+            "exam_traps": [
+              "A hot water bottle works by conduction, not radiation.",
+              "Sweating only cools when the sweat evaporates."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-heat-1",
+              "stem": "Sweating cools the body mainly by",
+              "options": ["Conduction", "Convection", "Evaporation", "Radiation"],
+              "answer": 2,
+              "why": "Evaporating sweat takes latent heat from the skin.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: heat",
+              "reviewed": false
+            },
+            {
+              "id": "bp-heat-2",
+              "stem": "A hot water bottle warms a patient mainly by",
+              "options": ["Radiation", "Conduction", "Evaporation", "Convection"],
+              "answer": 1,
+              "why": "Heat passes by direct contact between the bottle and the skin surface.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: heat",
+              "reviewed": false
+            },
+            {
+              "id": "bp-heat-3",
+              "stem": "Heat always flows from",
+              "options": ["Cold to hot", "Hot to cold", "Either direction equally", "Only in solids"],
+              "answer": 1,
+              "why": "The second law of thermodynamics means heat moves from the hotter body to the cooler one.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: heat",
+              "reviewed": false
+            },
+            {
+              "id": "bp-heat-4",
+              "stem": "Which part of the brain controls body temperature?",
+              "options": ["Cerebellum", "Medulla", "Hypothalamus", "Pituitary"],
+              "answer": 2,
+              "why": "The hypothalamus acts as the body's thermostat.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: heat",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bp-elec",
+          "title": "Electricity in the body and electrical safety",
+          "weight": 3,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "Nerves and muscles work by electrical signals. The same physics explains the ECG, the defibrillator and the danger of faulty equipment near a patient.",
+            "key_points": [
+              "Cells maintain a voltage difference across the membrane, called the membrane potential. Nerve impulses are rapid changes in this potential.",
+              "The electrocardiograph records the electrical activity of the heart from the body surface. It does not measure the pumping action directly.",
+              "A defibrillator delivers a controlled electric shock to stop chaotic ventricular activity, mainly ventricular fibrillation and pulseless ventricular tachycardia.",
+              "Current is measured in amperes. Very small currents through the heart can be fatal, especially if they pass through a catheter or pacing wire.",
+              "Electrical safety depends on earthing, insulation and regular checking of equipment. Water greatly increases the risk of shock.",
+              "Never touch a person who is still in contact with a live electrical source. Switch off the current at the mains first."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: electricity",
+            "answer_frame": [
+              "Name the electrical event or device. State what it measures or does. Then state the safety rule."
+            ],
+            "exam_traps": [
+              "An ECG shows electrical activity, not the strength of the heart's contraction.",
+              "The first action at an electrocution is to switch off the supply, not to grab the casualty."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-elec-1",
+              "stem": "An electrocardiogram records",
+              "options": ["The pumping force of the heart", "The electrical activity of the heart", "Blood pressure", "Oxygen saturation"],
+              "answer": 1,
+              "why": "The ECG records electrical activity from the body surface.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: electricity",
+              "reviewed": false
+            },
+            {
+              "id": "bp-elec-2",
+              "stem": "A defibrillator is used to",
+              "options": ["Restart a stopped heart in asystole", "Correct ventricular fibrillation", "Lower blood pressure", "Pace a slow rhythm"],
+              "answer": 1,
+              "why": "Defibrillation is for shockable rhythms, mainly ventricular fibrillation and pulseless ventricular tachycardia.",
+              "why_not": "Asystole is not shockable. Pacing is done with a pacemaker. Defibrillation does not lower blood pressure.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: electricity",
+              "reviewed": false
+            },
+            {
+              "id": "bp-elec-3",
+              "stem": "The first action when a person is being electrocuted is to",
+              "options": ["Pull them away by the arm", "Switch off the current", "Start CPR immediately", "Pour water on the source"],
+              "answer": 1,
+              "why": "The supply must be switched off before anyone touches the casualty, otherwise the rescuer is also electrocuted.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: electricity",
+              "reviewed": false
+            },
+            {
+              "id": "bp-elec-4",
+              "stem": "Electric current is measured in",
+              "options": ["Volts", "Amperes", "Ohms", "Watts"],
+              "answer": 1,
+              "why": "Current is measured in amperes; volts measure potential difference and ohms measure resistance.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: electricity",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "bp-radiation",
+          "title": "Radiation, light and protection",
+          "weight": 2,
+          "group": "Biophysics",
+          "notes": {
+            "summary": "X-rays and other ionising radiation help diagnosis but damage dividing cells. Protection is built on time, distance and shielding, and the principle of keeping doses as low as reasonably achievable.",
+            "key_points": [
+              "Ionising radiation carries enough energy to remove electrons from atoms and can damage DNA. X-rays and gamma rays are ionising.",
+              "Non-ionising radiation includes visible light, infrared, radio waves and ultrasound. It does not ionise atoms, though it can still cause harm, as with strong ultraviolet or laser light.",
+              "The three protections are less time near the source, more distance from it and proper shielding such as a lead apron.",
+              "ALARA means as low as reasonably achievable and applies to every exposure.",
+              "The absorbed dose is measured in gray, and the equivalent dose in sieverts. The becquerel measures radioactivity, not dose.",
+              "Pregnant women and children need extra care. A patient should be asked about pregnancy before an abdominal X-ray."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Biophysics: radiation",
+            "answer_frame": [
+              "Say whether it is ionising. Name the unit if asked. Then state the protection principle."
+            ],
+            "exam_traps": [
+              "Ultrasound is not ionising radiation.",
+              "Distance protects far more effectively than a thin apron, because dose falls with the square of the distance."
+            ]
+          },
+          "questions": [
+            {
+              "id": "bp-radiation-1",
+              "stem": "Which of these is ionising radiation?",
+              "options": ["Ultrasound", "X-rays", "Visible light", "Radio waves"],
+              "answer": 1,
+              "why": "X-rays carry enough energy to ionise atoms.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: radiation",
+              "reviewed": false
+            },
+            {
+              "id": "bp-radiation-2",
+              "stem": "ALARA stands for",
+              "options": ["As long as reasonably allowed", "As low as reasonably achievable", "All levels are readily absorbed", "Alert level and radiation action"],
+              "answer": 1,
+              "why": "The principle is to keep every radiation dose as low as reasonably achievable.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: radiation",
+              "reviewed": false
+            },
+            {
+              "id": "bp-radiation-3",
+              "stem": "The absorbed dose of radiation is measured in",
+              "options": ["Becquerel", "Gray", "Sievert per hour only", "Curie"],
+              "answer": 1,
+              "why": "The gray is the unit of absorbed dose, in joules per kilogram.",
+              "why_not": "The becquerel measures activity, that is decays per second. The sievert measures equivalent dose. The curie is an older unit of activity.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: radiation",
+              "reviewed": false
+            },
+            {
+              "id": "bp-radiation-4",
+              "stem": "The most effective protection from a radiation source is",
+              "options": ["A thin apron at any distance", "Increasing distance from the source", "Working quickly in the same room", "Holding the patient still"],
+              "answer": 1,
+              "why": "Dose falls with the square of distance, so moving away is the strongest protection, supported by time and shielding.",
+              "source": "MoHCC RGN Teaching Guide 2023, Biophysics: radiation",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "psych",
+      "title": "Psychology",
+      "topics": [
+        {
+          "id": "ps-develop",
+          "title": "Growth and development across the lifespan",
+          "weight": 4,
+          "group": "Psychology",
+          "notes": {
+            "summary": "People change in predictable ways from birth to old age. Knowing the normal pattern lets a nurse recognise delay and give care that fits the person's stage.",
+            "key_points": [
+              "Piaget described cognitive development in four stages: sensorimotor from birth to about two years, preoperational from two to seven, concrete operational from seven to eleven, and formal operational from eleven upwards.",
+              "Erikson described psychosocial tasks across life. The first is trust versus mistrust in infancy. Adolescence is identity versus role confusion. Adulthood moves through intimacy, generativity and finally integrity versus despair.",
+              "Bowlby described attachment: a baby needs a secure bond with a caregiver for later emotional health.",
+              "Development follows a pattern: head to toe, central to outer, simple to complex.",
+              "Milestones let a nurse judge whether a child is developing normally, for example sitting unsupported by about six to eight months and walking by about twelve to fifteen months.",
+              "Illness, poor nutrition and neglect can delay development, and delay should be recorded and referred."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: human development",
+            "answer_frame": [
+              "Name the theorist and the stage. Describe the task or milestone. Then say what the nurse does with that knowledge."
+            ],
+            "exam_traps": [
+              "Piaget's first stage is sensorimotor, not preoperational.",
+              "Erikson's adolescence task is identity, not intimacy. Intimacy belongs to young adulthood."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-develop-1",
+              "stem": "According to Piaget, a child from birth to about two years is in the",
+              "options": ["Sensorimotor stage", "Preoperational stage", "Concrete operational stage", "Formal operational stage"],
+              "answer": 0,
+              "why": "The sensorimotor stage runs from birth to about two years, when the child learns through senses and movement.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: human development",
+              "reviewed": false
+            },
+            {
+              "id": "ps-develop-2",
+              "stem": "Erikson's task for infancy is",
+              "options": ["Autonomy versus shame", "Trust versus mistrust", "Initiative versus guilt", "Identity versus role confusion"],
+              "answer": 1,
+              "why": "The infant's first psychosocial task is to develop trust in the caregiver.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: human development",
+              "reviewed": false
+            },
+            {
+              "id": "ps-develop-3",
+              "stem": "The theory of attachment is associated with",
+              "options": ["Pavlov", "Bowlby", "Skinner", "Freud"],
+              "answer": 1,
+              "why": "Bowlby developed attachment theory.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: human development",
+              "reviewed": false
+            },
+            {
+              "id": "ps-develop-4",
+              "stem": "Development proceeds from",
+              "options": ["Outer to central", "Head to toe", "Complex to simple", "Randomly"],
+              "answer": 1,
+              "why": "Development is cephalocaudal, that is from head to toe, and from central to outer.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: human development",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "ps-learning",
+          "title": "Learning, memory and motivation",
+          "weight": 3,
+          "group": "Psychology",
+          "notes": {
+            "summary": "Learning is a lasting change in behaviour that comes from experience. Memory stores what is learned, and motivation explains why a person acts as they do.",
+            "key_points": [
+              "Classical conditioning was described by Pavlov. A neutral stimulus paired with a natural one comes to produce the same response.",
+              "Operant conditioning was described by Skinner. Behaviour followed by a reward increases. Positive reinforcement adds something pleasant and negative reinforcement removes something unpleasant.",
+              "Punishment decreases behaviour. Extinction is the gradual loss of a learned response when it is no longer reinforced.",
+              "Bandura described observational learning: people learn by watching others, which is why a nurse's example matters.",
+              "Memory has short-term and long-term stores. Short-term memory holds about seven items for a short time and is easily disrupted by pain, anxiety or lack of sleep.",
+              "Maslow placed physiological needs at the base of the hierarchy, then safety, belonging, esteem and self-actualisation. Lower needs are met first."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: learning and motivation",
+            "answer_frame": [
+              "Name the theorist or the type of conditioning. Describe the mechanism. Then apply it to the patient situation."
+            ],
+            "exam_traps": [
+              "Negative reinforcement is not punishment. It strengthens behaviour by removing something unpleasant.",
+              "Maslow puts physiological needs before esteem."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-learning-1",
+              "stem": "Salivating at the sound of a bell in Pavlov's experiments is an example of",
+              "options": ["Operant conditioning", "Classical conditioning", "Observational learning", "Insight learning"],
+              "answer": 1,
+              "why": "A neutral stimulus came to produce a natural response, which is classical conditioning.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: learning and motivation",
+              "reviewed": false
+            },
+            {
+              "id": "ps-learning-2",
+              "stem": "Removing a patient's pain so that they cooperate with exercises is",
+              "options": ["Positive reinforcement", "Negative reinforcement", "Punishment", "Extinction"],
+              "answer": 1,
+              "why": "Something unpleasant is removed, which strengthens the behaviour.",
+              "why_not": "Positive reinforcement would add something pleasant. Punishment decreases behaviour. Extinction is withdrawal of reinforcement.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: learning and motivation",
+              "reviewed": false
+            },
+            {
+              "id": "ps-learning-3",
+              "stem": "At the base of Maslow's hierarchy are",
+              "options": ["Safety needs", "Physiological needs", "Esteem needs", "Belonging needs"],
+              "answer": 1,
+              "why": "Food, water, air, rest and warmth come first.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: learning and motivation",
+              "reviewed": false
+            },
+            {
+              "id": "ps-learning-4",
+              "stem": "Short-term memory typically holds about",
+              "options": ["Two items", "Seven items", "Twenty items", "Unlimited items"],
+              "answer": 1,
+              "why": "Short-term memory holds roughly seven items, plus or minus two, for a brief period.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: learning and motivation",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "ps-emotion",
+          "title": "Emotion, stress and coping",
+          "weight": 4,
+          "group": "Psychology",
+          "notes": {
+            "summary": "Emotion is a state of feeling with physical, mental and behavioural parts. Stress is the response to a demand the person feels unable to meet, and coping is what they do about it.",
+            "key_points": [
+              "The physical part of emotion includes heart rate, breathing, sweating and muscle tension. These are driven by the autonomic nervous system and adrenaline.",
+              "The fight or flight response prepares the body for action: pupils widen, heart rate and blood pressure rise, breathing deepens, digestion slows and glucose is released.",
+              "Selye described the general adaptation syndrome in three stages: alarm, resistance and exhaustion.",
+              "Coping may be problem-focused, which acts on the cause, or emotion-focused, which manages the feeling. Both can be helpful.",
+              "Defence mechanisms such as denial, rationalisation and projection protect the person from anxiety in the short term but can delay help.",
+              "Illness, admission, pain, cost and family worry are common stressors for patients. Reducing noise, explaining care and allowing visitors reduce stress."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: emotion and stress",
+            "answer_frame": [
+              "Name the stage or the coping style. Describe the physical signs. Then say what the nurse can do to reduce the stress."
+            ],
+            "exam_traps": [
+              "The exhaustion stage is the point of breakdown, not the peak of coping.",
+              "Emotion-focused coping is not a failure; it is a legitimate strategy."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-emotion-1",
+              "stem": "Selye's general adaptation syndrome has which three stages?",
+              "options": ["Alarm, resistance, exhaustion", "Denial, anger, acceptance", "Trust, autonomy, initiative", "Arousal, attention, recall"],
+              "answer": 0,
+              "why": "The stages are alarm, resistance and exhaustion.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: emotion and stress",
+              "reviewed": false
+            },
+            {
+              "id": "ps-emotion-2",
+              "stem": "Which hormone is central to the fight or flight response?",
+              "options": ["Insulin", "Adrenaline", "Thyroxine", "Aldosterone"],
+              "answer": 1,
+              "why": "Adrenaline from the adrenal medulla drives the immediate response.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: emotion and stress",
+              "reviewed": false
+            },
+            {
+              "id": "ps-emotion-3",
+              "stem": "Reassuring yourself that a bad result is probably wrong is an example of",
+              "options": ["Problem-focused coping", "Denial", "Seeking social support", "Relaxation"],
+              "answer": 1,
+              "why": "Refusing to accept unwelcome information is denial, a defence mechanism.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: emotion and stress",
+              "reviewed": false
+            },
+            {
+              "id": "ps-emotion-4",
+              "stem": "Which is a physical sign of acute stress?",
+              "options": ["Slow pulse", "Widened pupils", "Reduced blood pressure", "Slower breathing"],
+              "answer": 1,
+              "why": "Sympathetic stimulation widens the pupils, along with a faster pulse and higher blood pressure.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: emotion and stress",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "ps-personality",
+          "title": "Personality and behaviour",
+          "weight": 3,
+          "group": "Psychology",
+          "notes": {
+            "summary": "Personality is the stable pattern of thinking, feeling and behaving that makes a person recognisable. It shapes how a person reacts to illness and to care.",
+            "key_points": [
+              "Temperament is largely inborn. Personality develops through the interaction of temperament, upbringing, culture and experience.",
+              "Freud described three parts of the mind. The id seeks immediate pleasure, the superego carries rules and conscience, and the ego mediates between them and reality.",
+              "Freud's psychosexual stages are oral, anal, phallic, latency and genital. Fixation at a stage was said to shape adult character.",
+              "Trait theory describes personality as dimensions such as extraversion and neuroticism, and is the basis of most personality tests.",
+              "Type A behaviour is competitive, urgent and easily hostile, and is associated with heart disease risk. Type B is more relaxed.",
+              "An anxious or hostile patient is not being difficult. Behaviour is communication, and consistency and clear boundaries help."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: personality",
+            "answer_frame": [
+              "Name the theory. Define the part or trait. Then link it to the way the patient behaves in care."
+            ],
+            "exam_traps": [
+              "The id works on the pleasure principle; the ego works on reality.",
+              "Temperament is inborn while personality is shaped over time."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-personality-1",
+              "stem": "In Freud's theory, the part that mediates between the id and reality is the",
+              "options": ["Id", "Ego", "Superego", "Libido"],
+              "answer": 1,
+              "why": "The ego balances the demands of the id, the superego and the outside world.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: personality",
+              "reviewed": false
+            },
+            {
+              "id": "ps-personality-2",
+              "stem": "The id operates on the",
+              "options": ["Reality principle", "Pleasure principle", "Moral principle", "Social principle"],
+              "answer": 1,
+              "why": "The id seeks immediate satisfaction of wants and needs.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: personality",
+              "reviewed": false
+            },
+            {
+              "id": "ps-personality-3",
+              "stem": "Which is characteristic of Type A behaviour?",
+              "options": ["Patience and calm", "Time urgency and hostility", "Avoiding competition", "Slow speech"],
+              "answer": 1,
+              "why": "Type A behaviour is competitive, rushed and easily provoked.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: personality",
+              "reviewed": false
+            },
+            {
+              "id": "ps-personality-4",
+              "stem": "An inborn pattern of reaction that shapes later personality is called",
+              "options": ["Character", "Temperament", "Attitude", "Habit"],
+              "answer": 1,
+              "why": "Temperament is the biological basis on which personality develops.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: personality",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "ps-communication",
+          "title": "Communication, attitudes and adherence",
+          "weight": 4,
+          "group": "Psychology",
+          "notes": {
+            "summary": "Communication is the exchange of meaning. In care it is the main tool for assessment, consent, teaching and comfort, and it decides whether a patient follows advice.",
+            "key_points": [
+              "Communication has verbal and non-verbal parts. Tone, posture, eye contact and touch carry much of the meaning.",
+              "Open questions invite a full answer, as in asking a patient to describe their pain. Closed questions confirm a fact with yes or no.",
+              "Active listening means giving full attention, reflecting back and checking understanding rather than planning the next reply.",
+              "Empathy is understanding the other person's feeling and showing it. Sympathy is feeling sorry for them, which can distance the nurse.",
+              "Barriers include noise, jargon, hearing or sight loss, language, fear, pain and culture. Each has a remedy.",
+              "Adherence improves when the explanation is clear, the plan is agreed with the patient, the regimen is simple and the patient is followed up."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: communication",
+            "answer_frame": [
+              "Name the skill or barrier. Define it. Give the nursing action that follows."
+            ],
+            "exam_traps": [
+              "Empathy is not sympathy.",
+              "Open questions gather information; closed questions confirm it."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-communication-1",
+              "stem": "Which is an open question?",
+              "options": ["Do you have pain?", "Is the pain sharp?", "Tell me about the pain", "Did you sleep?"],
+              "answer": 2,
+              "why": "An open question invites the patient to explain in their own words.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: communication",
+              "reviewed": false
+            },
+            {
+              "id": "ps-communication-2",
+              "stem": "Empathy means",
+              "options": ["Feeling sorry for the patient", "Understanding the patient's feeling and showing it", "Agreeing with the patient", "Telling the patient not to worry"],
+              "answer": 1,
+              "why": "Empathy is understanding the other person's experience and communicating that understanding.",
+              "why_not": "Feeling sorry is sympathy. Agreeing is not required. Reassurance without understanding is not empathy.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: communication",
+              "reviewed": false
+            },
+            {
+              "id": "ps-communication-3",
+              "stem": "Which most improves adherence to a treatment plan?",
+              "options": ["Giving a long leaflet only", "Explaining clearly and agreeing the plan with the patient", "Using medical jargon", "Threatening the patient"],
+              "answer": 1,
+              "why": "Shared understanding and agreement raise adherence more than information alone.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: communication",
+              "reviewed": false
+            },
+            {
+              "id": "ps-communication-4",
+              "stem": "Which is a non-verbal part of communication?",
+              "options": ["The words chosen", "Eye contact and posture", "The reading level of a leaflet", "The language spoken"],
+              "answer": 1,
+              "why": "Body language, eye contact and posture carry meaning without words.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: communication",
+              "reviewed": false
+            }
+          ]
+        },
+        {
+          "id": "ps-mentalhealth",
+          "title": "Mental health, grief and crisis",
+          "weight": 4,
+          "group": "Psychology",
+          "notes": {
+            "summary": "Mental health is part of every patient's care. Loss and crisis are normal experiences, but they can also become illness, and the nurse must recognise when to act.",
+            "key_points": [
+              "Kubler-Ross described five responses to loss: denial, anger, bargaining, depression and acceptance. They are not a fixed sequence and people move between them.",
+              "Grief is a normal reaction to loss. It becomes a concern when it is prolonged or stops the person functioning.",
+              "Depression is more than sadness. Low mood, loss of interest, disturbed sleep and appetite, poor concentration and hopelessness lasting two weeks or more suggest it.",
+              "Anxiety becomes a disorder when worry is out of proportion, persistent and disabling, with physical signs such as palpitations and tremor.",
+              "Any talk of self-harm or suicide must be taken seriously: ask directly, stay with the person, remove means, and refer urgently. Asking does not plant the idea.",
+              "Mental illness carries heavy stigma, which delays care. Confidentiality, respectful language and involving family with consent reduce it."
+            ],
+            "source": "MoHCC RGN Teaching Guide 2023, Psychology: mental health",
+            "answer_frame": [
+              "Name the stage or condition. Describe the signs. Then state the immediate nursing action and the referral."
+            ],
+            "exam_traps": [
+              "The stages of grief are not a strict sequence that everyone follows.",
+              "Asking a patient about suicide does not increase risk; it opens the door to help."
+            ]
+          },
+          "questions": [
+            {
+              "id": "ps-mentalhealth-1",
+              "stem": "The first of Kubler-Ross's five responses to loss is",
+              "options": ["Anger", "Denial", "Bargaining", "Acceptance"],
+              "answer": 1,
+              "why": "Denial is described first, although people do not always follow the order.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: mental health",
+              "reviewed": false
+            },
+            {
+              "id": "ps-mentalhealth-2",
+              "stem": "Low mood and loss of interest lasting two weeks or more suggests",
+              "options": ["Normal grief only", "Depression", "Dementia", "Delirium"],
+              "answer": 1,
+              "why": "Persistent low mood with loss of interest and other features for two weeks or more suggests depression.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: mental health",
+              "reviewed": false
+            },
+            {
+              "id": "ps-mentalhealth-3",
+              "stem": "A patient says they want to die. The nurse should",
+              "options": ["Change the subject", "Ask directly about suicidal thoughts and keep the patient safe", "Tell them not to be silly", "Wait for the doctor next day"],
+              "answer": 1,
+              "why": "Direct questions allow honest disclosure. The immediate priorities are safety, removing means and urgent referral.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: mental health",
+              "reviewed": false
+            },
+            {
+              "id": "ps-mentalhealth-4",
+              "stem": "Stigma around mental illness most often causes",
+              "options": ["Earlier treatment", "Delayed care-seeking", "Better adherence", "Fewer relapses"],
+              "answer": 1,
+              "why": "Fear of being judged delays people from seeking help.",
+              "source": "MoHCC RGN Teaching Guide 2023, Psychology: mental health",
+              "reviewed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
