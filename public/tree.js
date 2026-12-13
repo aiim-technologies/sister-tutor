@@ -22,7 +22,6 @@
     'Nursing care and support': 1, 'Communication, rights and professional care': 1,
     'Community and professional practice': 1, 'Prevention and health promotion': 1
   };
-  var MAX_PER_CATEGORY = 5;
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -30,43 +29,24 @@
     });
   }
 
-  function leadingNumber(title) {
-    var m = /^\s*(\d+)\s*[.)]/.exec(String(title || ''));
-    return m ? Number(m[1]) : null;
-  }
-
-  // Split an ordered list of topics into "Part" categories of at most MAX_PER_CATEGORY, labelled by the
-  // guide's own section numbers when available ("Sections 1 to 5").
-  function chunkIntoParts(items) {
-    if (items.length <= MAX_PER_CATEGORY) {
-      return [{ name: items.length === 1 ? 'Course content' : 'Course content', items: items }];
-    }
-    var parts = [], size = Math.ceil(items.length / Math.ceil(items.length / MAX_PER_CATEGORY));
-    for (var i = 0; i < items.length; i += size) {
-      var slice = items.slice(i, i + size);
-      var a = leadingNumber(slice[0].title), b = leadingNumber(slice[slice.length - 1].title);
-      var label = (a != null && b != null)
-        ? (a === b ? 'Section ' + a : 'Sections ' + a + ' to ' + b)
-        : 'Part ' + (parts.length + 1);
-      parts.push({ name: label, items: slice });
-    }
-    return parts;
-  }
 
   function categoriesFor(courseItems, blockId) {
-    // Block I has meaningful curated groups already. Use them as-is, in first-seen order.
-    var hasSpecific = courseItems.some(function (t) { return t.group && !GENERIC_GROUPS[t.group]; });
-    if (blockId === 'year1-block1' || hasSpecific) {
-      var order = [], map = {};
-      courseItems.forEach(function (t) {
-        var g = t.group || 'Topics';
-        if (!map[g]) { map[g] = { name: g, items: [] }; order.push(g); }
-        map[g].items.push(t);
-      });
-      return order.map(function (g) { return map[g]; });
-    }
-    return chunkIntoParts(courseItems);
+    // Only use categories the curriculum actually provides. Block I carries curated groups.
+    // Block II course groups are often one generic label shared by dozens of sections, or no
+    // label at all; in that case the sections belong directly under the course. Nothing is
+    // invented and no course is split into artificial parts.
+    var specific = courseItems.filter(function (t) { return t.group && !GENERIC_GROUPS[t.group]; });
+    if (!specific.length) return null;
+    var order = [], map = {};
+    courseItems.forEach(function (t) {
+      var g = (t.group && !GENERIC_GROUPS[t.group]) ? t.group : 'Other topics';
+      if (!map[g]) { map[g] = { name: g, items: [] }; order.push(g); }
+      map[g].items.push(t);
+    });
+    return order.map(function (g) { return map[g]; });
   }
+
+
 
   // topics: array of { id, title, course, courseId, blockId, blockTitle, group, ... } in curriculum order.
   function buildTree(topics) {
@@ -87,9 +67,9 @@
     years.forEach(function (y) {
       y.blocks.forEach(function (b) {
         b.courses.forEach(function (c) {
-          c.categories = categoriesFor(c.items, b.blockId).map(function (cat, i) {
-            cat.id = c.id + ':k' + i; return cat;
-          });
+          var cats = categoriesFor(c.items, b.blockId);
+          if (!cats) { c.categories = []; return; }   // sections sit directly under the course
+          c.categories = cats.map(function (cat, i) { cat.id = c.id + ':k' + i; return cat; });
           delete c.items;
         });
         delete b.courseMap;
@@ -101,6 +81,7 @@
   }
 
   function countTopics(node) {
+    if (node.items) return node.items.length;
     if (node.categories) return node.categories.reduce(function (n, k) { return n + k.items.length; }, 0);
     if (node.courses) return node.courses.reduce(function (n, c) { return n + countTopics(c); }, 0);
     if (node.blocks) return node.blocks.reduce(function (n, b) { return n + countTopics(b); }, 0);
@@ -154,6 +135,10 @@
     return tree.map(function (y) {
       var inner = y.blocks.map(function (b) {
         var courses = b.courses.map(function (c) {
+          if (!c.categories.length && c.items) {
+            var direct = c.items.map(function (it) { return opts.leaf(it, { course: c, category: null, block: b, year: y }); }).join('');
+            return details('course', c.id, c.label, meta(c, 'course'), '<div class="list">' + direct + '</div>', openSet);
+          }
           var cats = c.categories.map(function (k) {
             var rows = k.items.map(function (it) { return opts.leaf(it, { course: c, category: k, block: b, year: y }); }).join('');
             return details('cat', k.id, k.name, meta(k, 'cat'), '<div class="list">' + rows + '</div>', openSet);
@@ -166,7 +151,7 @@
     }).join('');
   }
 
-  var api = { buildTree: buildTree, renderTree: renderTree, countTopics: countTopics, sumProgress: sumProgress, chunkIntoParts: chunkIntoParts, categoriesFor: categoriesFor, MAX_PER_CATEGORY: MAX_PER_CATEGORY };
+  var api = { buildTree: buildTree, renderTree: renderTree, countTopics: countTopics, sumProgress: sumProgress, categoriesFor: categoriesFor };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.STTree = api;
 })(typeof window !== 'undefined' ? window : globalThis);

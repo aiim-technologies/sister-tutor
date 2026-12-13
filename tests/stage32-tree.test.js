@@ -25,22 +25,31 @@ test('every topic appears exactly once and none are lost', () => {
   const tree = T.buildTree(items);
   assert.equal(T.countTopics(tree[0]), 20);
   const ids = [];
-  tree[0].blocks.forEach(b => b.courses.forEach(c => c.categories.forEach(k => k.items.forEach(i => ids.push(i.id)))));
+  tree[0].blocks.forEach(b => b.courses.forEach(c => {
+    (c.items || []).forEach(i => ids.push(i.id));
+    (c.categories || []).forEach(k => k.items.forEach(i => ids.push(i.id)));
+  }));
   assert.equal(new Set(ids).size, 20);
 });
 
-test('generic Block II labels are replaced by guide-numbered parts of at most five topics', () => {
+test('a Block II course with only generic labels shows its sections directly, with no invented groups', () => {
   const items = [];
   for (let i = 1; i <= 19; i++) items.push(topic('year1-block2', 'tt', 'Trauma', 's' + i, i + '. Section ' + i, 'Core learning'));
-  const cats = T.buildTree(items)[0].blocks[0].courses[0].categories;
-  assert.ok(cats.every(c => c.items.length <= T.MAX_PER_CATEGORY), 'category too large');
-  assert.equal(cats[0].name, 'Sections 1 to 5');
-  assert.ok(!cats.some(c => c.name === 'Core learning'));
+  const course = T.buildTree(items)[0].blocks[0].courses[0];
+  assert.equal(course.categories.length, 0, 'no categories should be invented');
+  assert.equal(course.items.length, 19, 'all sections stay under the course');
+  assert.ok(!course.categories.some(c => /Sections|Part/.test(c.name)));
 });
 
-test('small Block II courses use one category rather than a lonely nest', () => {
-  const cats = T.buildTree([topic('year1-block2', 'n', 'NF II', 'a', '1. A', 'Core learning'), topic('year1-block2', 'n', 'NF II', 'b', '2. B', 'Core learning')])[0].blocks[0].courses[0].categories;
-  assert.equal(cats.length, 1);
+test('a Block II course with real groups keeps exactly those groups', () => {
+  const items = [
+    topic('year1-block2', 'n', 'NF II', 'a', '1. A', 'Trauma and orthopaedics'),
+    topic('year1-block2', 'n', 'NF II', 'b', '2. B', 'Theatre technique'),
+    topic('year1-block2', 'n', 'NF II', 'c', '3. C', 'Core learning')
+  ];
+  const course = T.buildTree(items)[0].blocks[0].courses[0];
+  assert.deepEqual(course.categories.map(c => c.name), ['Trauma and orthopaedics', 'Theatre technique', 'Other topics']);
+  assert.deepEqual(course.categories[0].items.map(i => i.id), ['a']);
 });
 
 test('rendering is fully collapsed by default and opens only listed ids', () => {
